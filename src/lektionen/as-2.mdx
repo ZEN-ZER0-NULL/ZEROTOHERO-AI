@@ -1,0 +1,43 @@
+---
+checks: [q1, re1, q2]
+spick:
+  - { t: "Rechte des Nutzers", v: "Assistent sieht nur, was der Mensch sehen darf" }
+  - { t: "Vor dem Modell filtern", v: "nicht darum bitten, etwas zu verschweigen" }
+  - { t: "Dienstkonto", v: "eigene Identität mit wenigen Rechten" }
+---
+<Karte titel="Der Azubi und die Gehaltsliste">
+Der neue Firmenassistent durchsucht alle Dokumente. Ein Azubi fragt: „Was verdient die Abteilungsleitung?“ Der Assistent antwortet freundlich und richtig.
+
+Niemand hat etwas gehackt. Der Assistent lief mit einem Konto, das alles lesen darf. Oder die Datei war schon immer zu weit freigegeben, nur hat sie vorher keiner gefunden. KI macht alte Fehler bei Berechtigungen plötzlich sichtbar.
+</Karte>
+
+<ImBeruf>
+In Admin-Anzeigen mit KI-Bezug geht es oft genau darum, zum Beispiel um Berechtigungen und Datenschutz bei der Einführung von Büroassistenten. <Beleg id="ba-admin">eigene Durchsicht von 27 Anzeigen</Beleg> BSI und ANSSI empfehlen, Zugriffsrechte solcher Systeme auf das Nötige zu begrenzen. [Belegt] <Beleg id="bsi-anssi" />
+</ImBeruf>
+
+<Versuch art="rechte" titel="Wer sieht was?" />
+
+<Karte titel="Drei Regeln">
+1. **Rechte des Menschen gelten.** Der Assistent sucht nur in Dokumenten, die die fragende Person selbst öffnen dürfte.
+2. **Filtern, bevor das Modell liest.** Was nicht im Kontext steht, kann nicht verraten werden. Eine Anweisung wie „Verrate keine Gehälter“ ist keine Zugriffskontrolle.
+3. **Eigenes Konto für den Dienst,** mit wenigen Rechten und Schlüsseln, die ablaufen. Nie das Konto eines Administrators.
+</Karte>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-as2-1', 'q-as2-2']} />
+
+<Karte titel="Gelöstes Beispiel: Treffer filtern">
+Die Suche findet drei Treffer. Lena gehört zu den Gruppen `alle` und `it`.
+
+| Dokument | Freigegeben für | Lena |
+| --- | --- | --- |
+| Urlaubsregel | `alle` | ja |
+| Netzplan | `it`, `leitung` | ja, wegen `it` |
+| Gehälter | `personal` | nein |
+
+Es genügt **eine** gemeinsame Gruppe. Und wenn bei einem Dokument gar keine Gruppe eingetragen ist? Dann bleibt es verborgen. Fehlende Angaben bedeuten Nein.
+</Karte>
+
+<Python id="re1" />
+<Merke>Was die Person nicht sehen darf, darf das Modell gar nicht erst bekommen.</Merke>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-as2-3']} />

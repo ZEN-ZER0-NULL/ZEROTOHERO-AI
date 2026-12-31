@@ -1,0 +1,45 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Bedarf", v: "Modell + Kontext × gleichzeitige Anfragen + Reserve" }
+  - { t: "KV-Cache", v: "Arbeitsspeicher des Modells für den Kontext" }
+  - { t: "Quantisierung", v: "kleineres Modell, etwas ungenauer" }
+---
+<Karte titel="Das Modell passt, aber der Dienst stürzt ab">
+Die Grafikkarte hat 8 GB, das Modell 4 GB. Im Test läuft alles. Dann schicken drei Leute gleichzeitig lange Dokumente, und der Speicher ist voll.
+
+Neben dem Modell braucht jede Anfrage eigenen Platz. Dort merkt sich das Modell Zwischenwerte zu jedem Token, den **KV-Cache**. Er wächst mit der Länge des Kontexts und mit der Zahl gleichzeitiger Anfragen.
+</Karte>
+
+<ImBeruf>
+Hardware wird oft nach der Modellgröße gekauft und ist dann zu klein. Wer den Kontext mitrechnet, plant richtig. Und wer die Kontextlänge bewusst setzt, spart manchmal die größere Karte.
+</ImBeruf>
+
+<Versuch art="vram" titel="Reicht der Grafikspeicher?" />
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-bt2-1', 'q-bt2-2']} />
+
+<Karte titel="Gelöstes Beispiel: ein Assistent fürs Handbuch">
+**Vorgabe:** 12 GB VRAM, Modell 6,6 GB, zwei Anfragen gleichzeitig, je 8.000 Tokens. Angenommener KV-Cache: 1 GB je 8.000 Tokens.
+
+1. Modell: 6,6 GB
+2. Kontext: 2 × 1 GB = 2 GB
+3. Reserve für das System: 1 GB
+4. **Summe: 9,6 GB.** Das passt.
+
+Bei 32.000 Tokens je Anfrage wären es 2 × 4 GB = 8 GB Kontext und zusammen 15,6 GB. Das passt nicht mehr.
+
+Der KV-Cache je Token hängt vom Modell ab. Die Rechnung ersetzt keinen Test, sie zeigt nur, ob sich der Test lohnt.
+</Karte>
+
+<Karte titel="Wenn es nicht passt">
+- **Kontext begrenzen:** oft der billigste Hebel.
+- **Weniger gleichzeitig:** Anfragen warten dann in einer Schlange.
+- **Kleineres oder stärker quantisiertes Modell:** Miss vorher, ob die Qualität reicht.
+- **Auf den Prozessor ausweichen:** läuft, ist aber deutlich langsamer.
+
+`ollama ps` zeigt, welcher Anteil auf GPU und CPU liegt. Ollama rechnet den Bedarf als Kontextlänge mal Zahl paralleler Anfragen. [Belegt] <Beleg id="ollama-faq" />
+</Karte>
+<Merke>Plane Modell plus Kontext mal gleichzeitige Anfragen. Danach mit echter Last testen.</Merke>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-bt2-3']} />

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="ZEROTOHERO-AI: vom Überblick über das AI Engineering zum eigenen KI-Agenten" width="100%">
+  <img src="docs/banner.svg" alt="ZEROTOHERO-AI: KI im Beruf verstehen, einsetzen und selbst bauen" width="100%">
 </p>
 
 <p align="center">
@@ -7,21 +7,32 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Beta-2_Module,_19_Lektionen-a6e3a1?labelColor=2a2a2a" alt="Beta: 2 Module, 19 Lektionen">
+  <img src="https://img.shields.io/badge/Beta-6_Module,_47_Lektionen-a6e3a1?labelColor=2a2a2a" alt="Beta: 6 Module, 47 Lektionen">
   <img src="https://img.shields.io/badge/kostenlos-ohne_Anmeldung-cba6f7?labelColor=2a2a2a" alt="Kostenlos, ohne Anmeldung">
   <img src="https://img.shields.io/badge/Inhalte-CC_BY--SA_4.0-a0a0a0?labelColor=2a2a2a" alt="Inhalte: CC BY-SA 4.0">
   <img src="https://img.shields.io/badge/Code-MIT-a0a0a0?labelColor=2a2a2a" alt="Code: MIT">
 </p>
 
 <p align="center">
-  <em>Ein kostenloser Kurs für alle, die verstehen wollen, wie KI im Beruf eingesetzt wird, und selbst bauen wollen.</em>
+  <em>Ein kostenloser Kurs für alle, die verstehen wollen, wie KI im Beruf eingesetzt wird, selbst bauen und sicher betreiben wollen.</em>
 </p>
 
 ---
 
-**ZEROTOHERO-AI** führt vom groben Überblick über das Berufsfeld AI Engineering bis zum eigenen KI-Agenten. Jede Lektion beginnt mit dem Warum und dem Einsatz im Beruf, erst danach kommt die Technik. Programmiert wird in echtem Python direkt im Browser. Zahlen haben eine Quelle, und ihre Grenzen stehen dabei.
+**ZEROTOHERO-AI** führt vom Überblick über das Berufsfeld bis zum eigenen KI-Agenten und zum eigenen KI-Dienst. Jede Lektion beginnt mit dem Warum und dem Einsatz im Beruf, erst danach kommt die Technik. Programmiert wird in echtem Python direkt im Browser. Zahlen haben eine Quelle, und ihre Grenzen stehen dabei.
 
 ## Die Module
+
+| Modul | Inhalt | Lektionen |
+| :---: | --- | :---: |
+| 1 | AI Engineering im Überblick | 8 |
+| 2 | Sprachmodelle verstehen | 6 |
+| 3 | Mit KI arbeiten | 7 |
+| 4 | Agentic AI Engineering | 11 |
+| 5 | KI-Systeme betreiben (LLMOps) | 8 |
+| 6 | KI-Systeme absichern (AI Security und Governance) | 7 |
+
+**Neu im Thema?** Beginne mit Modul 1. **Administration oder Support?** Nimm 1, 2, 3, 5 und 6. Modul 4 ist dann freiwillig.
 
 ### Modul 1: AI Engineering im Überblick
 
@@ -38,7 +49,34 @@ Ein grober Abriss des Berufs, ohne Programmieren.
 | 7 | Datenschutz, EU AI Act und Verantwortung |
 | 8 | Abschlussprojekt: einen KI-Einsatz planen |
 
-### Modul 2: Agentic AI Engineering
+### Modul 2: Sprachmodelle verstehen
+
+Warum KI so antwortet, wie sie antwortet. Ohne Programmieren.
+
+| Lektion | Inhalt |
+| :---: | --- |
+| 1 | Tokens und Wahrscheinlichkeiten |
+| 2 | Training, Nachtraining und Wissensstand |
+| 3 | Embeddings: Bedeutung als Zahlen |
+| 4 | Das Kontextfenster |
+| 5 | Halluzinationen und Unsicherheit |
+| 6 | Benchmarks richtig lesen |
+
+### Modul 3: Mit KI arbeiten
+
+Aufgaben auswählen, anweisen und prüfen, mit Fällen aus der IT.
+
+| Lektion | Inhalt |
+| :---: | --- |
+| 1 | Aufgaben für KI auswählen |
+| 2 | Anweisungen schreiben (Prompting) |
+| 3 | Ergebnisse prüfen |
+| 4 | Skripte und Konfigurationen erzeugen lassen |
+| 5 | Fehlersuche mit Protokollen |
+| 6 | Coding-Agenten sicher einsetzen |
+| 7 | Abschlussprojekt: mit und ohne KI vergleichen |
+
+### Modul 4: Agentic AI Engineering
 
 KI-Agenten selbst programmieren. Voraussetzung: Python-Grundkenntnisse.
 
@@ -56,16 +94,45 @@ KI-Agenten selbst programmieren. Voraussetzung: Python-Grundkenntnisse.
 | 10 | Model Context Protocol (MCP) und Observability |
 | 11 | Abschlussprojekt: ein vollständiger Coding-Agent |
 
+### Modul 5: KI-Systeme betreiben (LLMOps)
+
+Vom lokalen Modell zum verlässlichen Dienst. Voraussetzung: Linux-Kommandozeile und Python-Grundkenntnisse.
+
+| Lektion | Inhalt |
+| :---: | --- |
+| 1 | Ein Modell als Dienst bereitstellen |
+| 2 | Hardware und Kontext planen |
+| 3 | Container für KI-Dienste |
+| 4 | Zugang über ein API-Gateway |
+| 5 | Monitoring und Kosten |
+| 6 | Evals in der CI/CD-Kette |
+| 7 | Störungen und Modellwechsel |
+| 8 | Abschlussprojekt: ein eigener KI-Dienst |
+
+### Modul 6: KI-Systeme absichern (AI Security und Governance)
+
+Angriffe, Rechte, Datenschutz, Recht und der Umgang mit Vorfällen.
+
+| Lektion | Inhalt |
+| :---: | --- |
+| 1 | Bedrohungsmodell und Prompt Injection |
+| 2 | Rechte und Identitäten |
+| 3 | Shadow AI im Betrieb |
+| 4 | Datenschutz in KI-Systemen |
+| 5 | EU AI Act: Rollen und Pflichten |
+| 6 | Sicherheitsvorfälle behandeln |
+| 7 | Abschlussprojekt: ein Freigabekonzept |
+
 > [!IMPORTANT]
 > **Betaphase:** Die Zeiten in den Lektionen sind Planungswerte. Wenn dir ein Fehler oder eine unklare Erklärung auffällt, [öffne ein Issue](https://github.com/ZEN-ZER0-NULL/ZEROTOHERO-AI/issues).
 
 ## Was du brauchst
 
 - Für den Kurs: einen aktuellen Browser. Mehr nicht.
-- Für den letzten Schritt von Modul 2: Python auf dem eigenen Rechner und **entweder** einen Zugang zu einer Cloud-Schnittstelle (kostenpflichtig) **oder** ein lokales Modell mit [Ollama](https://ollama.com). Als Einstieg empfiehlt der Kurs für 8 GB Grafikspeicher und 16 GB Arbeitsspeicher `qwen3.5:4b`.
+- Für den letzten Schritt von Modul 4: Python auf dem eigenen Rechner und **entweder** einen Zugang zu einer Cloud-Schnittstelle (kostenpflichtig) **oder** ein lokales Modell mit [Ollama](https://ollama.com). Das Abschlussprojekt von Modul 5 läuft nur mit dem lokalen Modell. Als Einstieg empfiehlt der Kurs für 8 GB Grafikspeicher und 16 GB Arbeitsspeicher `qwen3.5:4b`.
 
 > [!NOTE]
-> Das Skript [`coding_agent.py`](public/coding_agent.py) ist bisher nur gegen eine nachgestellte Schnittstelle getestet, nicht mit einem echten Modell. Rückmeldungen dazu helfen besonders.
+> Die Skripte [`coding_agent.py`](public/coding_agent.py) und [`ki_dienst.py`](public/ki_dienst.py) sind bisher nur gegen eine nachgestellte Schnittstelle getestet, nicht mit einem echten Modell. Rückmeldungen dazu helfen besonders.
 
 ## Mitmachen
 
@@ -114,7 +181,7 @@ Statische Seite mit [Astro](https://astro.build) und MDX, ohne Server und ohne e
 | `src/data/quellen.ts`, `markt.ts` | Quellen mit Grenzen, Auszählung der Stellenanzeigen |
 | `src/scripts/engine.ts` | Fortschritt, Punkte, Wiederholen, Sicherung |
 | `src/components/` | Bausteine der Lektionen |
-| `public/coding_agent.py` | der Agent für den eigenen Rechner |
+| `public/coding_agent.py`, `ki_dienst.py` | Agent und KI-Dienst für den eigenen Rechner |
 </details>
 
 <details>

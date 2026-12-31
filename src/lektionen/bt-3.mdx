@@ -1,0 +1,57 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Image", v: "fertiges Paket mit Programm und Abhängigkeiten" }
+  - { t: "Volume", v: "Speicher, der den Container überlebt" }
+  - { t: "Feste Version", v: "statt latest, damit nichts heimlich wechselt" }
+---
+<Karte titel="Auf meinem Rechner lief es noch">
+Treiber, Python-Version, Bibliotheken: KI-Software hat viele Abhängigkeiten, die genau zueinander passen müssen. Nach einem Update läuft auf dem Server nichts mehr, auf dem Laptop schon.
+
+Ein **Container** verpackt Programm und Abhängigkeiten gemeinsam. Er läuft überall gleich und lässt sich durch die vorige Version ersetzen, wenn etwas schiefgeht. Nur der Grafiktreiber bleibt Sache des Hosts.
+</Karte>
+
+<ImBeruf>
+Docker oder Kubernetes nennen 18 % der ausgewerteten KI-Stellenanzeigen, CI/CD 21 %. [Belegt] <Beleg id="ba-stellen" /> Kubernetes brauchst du erst, wenn viele Dienste auf vielen Servern laufen. Für einen Teamdienst genügt meist Docker Compose.
+</ImBeruf>
+
+<Karte titel="Gelöstes Beispiel: Ollama mit Compose">
+```yaml
+services:
+  modell:
+    image: ollama/ollama:0.0.0   # echte Version eintragen
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+    restart: unless-stopped
+volumes:
+  ollama:
+```
+
+- **Feste Version** statt `latest`, damit ein Neustart nichts unbemerkt austauscht.
+- **`127.0.0.1` vor dem Port,** sonst ist der Dienst von außen erreichbar.
+- **Volume,** damit das Modell nicht bei jedem Neubau neu geladen wird.
+
+Abbild, Port und Pfad stammen aus der Dokumentation. <Beleg id="ollama-docker" />
+</Karte>
+
+<Karte titel="Die Grafikkarte im Container">
+Ohne Weiteres sieht ein Container die Grafikkarte nicht.
+
+- **Nvidia:** Auf dem Host muss das NVIDIA Container Toolkit eingerichtet sein. Dann startest du mit `--gpus=all`.
+- **AMD:** Du reichst `/dev/kfd` und `/dev/dri` durch und nimmst das Abbild mit dem Zusatz `rocm`.
+
+[Belegt] <Beleg id="ollama-docker" /> Startet der Container, aber die Antworten kommen sehr langsam, rechnet vermutlich der Prozessor. `ollama ps` im Container zeigt es.
+</Karte>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-bt3-1', 'q-bt3-2']} />
+
+<KiAntwort frage="Gib mir einen Befehl, der Ollama im Container startet. Nur mein Rechner soll darauf zugreifen.">
+`docker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama`
+
+Der Container ist damit nur lokal erreichbar.
+</KiAntwort>
+
+<Quiz id="q2" titel="Wo steckt der Fehler?" fragen={['q-bt3-3']} />
+<Merke>Feste Version, eigenes Volume, Port nur nach innen. Damit ist der Rückweg nach einem Fehler kurz.</Merke>

@@ -1,0 +1,46 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Reihenfolge", v: "eindämmen, sichern, bewerten, melden, lernen" }
+  - { t: "72 Stunden", v: "Frist für die Meldung an die Aufsichtsbehörde" }
+  - { t: "Notschalter", v: "vorher einbauen und üben" }
+---
+<Karte titel="Freitag, 16:40 Uhr">
+Eine Kundin meldet sich: Der Chatbot hat ihr die Adresse einer anderen Kundin genannt. Ist das ein Einzelfall? Läuft es noch? Wer entscheidet jetzt?
+
+Bei KI kommt etwas Besonderes dazu: Der Fehler lässt sich oft nicht wiederholen, weil dieselbe Frage beim nächsten Mal anders beantwortet wird. Ohne Protokoll weißt du nicht einmal, was das Modell gesehen hat.
+</Karte>
+
+<ImBeruf>
+Sicherheitsvorfälle zu behandeln, ist für IT-Teams vertraute Arbeit. Neu sind die Fragen: Welche Modellversion lief, welcher Prompt, welche Dokumente kamen in den Kontext? Das musst du festhalten, bevor etwas passiert.
+</ImBeruf>
+
+<Karte titel="Fünf Schritte">
+1. **Eindämmen:** Funktion abschalten oder auf eine einfache Antwort umstellen. Dafür brauchst du einen Notschalter.
+2. **Sichern:** Protokolle, Modellversion, Prompt und Suchtreffer aufbewahren, bevor sie überschrieben werden.
+3. **Bewerten:** Welche Daten, wie viele Menschen, welcher Schaden?
+4. **Melden:** intern sofort. Bei personenbezogenen Daten prüft der Datenschutz die Meldung nach außen.
+5. **Lernen:** Der Vorfall wird ein neuer Testfall im Eval.
+</Karte>
+
+<Karte titel="Die Frist von 72 Stunden">
+Werden personenbezogene Daten verletzt, muss der Verantwortliche das der Aufsichtsbehörde unverzüglich und möglichst binnen 72 Stunden melden, nachdem es bekannt wurde. Angaben darf er nachreichen. Die Meldung entfällt, wenn voraussichtlich kein Risiko für die Betroffenen besteht, aber auch das muss er dokumentieren. [Belegt] <Beleg id="wp250" />
+
+Das Wochenende hält die Uhr nicht an. Wer freitags entdeckt, sollte freitags Bescheid sagen. Das ist keine Rechtsberatung.
+</Karte>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-as6-1', 'q-as6-2']} />
+
+<Karte titel="Gelöstes Beispiel: der Chatbot vom Freitag">
+- **16:45 Eindämmen:** Notschalter, der Chatbot zeigt nur noch das Kontaktformular.
+- **16:55 Sichern:** Protokolle der letzten sieben Tage kopieren, Version notieren.
+- **17:05 Melden:** Datenschutzbeauftragte und Leitung anrufen.
+- **17:30 Bewerten:** Suche im Protokoll. Ursache: Der Suchindex enthielt Kundenakten ohne Rechtefilter. Betroffen sind drei Gespräche.
+- **Montag:** Der Datenschutz meldet fristgerecht.
+- **Danach:** Rechtefilter einbauen, drei Testfälle ergänzen, erst dann wieder einschalten.
+
+Beachte: Niemand hat zuerst versucht, den Prompt zu verbessern.
+</Karte>
+<Merke>Erst eindämmen, dann sichern, dann verstehen. Und den Notschalter baust du, bevor du ihn brauchst.</Merke>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-as6-3']} />

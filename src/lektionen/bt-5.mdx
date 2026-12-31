@@ -1,0 +1,44 @@
+---
+checks: [q1, la1, q2]
+spick:
+  - { t: "p95", v: "95 % der Anfragen sind höchstens so langsam" }
+  - { t: "Zeit bis zum ersten Token", v: "so lange starrt man auf nichts" }
+  - { t: "Kosten", v: "Eingabe- und Ausgabe-Tokens getrennt" }
+---
+<Karte titel="Der Server ist grün, die Leute sind sauer">
+CPU normal, Speicher normal, Dienst läuft. Trotzdem beschweren sich alle: zu langsam, und seit gestern kommt Unsinn.
+
+Übliches **Monitoring** sieht nur, ob der Dienst lebt. Bei KI brauchst du zusätzlich: Wie lange warten Menschen? Was kostet es? Und sind die Antworten noch gut? Ein Sprachmodell kann schnell, erreichbar und vollkommen falsch sein.
+</Karte>
+
+<ImBeruf>
+Monitoring und Tracing nennen 21 % der ausgewerteten KI-Stellenanzeigen. [Belegt] <Beleg id="ba-stellen" /> Hier zahlt sich Betriebserfahrung aus: Schwellen, Alarme und Zuständigkeiten sind dieselbe Arbeit wie bei anderen Diensten.
+</ImBeruf>
+
+<Karte titel="Fünf Werte für den Anfang">
+1. **Zeit bis zum ersten Token:** So lange sieht der Mensch nichts.
+2. **Gesamtdauer,** als Median und als p95.
+3. **Fehlerquote:** Abbrüche, Zeitüberschreitungen, abgelehnte Anfragen.
+4. **Tokens** für Eingabe und Ausgabe, daraus die Kosten.
+5. **Qualität:** Daumen hoch oder runter und eine wöchentliche Stichprobe von Hand.
+
+Ollama liefert zu jeder Antwort die Anzahl der Tokens (`prompt_eval_count`, `eval_count`) und die Dauer in Nanosekunden. [Belegt] <Beleg id="ollama-usage" />
+</Karte>
+
+<Versuch art="latenz" titel="Warum der Mittelwert täuscht" />
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-bt5-1', 'q-bt5-2']} />
+
+<Karte titel="Gelöstes Beispiel: p95 und Kosten">
+Dauer von zehn Anfragen in Sekunden, sortiert: 1, 1, 2, 2, 2, 3, 3, 4, 5, 20.
+
+- **p95:** 0,95 × 10 = 9,5, aufgerundet 10. Also der zehnte Wert: **20 Sekunden.**
+- Der Mittelwert ist 4,3 und verrät das Problem nicht.
+
+**Kosten** bei angenommenen 2 Euro je Million Eingabe-Tokens und 10 Euro je Million Ausgabe-Tokens: 500.000 Eingabe und 50.000 Ausgabe ergeben 0,5 × 2 + 0,05 × 10 = **1,50 Euro.**
+</Karte>
+
+<Python id="la1" />
+<Merke>Miss, was Menschen spüren: Wartezeit, Fehler und Qualität. Eine grüne Lampe reicht nicht.</Merke>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-bt5-3']} />

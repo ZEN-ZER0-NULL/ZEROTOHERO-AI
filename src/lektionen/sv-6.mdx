@@ -1,0 +1,49 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Benchmark", v: "gleiche Testaufgaben für viele Modelle" }
+  - { t: "Kontamination", v: "Testaufgaben standen schon im Training" }
+  - { t: "Entscheidend", v: "dein eigener Test mit deinen Aufgaben" }
+---
+<Karte titel="Modell A hat 82 %, Modell B 80 %">
+Der Anbieter wirbt mit „Platz 1“. Solltet ihr wechseln?
+
+Ein **Benchmark** ist eine feste Sammlung von Aufgaben, die viele Modelle lösen. Das macht sie vergleichbar. Ob der Unterschied etwas bedeutet, hängt aber an drei Fragen: Wie viele Aufgaben waren es? Kannte das Modell sie schon? Und ähneln sie deiner Arbeit?
+</Karte>
+
+<ImBeruf>
+Neue Modelle erscheinen ständig, und jedes ist laut Werbung das beste. Wer Tabellen lesen kann, spart dem Team unnötige Umstellungen. Evaluation nennen 23 % der ausgewerteten KI-Stellenanzeigen. [Belegt] <Beleg id="ba-stellen" />
+</ImBeruf>
+
+<Versuch art="bench" titel="Ist der Unterschied echt?" />
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-sv6-1', 'q-sv6-2']} />
+
+<Karte titel="Die Prüfung vorher gesehen">
+Viele Benchmarks stehen offen im Internet. Landen die Aufgaben in den Trainingsdaten, misst der Test auch Auswendiglernen. Das heißt **Datenkontamination** und gilt in der Forschung als wachsendes Problem. Deshalb entstehen Tests, deren Aufgaben sich laufend ändern. [Belegt] <Beleg id="kontamination" />
+
+Dazu kommt das Eigeninteresse: Viele Werte misst der Hersteller selbst und sucht aus, was er zeigt.
+</Karte>
+
+<Karte titel="Gelöstes Beispiel: ein eigener kleiner Test">
+**Aufgabe:** Welches Modell sortiert unsere Support-Tickets besser?
+
+1. **30 echte Tickets** auswählen, auch schwierige. Personenbezogene Daten vorher entfernen.
+2. **Richtige Lösung festlegen,** bevor ein Modell gefragt wird.
+3. **Beide Modelle** mit derselben Anweisung laufen lassen.
+4. **Zählen:** A 27 von 30, B 25 von 30.
+5. **Entscheiden:** Der Abstand ist bei 30 Fällen zu klein für ein Urteil. Also nimmst du das günstigere oder testest mit mehr Tickets.
+
+So ein Test passt auf ein Blatt Papier und sagt dir mehr als jede Rangliste.
+</Karte>
+
+<KiAntwort frage="Welches Modell soll ich für unsere deutschen Tickets nehmen?">
+Nimm Modell A. Es liegt in einem englischen Mathematik-Benchmark mit 82 % vor Modell B mit 80 %, also ist es auch bei deinen Tickets besser.
+</KiAntwort>
+
+<Quiz id="q2" titel="Wo steckt der Fehler?" fragen={['q-sv6-3']} />
+<Merke>Ein Benchmark hilft bei der Vorauswahl. Entscheiden solltest du mit deinen eigenen Aufgaben.</Merke>
+
+## Wie es weitergeht
+
+Du weißt jetzt, wie ein Sprachmodell arbeitet und warum es Fehler macht. In **Modul 3** nutzt du dieses Wissen bei echten Aufgaben: auswählen, anweisen, prüfen.

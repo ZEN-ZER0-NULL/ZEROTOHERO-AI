@@ -1,0 +1,56 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Freigabe", v: "ja, ja mit Auflagen, nein" }
+  - { t: "Auflage", v: "prüfbar, mit Name und Datum" }
+  - { t: "Ablaufdatum", v: "jede Freigabe wird erneut geprüft" }
+---
+<Karte titel="Dürfen wir das einschalten?">
+Der Fachbereich will starten, die Leitung fragt die IT. Ein Bauchgefühl hilft jetzt niemandem, eine Liste mit 200 Punkten auch nicht.
+
+Im Abschlussprojekt schreibst du ein **Freigabekonzept** für ein KI-System: zwei Seiten, die sagen, was das System darf, welche Risiken bleiben und wer sie trägt. Es verbindet alles aus diesem Modul.
+</Karte>
+
+<ImBeruf>
+So ein Papier ist oft der Unterschied zwischen „Die IT blockiert alles“ und „Die IT sagt, unter welchen Bedingungen es geht“. Es hilft auch dir, denn die Entscheidung über das Restrisiko trifft damit sichtbar die Leitung.
+</ImBeruf>
+
+<Karte titel="Gelöstes Beispiel: Assistent für das Handbuch">
+**System:** beantwortet Fragen zu 400 internen Handbüchern, lokales Modell, nur lesend.
+
+- **Schlimmster plausibler Fehler:** falsche Angabe zur Wartung.
+- **Maßnahmen:** Antwort immer mit Link zur Seite, Rechte des Nutzers gelten, Protokoll ohne Inhalte.
+- **Test:** 46 von 50 Fragen richtig, 10 Angriffe mit präparierten Dokumenten ohne Schaden.
+- **Restrisiko:** Jemand liest die verlinkte Seite nicht.
+- **Entscheidung:** Freigabe mit Auflagen für sechs Monate, getragen von der Leitung Technik.
+
+Alle Angaben sind ausgedacht.
+</Karte>
+
+<Quiz id="q1" titel="Fall 1: Auflagen beurteilen" fragen={['q-as7-1', 'q-as7-2']} />
+
+## Dein eigenes Freigabekonzept
+
+Nimm ein System, das du kennst, oder deinen Dienst aus Modul 5. Halte dich an zwei Seiten.
+
+```text
+SYSTEM         Was tut es, für wen, welches Modell?
+DATENWEG       Woher, wohin, wo bleiben Kopien, wie lange?
+RECHTE         Was darf es lesen, was auslösen? Mit welchem Konto?
+BEDROHUNG      Private Daten, fremder Text, Weg nach draußen?
+SCHADEN        Schlimmster plausibler Fehler, wie bemerken wir ihn?
+MASSNAHMEN     Was verhindert der Code, was prüft ein Mensch?
+TEST           Welche Fälle und Angriffe, mit welchem Ergebnis?
+RECHT          Rolle, Risikostufe, Personenbezug, geprüft durch wen?
+VORFALL        Notschalter, Meldeweg, Erreichbarkeit
+RESTRISIKO     Was bleibt, und wer trägt es?
+ENTSCHEIDUNG   ja / mit Auflagen / nein, gültig bis
+```
+
+Eine gute Auflage lässt sich prüfen. „Mitarbeitende sensibilisieren“ ist ein Wunsch. „Schulung für alle zwölf Personen bis 31. März, Liste bei Frau Kaya“ ist eine Auflage.
+
+<Quiz id="q2" titel="Fall 2: Freigeben oder nicht?" fragen={['q-as7-3', 'q-as7-4']} />
+
+## Geschafft
+
+Du hast den ganzen Weg gesehen: verstehen, einsetzen, bauen, betreiben, absichern. Halte dein Wissen mit **Wiederholen** frisch, und fang mit einem kleinen eigenen Projekt an. Der Projektsteckbrief aus Modul 1, dein Dienst aus Modul 5 und dieses Konzept ergeben zusammen eine vollständige Mappe.

@@ -1,0 +1,56 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Vier Teile", v: "Ziel, Lage, Form, Grenzen" }
+  - { t: "Beispiel", v: "zeigt mehr als lange Beschreibungen" }
+  - { t: "Testen", v: "mit mehreren Fällen, nicht mit einem" }
+---
+<Karte titel="Die Antwort passt zu allem und nichts">
+„Schreib eine Anleitung für VPN.“ Heraus kommt eine Seite, die auf jede Firma passt und deshalb niemandem hilft.
+
+Das Modell kennt deine Lage nicht. Es ergänzt, was am üblichsten ist. Eine gute **Anweisung** (Prompt) liefert deshalb das, was eine neue Kollegin am ersten Tag auch fragen würde.
+</Karte>
+
+<ImBeruf>
+Prompting nennen 19 % der ausgewerteten KI-Stellenanzeigen. [Belegt] <Beleg id="ba-stellen" /> Im Alltag geht es selten um Tricks. Gute Anweisungen ähneln guten Tickets: klares Ziel, nötige Angaben, erkennbares Ende.
+</ImBeruf>
+
+<Karte titel="Vier Teile einer guten Anweisung">
+- **Ziel:** Was soll am Ende da sein, und für wen?
+- **Lage:** Was muss man wissen? System, Version, was schon versucht wurde.
+- **Form:** Länge, Aufbau, Sprache. Ein Beispiel hilft oft mehr als eine Beschreibung.
+- **Grenzen:** Was darf nicht passieren? Was tun bei Unklarheit?
+
+Du brauchst nicht immer alle vier. Fehlt ein Teil, entscheidet das Modell selbst.
+</Karte>
+
+<Versuch art="anweisung" titel="Bau eine Anweisung zusammen" />
+
+<Karte titel="Gelöstes Beispiel: aus vage wird brauchbar">
+**Vorher:** „Schreib eine Anleitung für VPN.“
+
+**Nachher:**
+
+```text
+Ziel:    Anleitung für Beschäftigte ohne IT-Kenntnisse,
+         um das VPN auf einem Windows-Laptop zu starten.
+Lage:    Das Programm ist schon installiert. Anmeldung mit
+         Firmenkonto und Code aus der App.
+Form:    höchstens 8 nummerierte Schritte, je ein Satz.
+Grenzen: Erfinde keine Menünamen. Schreib [PRÜFEN], wo dir
+         eine Angabe fehlt.
+```
+
+Der letzte Satz ist der wertvollste: Er macht Lücken sichtbar, statt sie mit Erfundenem zu füllen.
+</Karte>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-ma2-1', 'q-ma2-2']} />
+
+<Karte titel="Kleine Änderung, große Wirkung">
+Wie empfindlich Modelle reagieren, zeigte eine Studie: Allein durch andere Formatierung derselben Aufgabe schwankte die Trefferquote bei einem Modell um bis zu 76 Prozentpunkte. [Belegt] <Beleg id="sclar">Höchstwert, älteres Modell von 2023</Beleg>
+
+Für dich heißt das: Eine Anweisung, die einmal funktioniert hat, ist noch nicht gut. Probiere sie mit fünf bis zehn verschiedenen Fällen aus, bevor andere sie benutzen. Und teste nach einem Modellwechsel neu.
+</Karte>
+<Merke>Schreib die Anweisung so, dass auch eine neue Kollegin die Aufgabe damit lösen könnte.</Merke>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-ma2-3']} />

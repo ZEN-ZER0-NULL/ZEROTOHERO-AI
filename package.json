@@ -6,7 +6,7 @@
     "node": ">=22.23.4"
   },
   "type": "module",
-  "description": "ZEROTOHERO-AI: kostenloser, interaktiver Kurs. AI Engineering im Überblick und Agentic AI Engineering mit Python im Browser.",
+  "description": "ZEROTOHERO-AI: kostenloser, interaktiver Kurs. KI im Beruf verstehen, einsetzen, bauen, betreiben und absichern, mit Python im Browser.",
   "scripts": {
     "python": "node scripts/python-kopieren.mjs",
     "predev": "npm run python",
@@ -14,7 +14,7 @@
     "prebuild": "npm run python",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node tests/inhalt.mjs && node tests/uebungen.mjs",
+    "test": "node tests/inhalt.mjs && node tests/uebungen.mjs && python3 tests/ki_dienst.py",
     "test:e2e": "node tests/e2e.mjs"
   },
   "dependencies": {

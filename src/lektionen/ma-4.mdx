@@ -1,0 +1,52 @@
+---
+checks: [q1, ki1, q2]
+spick:
+  - { t: "Vor dem Ausführen", v: "lesen, was gelöscht oder überschrieben wird" }
+  - { t: "Trockenlauf", v: "erst anzeigen, dann handeln" }
+  - { t: "Randfälle", v: "leer, null, Sonderzeichen, zu viel" }
+---
+<Karte titel="Ein Skript, das fast richtig ist">
+„Schreib mir ein Skript, das alte Protokolle löscht.“ Nach zehn Sekunden steht es da und läuft ohne Fehler. Am nächsten Tag fehlen Dateien, die niemand löschen wollte.
+
+Code von KI ist oft zu neunzig Prozent richtig, und genau das macht ihn tückisch. Der übliche Fall klappt. Der seltene Fall, an den niemand gedacht hat, richtet den Schaden an.
+</Karte>
+
+<ImBeruf>
+Skripte, Fehlersuche und Dokumentation waren in den Admin-Interviews die häufigsten Einsätze. <Beleg id="sysadmin">Preprint, 14 Interviews</Beleg> Zugleich schrieben Teilnehmende eines Experiments mit KI-Hilfe unsichereren Code und hielten ihn eher für sicher. [Belegt] <Beleg id="perry">älteres Modell</Beleg>
+</ImBeruf>
+
+<Karte titel="Fünf Fragen an jedes KI-Skript">
+1. **Was verändert es?** Such nach löschen, überschreiben, verschieben, Rechte ändern.
+2. **Was passiert bei leeren Werten?** Eine leere Variable in einem Löschbefehl ist gefährlich.
+3. **Gibt es einen Trockenlauf?** Erst anzeigen, dann handeln.
+4. **Mit welchen Rechten läuft es?** So wenig wie möglich, selten als root.
+5. **Komme ich zurück?** Sicherung oder Versionsverwaltung vorher.
+</Karte>
+
+<Karte titel="Gelöstes Beispiel: ein gefährlicher Befehl">
+Die KI liefert:
+
+```bash
+ORDNER=$1
+rm -rf $ORDNER/tmp/*
+```
+
+**Lesen:** Ohne Argument ist `ORDNER` leer. Dann steht dort `rm -rf /tmp/*`, und fremde Dateien sind weg. Bei Leerzeichen im Namen zerfällt der Pfad.
+
+**Verbessert:**
+
+```bash
+set -euo pipefail
+ORDNER="${1:?Bitte einen Ordner angeben}"
+find "$ORDNER/tmp" -mindepth 1 -print
+```
+
+`:?` bricht bei leerem Wert ab, die Anführungszeichen schützen den Pfad. `-print` zeigt nur an. Erst wenn die Liste stimmt, ersetzt du es durch `-delete`.
+</Karte>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-ma4-1', 'q-ma4-2']} />
+
+<Python id="ki1" />
+<Merke>Lies jedes Skript so, als hätte es jemand am ersten Arbeitstag geschrieben: begabt, aber ohne Kenntnis deines Systems.</Merke>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-ma4-3']} />

@@ -1,12 +1,11 @@
 ---
 import Basis from '../layouts/Basis.astro';
-import Ringe from '../components/Ringe.astro';
 import { MODULE, lektionenVon } from '../data/kurs';
 import { SEITE, url } from '../config';
 ---
 <Basis>
   <section class="huelle held">
-    <h1>Vom Überblick zum eigenen KI-Agenten.</h1>
+    <h1>KI im Beruf verstehen, einsetzen und selbst bauen.</h1>
     <p class="einstieg">{SEITE.mission}</p>
     <p class="einstieg leise-text">
       Jede Lektion beginnt mit dem Warum und dem Einsatz im Beruf. Erst danach kommt die Technik.
@@ -24,7 +23,12 @@ import { SEITE, url } from '../config';
   </section>
 
   <section class="huelle module" aria-labelledby="m-titel">
-    <h2 id="m-titel">Die Module</h2>
+    <h2 id="m-titel">Sechs Module, ein Weg</h2>
+    <ul class="wege text">
+      <li><strong>Neu im Thema?</strong> Beginne mit Modul 1 und geh der Reihe nach.</li>
+      <li><strong>Du arbeitest in Administration oder Support?</strong> Nimm die Module 1, 2, 3, 5 und 6. Modul 4, das Programmieren von Agenten, ist für dich freiwillig.</li>
+      <li><strong>Du kennst schon einen Teil?</strong> Jedes Modul lässt sich direkt öffnen.</li>
+    </ul>
     <div class="raster">
       {MODULE.map((m) => (
         <a class="mk" href={url(`modul/${m.id}`)} data-mk={m.id}>
@@ -39,21 +43,15 @@ import { SEITE, url } from '../config';
     </div>
   </section>
 
-  <section class="huelle" aria-labelledby="r-titel">
-    <h2 id="r-titel">Was macht aus einem Modell einen Agenten?</h2>
-    <p class="text">Schalte Bausteine zu, bis der Lauf gelingt. Jeder einzelne fängt einen anderen Fehler ab.</p>
-    <Ringe />
-  </section>
-
   <section class="huelle willkommen">
     <div class="text">
       <h2>So lernst du hier</h2>
       <ul>
         <li><strong>Erst verstehen, dann programmieren.</strong> Warum gibt es die Technik, und wo begegnet sie dir im Beruf?</li>
-        <li><strong>Selbst tun.</strong> In Modul 2 schreibst du echtes Python im Browser, und Tests prüfen es sofort.</li>
+        <li><strong>Selbst tun.</strong> Du probierst Versuche aus, suchst Fehler in KI-Antworten und schreibst Python im Browser, das sofort geprüft wird.</li>
         <li><strong>Wiederholen mit Abstand.</strong> Jede Frage kommt nach einem Tag, drei Tagen, einer Woche und so weiter zurück.</li>
         <li><strong>Mit Belegen.</strong> Zahlen haben eine Quelle, und die Grenzen der Quelle stehen dabei.</li>
-        <li><strong>Cloud oder lokal.</strong> Das Abschlussprojekt läuft auch mit einem freien Modell auf dem eigenen Rechner.</li>
+        <li><strong>Cloud oder lokal.</strong> Der eigene Agent läuft auch mit einem freien Modell auf deinem Rechner, der eigene KI-Dienst nur dort.</li>
       </ul>
       <p><a href={url('markt')}>Was deutsche Stellenanzeigen verlangen.</a><br /><a href={url('ueber')}>Warum genau so? Die Studienlage und ihre Grenzen.</a></p>
     </div>
@@ -97,6 +95,7 @@ import { SEITE, url } from '../config';
   .balken { height: 8px; background: var(--tief); border-radius: 4px; overflow: hidden; border: 1px solid var(--flaeche); }
   .balken span { display: block; height: 100%; width: 0; background: var(--akzent); transition: width 0.6s; }
   .raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.4rem; }
+  .wege { margin-bottom: 1.6rem; }
   .mk { display: flex; flex-direction: column; padding: 1.2rem; border-radius: var(--radius); background: var(--flaeche-leicht); border: 1px solid var(--flaeche); color: var(--text); text-decoration: none; transition: border-color 0.2s; }
   .mk:hover, .mk:focus-visible { border-color: var(--akzent); }
   .mk h3 { margin: 0.1rem 0 0.4rem; font-size: 1.3rem; }

@@ -1,0 +1,87 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Aufbau", v: "Anwendung, Gateway, Modell" }
+  - { t: "Schlüssel", v: "in Umgebungsvariablen, nie im Code" }
+  - { t: "Fertig", v: "wenn du Grenze und Ausfall ausgelöst hast" }
+---
+<Karte titel="Alles zusammen: dein eigener KI-Dienst">
+Jetzt setzt du die Bausteine zusammen. Auf deinem Rechner läuft ein Modell. Davor steht ein kleines Gateway, das Schlüssel prüft, Anfragen begrenzt, Zeitüberschreitungen abfängt und Messwerte schreibt.
+
+Das Gateway ist ein Python-Skript ohne zusätzliche Pakete. Es ist zum Lernen gedacht und kein Ersatz für ein fertiges Produkt.
+</Karte>
+
+<ImBeruf>
+Ein solcher Aufbau ist ein gutes Vorzeigeprojekt. Er zeigt, dass du nicht nur ein Modell starten, sondern einen Dienst verantworten kannst.
+</ImBeruf>
+
+<Karte titel="Der Aufbau">
+```text
+Anwendung  →  Gateway :8080  →  Ollama :11434
+               Schlüssel          nur 127.0.0.1
+               Rate Limit
+               Timeout
+               messwerte.jsonl
+```
+
+Beide Dienste hören nur auf `127.0.0.1`. Für den Zugriff aus dem Netz fehlen Verschlüsselung (TLS) und eine richtige Benutzerverwaltung. Dafür nimmst du später einen Reverse Proxy oder ein fertiges Gateway.
+</Karte>
+
+<Quiz id="q1" titel="Bevor du startest" fragen={['q-bt8-1', 'q-bt8-2']} />
+
+## Schritt 1: Modell bereitstellen
+
+Installiere [Ollama](https://ollama.com) über die Paketverwaltung oder den Container aus Lektion 3. Für 8 GB VRAM und 16 GB RAM empfiehlt der Kurs zum Einstieg `qwen3.5:4b`.
+
+```bash
+ollama pull qwen3.5:4b
+curl http://127.0.0.1:11434/api/tags
+```
+
+## Schritt 2: Gateway starten
+
+<Skript datei="ki_dienst.py" />
+
+```bash
+export KI_SCHLUESSEL="$(python3 -c 'import secrets; print(secrets.token_hex(16))')"
+echo "$KI_SCHLUESSEL"
+python3 ki_dienst.py
+```
+
+In einem zweiten Terminal, mit dem ausgegebenen Schlüssel:
+
+```bash
+curl http://127.0.0.1:8080/frage \
+  -H "Authorization: Bearer DEIN_SCHLUESSEL" \
+  -d '{"frage": "Was ist ein Reverse Proxy? Ein Satz."}'
+```
+
+<Hinweis art="vorlaeufig" titel="Stand der Prüfung">
+Das Skript ist bisher nur gegen eine nachgestellte Schnittstelle getestet, nicht mit einem echten Modell.
+</Hinweis>
+
+## Schritt 3: Absichtlich kaputt machen
+
+Ein Dienst ist erst fertig, wenn du seine Grenzen gesehen hast.
+
+1. **Falscher Schlüssel:** Erwartet wird Status 401.
+2. **Sechs Anfragen in einer Minute:** Die sechste bekommt 429.
+3. **Ollama stoppen:** Erwartet wird 503 mit einer verständlichen Meldung.
+4. **Messwerte lesen:** `cat messwerte.jsonl`. Stehen dort Tokens und Dauer, aber keine Inhalte?
+
+## Schritt 4: Runbook schreiben
+
+```text
+DIENST       Was macht er, wer nutzt ihn?
+STARTEN      Befehle für Start, Stopp, Neustart
+PRÜFEN       Woran sehe ich, dass er gesund ist?
+STÖRUNG      Drei häufige Fehler und was dann zu tun ist
+ZURÜCK       Wie komme ich zur vorigen Version?
+KONTAKT      Wer ist zuständig?
+```
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-bt8-3']} />
+
+## Wie es weitergeht
+
+Der Dienst läuft. Ob er auch Angriffen, neugierigen Kollegen und einer Prüfung standhält, klärst du in **Modul 6**.

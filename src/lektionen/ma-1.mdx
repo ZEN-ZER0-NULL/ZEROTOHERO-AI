@@ -1,0 +1,43 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Gute Aufgabe", v: "leicht zu prüfen, Fehler ist harmlos" }
+  - { t: "Schlechte Aufgabe", v: "schwer zu prüfen, Fehler ist teuer" }
+  - { t: "Unebene Grenze", v: "KI kann Schweres und scheitert an Leichtem" }
+---
+<Karte titel="Dreimal schneller, einmal falsch">
+Montag schreibt die KI eine Anleitung in Minuten. Dienstag fasst sie ein Protokoll zusammen. Mittwoch wertet sie eine Tabelle aus, übersieht eine Fußnote und empfiehlt das Gegenteil des Richtigen.
+
+Von außen sahen alle drei Aufgaben ähnlich schwer aus. Die Fähigkeiten von KI haben eine **unebene Grenze**: Manches Schwierige gelingt, manches scheinbar Einfache nicht. Die wichtigste Fertigkeit ist deshalb, Aufgaben richtig auszuwählen.
+</Karte>
+
+<ImBeruf>
+In einem Experiment mit 758 Beschäftigten einer Unternehmensberatung lieferte die Gruppe mit KI bei passenden Aufgaben deutlich bessere Ergebnisse. Bei einer Aufgabe jenseits der Grenze lag sie seltener richtig: 60 bis 71 % gegenüber 84,5 % ohne KI. [Belegt] <Beleg id="jagged">Dell’Acqua u. a. 2026, mit GPT-4</Beleg>
+</ImBeruf>
+
+<Karte titel="Zwei Fragen vor jeder Aufgabe">
+1. **Wie schnell kann ich das Ergebnis prüfen?** Ein Skript lässt sich testen, ein Rechtsgutachten nicht ohne Fachwissen.
+2. **Was kostet ein unbemerkter Fehler?** Ein schiefer Satz in einer Notiz ist egal, eine falsche Firewall-Regel nicht.
+
+| | Fehler harmlos | Fehler teuer |
+| --- | --- | --- |
+| **Leicht zu prüfen** | KI machen lassen | KI entwerfen lassen, immer testen |
+| **Schwer zu prüfen** | nur als Anregung | selbst machen oder Fachleute fragen |
+</Karte>
+
+<Karte titel="Gelöstes Beispiel: drei Aufgaben einordnen">
+- **Commit-Nachricht aus einer Änderung:** Du kennst die Änderung und siehst sofort, ob der Text stimmt. Ein Fehler schadet kaum. **KI machen lassen.**
+- **Regel für die Firewall:** Du kannst sie testen, aber ein Fehler öffnet das Netz. **KI entwerfen lassen, auf dem Testsystem prüfen, zu zweit freigeben.**
+- **Darf das Team Kundendaten in Land X speichern?** Schwer zu prüfen und teuer. **Fachleute fragen.** Die KI kann höchstens helfen, die Fragen vorzubereiten.
+</Karte>
+
+<Quiz id="q1" titel="Jetzt du: Aufgaben einordnen" fragen={['q-ma1-1', 'q-ma1-2']} />
+
+<Karte titel="Mensch und KI sind nicht automatisch ein gutes Team">
+Eine Auswertung von 106 Experimenten fand: Mensch und KI zusammen waren im Mittel besser als der Mensch allein, aber schlechter als der jeweils Bessere von beiden (g = −0,23, 95-%-Intervall −0,39 bis −0,07). Beim Entscheiden gab es eher Verluste, beim Erstellen von Inhalten eher Gewinne. [Belegt] <Beleg id="vaccaro">Meta-Analyse, Studien bis Juni 2023</Beleg>
+
+Es lohnt sich also, Teilaufgaben klar zuzuordnen, statt alles gemeinsam zu machen.
+</Karte>
+<Merke>Gib der KI, was du schnell prüfen kannst. Behalte, was du nur glauben könntest.</Merke>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-ma1-3']} />

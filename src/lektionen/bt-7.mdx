@@ -1,0 +1,44 @@
+---
+checks: [q1, fb1, q2]
+spick:
+  - { t: "Timeout", v: "nach dieser Zeit wird abgebrochen" }
+  - { t: "Fallback", v: "Ersatz, wenn der erste Dienst ausfällt" }
+  - { t: "Runbook", v: "Anleitung für den Störungsfall" }
+---
+<Karte titel="Montag, 9 Uhr, das Modell antwortet nicht">
+Der Anbieter hat eine Störung. Alle Anwendungen warten, die Anfragen stauen sich, am Ende steht auch das Ticketsystem, das eigentlich gar nichts mit KI zu tun hat.
+
+Modelle fallen aus, werden langsam oder verschwinden, weil der Anbieter sie abschaltet. Du verhinderst das nicht. Du kannst aber vorher entscheiden, was dann passiert.
+</Karte>
+
+<ImBeruf>
+Auch ohne Ausfall ändert sich ein Dienst. Eine Studie verglich zwei Fassungen desselben Modells aus dem Jahr 2023: Bei einer Aufgabe fiel die Trefferquote innerhalb von drei Monaten von 84 auf 51 %, bei anderen stieg sie. [Belegt] <Beleg id="drift">Preprint</Beleg>
+</ImBeruf>
+
+<Karte titel="Vier Schutzmaßnahmen">
+- **Timeout:** Warte nie unbegrenzt. Nach einer festen Zeit wird abgebrochen.
+- **Begrenzt wiederholen:** zwei- oder dreimal, mit wachsender Pause. Sonst überlasten alle gemeinsam den Dienst, der gerade zurückkommt.
+- **Fallback:** ein zweites Modell oder eine einfache Lösung ohne KI.
+- **Ehrliche Meldung:** „Der Assistent ist gerade nicht verfügbar, hier ist das Formular.“
+
+Vorsicht beim Fallback: Ein Ersatz in der Cloud darf vertrauliche Daten nicht plötzlich nach außen schicken.
+</Karte>
+
+<Versuch art="ausfall" titel="Das Modell fällt aus" />
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-bt7-1', 'q-bt7-2']} />
+
+<Karte titel="Gelöstes Beispiel: ein geplanter Modellwechsel">
+1. **Fest eintragen,** welche Version läuft. Nie „die neueste“.
+2. **Eval** mit dem neuen Modell laufen lassen und Fälle vergleichen, nicht nur die Quote.
+3. **Anweisungen anpassen,** wenn das neue Modell anders reagiert.
+4. **Fünf Prozent** der Anfragen umleiten und beobachten.
+5. **Umstellen,** das alte Modell noch zwei Wochen bereithalten.
+
+Der Rückweg gehört in ein **Runbook**: eine kurze Anleitung mit Befehlen, die auch jemand versteht, der nachts um drei geweckt wird.
+</Karte>
+
+<Python id="fb1" />
+<Merke>Plane den Ausfall, bevor er kommt. Dann ist er eine Störung und keine Katastrophe.</Merke>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-bt7-3']} />

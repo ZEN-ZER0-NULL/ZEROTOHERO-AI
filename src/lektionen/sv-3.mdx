@@ -1,0 +1,47 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Embedding", v: "Zahlenliste, die Bedeutung abbildet" }
+  - { t: "Ähnlichkeit", v: "nahe beieinander: ähnlicher Sinn" }
+  - { t: "Grenze", v: "ähnlich heißt nicht richtig und nicht aktuell" }
+---
+<Karte titel="Suchen, ohne das richtige Wort zu kennen">
+Eine neue Kollegin sucht im Wiki nach „freie Tage“. Der Artikel heißt „Urlaubsantrag“. Eine Suche nach gleichen Wörtern findet nichts.
+
+Dafür gibt es **Embeddings**: Ein Modell übersetzt jeden Text in eine Liste von Zahlen. Texte mit ähnlichem Sinn bekommen ähnliche Zahlen. „Freie Tage“ und „Urlaub“ liegen dann nahe beieinander, obwohl sie kein Wort teilen.
+</Karte>
+
+<ImBeruf>
+Embeddings stecken in der Suche über Handbücher, in der Erkennung doppelter Tickets und in RAG-Systemen. RAG und Suche nennen 28 % der ausgewerteten KI-Stellenanzeigen. [Belegt] <Beleg id="ba-stellen" />
+</ImBeruf>
+
+<Karte titel="Bedeutung als Ort auf einer Karte">
+Stell dir eine Landkarte vor, auf der jeder Text einen Platz hat. Dinge mit ähnlichem Sinn liegen dicht zusammen. Echte Embeddings haben nicht zwei Richtungen wie eine Karte, sondern Hunderte oder Tausende.
+
+Gemessen wird meist der Winkel zwischen zwei Zahlenlisten, die **Kosinus-Ähnlichkeit**. Bei 1 zeigen beide in dieselbe Richtung, bei 0 haben sie nichts gemeinsam.
+</Karte>
+
+<Versuch art="bedeutung" titel="Was liegt nahe beieinander?" />
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-sv3-1', 'q-sv3-2']} />
+
+<Karte titel="Gelöstes Beispiel: Suche nach einer Fehlernummer">
+Jemand sucht im Handbuch nach `ERR-4711`. Welche Suche passt?
+
+1. **Embedding-Suche:** findet Texte über Fehlermeldungen allgemein. Die genaue Nummer kann dabei untergehen, weil `ERR-4712` fast gleich aussieht.
+2. **Wortsuche:** findet genau diese Zeichenfolge.
+3. **Entscheidung:** beide verbinden und die Treffer zusammenführen. Das heißt **hybride Suche**.
+
+Faustregel: Für Sinn nimmst du Embeddings, für Nummern, Namen und Codes die Wortsuche. [Trainingswissen]
+</Karte>
+
+<Karte titel="Was Ähnlichkeit nicht leistet">
+- **Gegenteile liegen oft nah:** „Zugriff erlaubt“ und „Zugriff verboten“ handeln vom selben Thema.
+- **Alt und neu sehen gleich aus:** Die Richtlinie von 2019 ähnelt der von heute.
+- **Es gibt immer einen nächsten Treffer,** auch wenn nichts wirklich passt.
+
+Deshalb gehören Datum, Rechte und eine Mindestähnlichkeit zur Suche dazu.
+</Karte>
+<Merke>Embeddings finden, was ähnlich klingt. Ob es stimmt und noch gilt, musst du zusätzlich prüfen.</Merke>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-sv3-3']} />

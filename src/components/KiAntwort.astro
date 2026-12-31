@@ -1,0 +1,16 @@
+---
+// Nachgestellte Antwort einer KI, meist mit eingebautem Fehler. Direkt danach folgt die Prüfung dazu.
+interface Props { frage: string; }
+const { frage } = Astro.props;
+---
+<figure class="ki-antwort">
+  <figcaption class="titel">Prüf diese KI-Antwort <span class="leise">(nachgestellt)</span></figcaption>
+  <p class="auftrag"><b>Auftrag:</b> {frage}</p>
+  <div class="antwort"><slot /></div>
+</figure>
+<style>
+  .ki-antwort { margin: 1.2rem 0; border: 1px dashed var(--warnung); border-radius: var(--radius); padding: 0.9rem 1.1rem 0.4rem; }
+  .titel { font-weight: 700; color: var(--warnung); margin-bottom: 0.5rem; }
+  .titel .leise { font-weight: 400; }
+  .antwort { background: var(--tief); border-radius: var(--radius-klein); padding: 0.7rem 0.9rem 0.1rem; margin-bottom: 0.6rem; }
+</style>

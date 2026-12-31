@@ -1,0 +1,46 @@
+---
+checks: [q1, lg1, q2]
+spick:
+  - { t: "Erst schwärzen", v: "Namen, Adressen, Schlüssel entfernen" }
+  - { t: "Dann fragen", v: "mehrere Ursachen, je mit Prüfschritt" }
+  - { t: "Eine Änderung", v: "auf einmal, dann messen" }
+---
+<Karte titel="2.000 Zeilen Protokoll und keine Ahnung">
+Der Dienst startet nicht. Im Protokoll stehen tausende Zeilen, irgendwo dazwischen die Ursache. Eine KI kann hier wirklich helfen: Sie erkennt bekannte Fehlermeldungen, ordnet sie und schlägt Ursachen vor.
+
+Zwei Dinge gehen dabei leicht schief. Man schickt Daten hinaus, die niemand sehen sollte. Und man setzt den ersten Vorschlag um, ohne ihn zu prüfen.
+</Karte>
+
+<ImBeruf>
+Protokolle enthalten oft mehr, als man denkt: Benutzernamen, IP-Adressen, Mailadressen, manchmal Zugangsschlüssel. Auch IP-Adressen können personenbezogene Daten sein. Kläre vorher, welche Dienste dein Betrieb dafür freigegeben hat.
+</ImBeruf>
+
+<Karte titel="Gelöstes Beispiel: der Dienst startet nicht">
+1. **Eingrenzen:** `journalctl -u webdienst --since "10 min ago"`
+2. **Schwärzen:** Adressen, Namen und Schlüssel ersetzen.
+3. **Fragen:** „Nenne drei mögliche Ursachen, die wahrscheinlichste zuerst. Gib zu jeder die Protokollzeile an, auf die du dich stützt, und einen Befehl, der sie prüft, ohne etwas zu verändern.“
+4. **Prüfen:** Die KI nennt „Port 8080 belegt“. `ss -tlnp` bestätigt es.
+5. **Ändern:** nur diese eine Sache, dann neu starten und messen.
+
+Entscheidend ist Schritt 3: Du bittest um überprüfbare Vermutungen, nicht um die Lösung.
+</Karte>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-ma5-1', 'q-ma5-2']} />
+
+<Karte titel="Schwärzen automatisieren">
+Von Hand übersieht man leicht etwas. Mit **regulären Ausdrücken** beschreibst du Muster, die ersetzt werden sollen:
+
+```python
+import re
+zeile = "Login von 10.0.0.7"
+re.sub(r"\d+\.\d+\.\d+\.\d+", "[IP]", zeile)
+# "Login von [IP]"
+```
+
+`\d+` steht für eine oder mehrere Ziffern, `\.` für einen Punkt. Muster finden nur, was du beschrieben hast. Ein Name im Fließtext bleibt stehen. Schau deshalb trotzdem noch einmal darüber.
+</Karte>
+
+<Python id="lg1" />
+<Merke>Frag die KI nach Vermutungen mit Prüfschritt. Bestätigen muss sie dein System.</Merke>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-ma5-3']} />
