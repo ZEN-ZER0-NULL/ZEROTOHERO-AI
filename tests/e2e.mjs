@@ -21,7 +21,8 @@ const server = http.createServer((q, a) => {
 }).listen(0, '127.0.0.1');
 await new Promise((r) => server.once('listening', r));
 const start = `http://127.0.0.1:${server.address().port}${BASIS}`;
-const teil = process.argv[2]; // „kurs“ oder „schmal“, ohne Angabe beides
+const teil = process.argv[2]; // „kurs“ oder „schmal“, ohne Angabe beides. „kurs as“ spielt nur die Lektionen as-…
+const nur = process.argv[3] ?? '';
 const fehler = []; const bild = process.env.SCHNAPPSCHUSS;
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1200, height: 800 } });
@@ -32,16 +33,25 @@ const foto = async (name) => { if (bild) await p.screenshot({ path: `${bild}/${n
 try {
   if (teil !== 'schmal') {
   await p.goto(start); await foto('start');
-  for (const k of ['rights', 'check', 'limit']) await p.click(`[data-k=${k}]`);
-  if (!(await p.locator('[data-r-ergebnis].ok').count())) fehler.push('Ringe: Lauf gelingt nicht');
 
-  for (const l of ALLE_LEKTIONEN) {
+  for (const l of ALLE_LEKTIONEN.filter((x) => x.id.startsWith(nur))) {
     await p.goto(`${start}lektion/${l.id}/`);
     if (await p.locator('[data-kw-sperre]').isVisible()) fehler.push(`${l.id} ist gesperrt`);
     await foto(l.id);
     let schritte = 0;
     for (;;) {
       schritte++;
+      if (await p.locator('[data-kw-ringe]').isVisible()) {
+        for (const k of ['rights', 'check', 'limit']) await p.click(`[data-k=${k}]`);
+        if (!(await p.locator('[data-r-ergebnis].ok').count())) fehler.push('Ringe: Lauf gelingt nicht');
+      }
+      // Jeder Versuch: alle Knöpfe drücken, alle Regler an beide Enden. Die Ausgabe darf nie leer oder kaputt sein.
+      for (const v of await p.locator('.schritt:not([hidden]) [data-kw-versuch]').all()) {
+        const pruefe = async () => { const t = await v.innerText(); if (/NaN|undefined|Infinity/.test(t) || !(await v.locator('[data-o]').first().innerText()).trim()) fehler.push(`${l.id}: Versuch kaputt: ${t.slice(0, 200)}`); };
+        await pruefe();
+        for (const k of await v.locator('button').all()) if (await k.isEnabled()) { await k.click(); await pruefe(); }
+        for (const g of await v.locator('input[type=range]').all()) for (const ende of ['min', 'max']) { await g.evaluate((x, a) => { x.value = x[a]; x.dispatchEvent(new Event('input', { bubbles: true })); }, ende); await pruefe(); }
+      }
       for (const st of await p.locator('.schritt:not([hidden]) [data-kw-check]').all()) {
         if (await st.locator('[data-kw-quiz]').count()) {
           for (const fs2 of await st.locator('fieldset').all()) {
@@ -79,7 +89,7 @@ try {
     const breit = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth ? [...document.querySelectorAll('main *')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest('pre,svg,textarea')).slice(0, 2).map((e) => e.outerHTML.slice(0, 100)) : null);
     if (breit) fehler.push(`${s} ist bei 380 px zu breit: ${breit}`);
     for (const h of await p.locator('a[href]').evaluateAll((a) => a.map((x) => x.href))) if (h.startsWith(start)) links.add(h);
-    if (['', 'markt/', 'lektion/ae-1/', 'lektion/ag-11/'].includes(s)) await foto(`schmal-${s.replace(/\W/g, '')}`);
+    if (['', 'markt/', 'lektion/ae-1/', 'lektion/ag-11/', 'lektion/bt-2/', 'lektion/ma-6/'].includes(s)) await foto(`schmal-${s.replace(/\W/g, '')}`);
   }
   for (const h of links) {
     const u = new URL(h); const r = await fetch(h); const t = await r.text();

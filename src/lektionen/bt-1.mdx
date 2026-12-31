@@ -1,0 +1,57 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Inferenz", v: "ein fertiges Modell antworten lassen" }
+  - { t: "Inferenzserver", v: "Programm, das ein Modell als API anbietet" }
+  - { t: "127.0.0.1", v: "nur dieser Rechner" }
+  - { t: "0.0.0.0", v: "alle Netzwerke, braucht Schutz" }
+---
+<Karte titel="Vom Programm auf dem Laptop zum Dienst">
+Ein lokales Modell im Terminal zu starten, dauert fünf Minuten. Dann will das ganze Team es nutzen. Plötzlich stellen sich andere Fragen: Startet es nach einem Neustart von selbst? Wer darf zugreifen? Was passiert bei zehn Anfragen gleichzeitig?
+
+Ein Modell antworten zu lassen heißt **Inferenz**. Das Programm, das dies als Netzwerkdienst anbietet, ist ein **Inferenzserver**. Ab jetzt ist das Modell ein Dienst wie eine Datenbank.
+</Karte>
+
+<ImBeruf>
+KI in den Betrieb zu bringen, kommt langsam im Arbeitsalltag von Admins an. In einer Stichprobe von 287 Admin-Anzeigen nannten 9 % KI (95-%-Intervall 7 bis 13 %). [Belegt] <Beleg id="ba-admin">mitgezählt sind auch reine Firmenbeschreibungen</Beleg> Vieles davon kennst du schon: Dienste, Rechte, Monitoring.
+</ImBeruf>
+
+<Karte titel="Welcher Server für welchen Zweck?">
+| Server | Passt, wenn |
+| --- | --- |
+| **Ollama** | wenige Nutzer, schnell eingerichtet, einzelner Rechner |
+| **llama.cpp** | sehr sparsam, auch ohne Grafikkarte |
+| **vLLM** | viele gleichzeitige Anfragen auf Servern mit starker GPU |
+
+[Trainingswissen] Ollama bearbeitet je Modell standardmäßig nur eine Anfrage gleichzeitig, weitere warten. [Belegt] <Beleg id="ollama-faq" /> vLLM verwaltet den Speicher feiner und schaffte in der Originalarbeit 2- bis 4-mal so viel Durchsatz wie damalige Systeme. [Belegt] <Beleg id="vllm">Angabe der Entwickler</Beleg>
+</Karte>
+
+<Karte titel="Gelöstes Beispiel: Ollama unter Linux">
+Auf vielen Systemen läuft Ollama als systemd-Dienst. Prüfen und mitlesen:
+
+```bash
+systemctl status ollama
+journalctl -u ollama -f
+curl http://127.0.0.1:11434/api/tags
+```
+
+Der letzte Befehl listet die geladenen Modelle. Einstellungen änderst du mit `systemctl edit ollama.service`:
+
+```ini
+[Service]
+Environment="OLLAMA_KEEP_ALIVE=30m"
+```
+
+Danach `systemctl daemon-reload` und `systemctl restart ollama`. Das Modell bleibt so 30 statt 5 Minuten im Speicher. [Belegt] <Beleg id="ollama-faq" />
+</Karte>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-bt1-1', 'q-bt1-2']} />
+
+<Karte titel="Nicht einfach ins Netz stellen">
+Ollama hört von sich aus nur auf `127.0.0.1`, also auf den eigenen Rechner. [Belegt] <Beleg id="ollama-faq" /> In vielen Anleitungen steht `OLLAMA_HOST=0.0.0.0`. Damit ist der Dienst für alle erreichbar, die den Rechner im Netz sehen.
+
+Eine Benutzerverwaltung bringt der lokale Dienst nicht mit. [Trainingswissen] Deshalb kommt etwas davor, das Schlüssel prüft und Zugriffe begrenzt. Das baust du in Lektion 4.
+</Karte>
+<Merke>Ein Modell im Betrieb ist ein Dienst wie jeder andere: Er braucht Start, Schutz, Grenzen und jemanden, der zuständig ist.</Merke>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-bt1-3']} />

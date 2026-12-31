@@ -1,0 +1,47 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Zweck", v: "Wofür genau werden die Daten gebraucht?" }
+  - { t: "Sparsam", v: "nur mitschicken, was die Aufgabe braucht" }
+  - { t: "Spuren", v: "Protokolle, Index, Sicherungen, Anbieter" }
+---
+<Karte titel="Bitte löschen Sie alle meine Daten">
+Eine Kundin verlangt, dass ihre Daten gelöscht werden. In der Datenbank ist das schnell erledigt. Aber da ist noch der Suchindex des Assistenten, das Protokoll der Anfragen, die Sicherung von gestern und der Anbieter des Modells.
+
+KI-Systeme erzeugen zusätzliche Kopien. **Datenschutz** beginnt deshalb mit einer Zeichnung: Welche Daten laufen wohin, und wo bleiben sie liegen?
+</Karte>
+
+<ImBeruf>
+Datenschutz oder DSGVO nennen 16 % der ausgewerteten KI-Stellenanzeigen. [Belegt] <Beleg id="ba-stellen" /> Technik und Recht treffen sich hier: Die Datenschutzbeauftragten brauchen jemanden, der den Weg der Daten wirklich kennt. Diese Lektion ist keine Rechtsberatung.
+</ImBeruf>
+
+<Karte titel="Fünf Orte, an denen Daten liegen bleiben">
+1. **Beim Anbieter:** Wie lange speichert er Eingaben, und trainiert er damit?
+2. **Im Suchindex:** Embeddings und Textstücke sind Kopien der Dokumente.
+3. **Im Protokoll:** Anfragen enthalten oft Namen und ganze Vorgänge.
+4. **In Testfällen:** Echte Tickets im Eval sind weiterhin echte Daten.
+5. **In Sicherungen** von allem davor.
+
+Die Aufsichtsbehörden halten geschlossene Systeme für vorzugswürdig, bei denen der Nutzerkreis begrenzt ist und der Anbieter nicht mit den Eingaben trainiert. [Belegt] <Beleg id="dsk" />
+</Karte>
+
+<Karte titel="Gelöstes Beispiel: der Ticket-Assistent">
+**Aufgabe:** Tickets nach Thema sortieren.
+
+- **Nötig:** Betreff und Beschreibung.
+- **Nicht nötig:** Name, Telefonnummer, Kundennummer. Sie werden vorher entfernt.
+- **Protokoll:** Zeit, Anzahl der Tokens, erkanntes Thema. Kein Inhalt.
+- **Löschfrist:** Protokolle nach 30 Tagen, als Beispiel. Die richtige Frist legt der Betrieb fest.
+- **Testfälle:** ausgedachte oder bereinigte Tickets.
+
+Namen zu entfernen, macht Daten nicht automatisch anonym. Der Zusammenhang kann eine Person weiterhin verraten. <Beleg id="dsk" />
+</Karte>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-as4-1', 'q-as4-2']} />
+
+<KiAntwort frage="Wir betreiben das Modell jetzt lokal. Was müssen wir beim Datenschutz noch beachten?">
+Nichts mehr. Da keine Daten an einen Anbieter gehen, gilt die DSGVO für euren Assistenten nicht.
+</KiAntwort>
+
+<Quiz id="q2" titel="Wo steckt der Fehler?" fragen={['q-as4-3']} />
+<Merke>Zeichne den Weg der Daten. Was du nicht mitschickst und nicht speicherst, musst du später nicht löschen.</Merke>

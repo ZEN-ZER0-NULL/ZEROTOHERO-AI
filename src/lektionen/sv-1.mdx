@@ -1,0 +1,51 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Token", v: "Wortstück, kleinste Einheit des Modells" }
+  - { t: "Wahrscheinlichkeit", v: "wie gut ein Token als nächstes passt" }
+  - { t: "Temperatur", v: "niedrig: fast immer dasselbe, hoch: mehr Streuung" }
+---
+<Karte titel="Zwei Antworten auf dieselbe Frage">
+Du fragst einen Assistenten zweimal nach demselben Befehl. Einmal nennt er `ss -tlnp`, einmal `netstat -tlnp`. Ist er kaputt?
+
+Nein. Ein Sprachmodell schlägt nichts nach. Es berechnet Schritt für Schritt, welches Textstück als Nächstes gut passt, und wählt eines davon aus. Wer das weiß, wundert sich über vieles nicht mehr: über wechselnde Antworten, über erfundene Quellen und über sehr überzeugend klingende Fehler.
+</Karte>
+
+<ImBeruf>
+„Warum sagt die KI jedes Mal etwas anderes?“ ist eine der ersten Fragen, die ein Team stellt. Wer sie erklären kann, wählt für ein Rechnungssystem andere Einstellungen als für eine Ideensammlung.
+</ImBeruf>
+
+<Karte titel="Vom Text zum nächsten Token">
+Das Modell zerlegt Text in **Tokens**, also in Wortstücke. Für jedes mögliche nächste Token berechnet es eine **Wahrscheinlichkeit**. Eines wird ausgewählt und angehängt. Dann beginnt die Rechnung von vorn, mit dem etwas längeren Text.
+
+Auch eine lange Antwort entsteht so, Stück für Stück. Das Modell schreibt keinen fertigen Satz ab, den es irgendwo gespeichert hat.
+</Karte>
+
+<Karte titel="Gelöstes Beispiel: die Temperatur wählen">
+Die **Temperatur** bestimmt, wie stark unwahrscheinliche Tokens eine Chance bekommen.
+
+1. **Aufgabe:** Rechnungsnummern aus E-Mails herauslesen.
+2. **Was zählt?** Dieselbe Mail soll möglichst dasselbe Ergebnis liefern.
+3. **Entscheidung:** niedrige Temperatur.
+
+Zweite Aufgabe: zehn Namen für ein internes Werkzeug sammeln. Hier zählt Abwechslung, also eine höhere Temperatur.
+
+Wichtig: Niedrig heißt gleichmäßiger, nicht richtiger. Und auch bei Temperatur 0 garantieren viele Dienste keine völlig gleichen Antworten. [Trainingswissen]
+</Karte>
+
+<Versuch art="naechstes" titel="Das nächste Wort auswählen" />
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-sv1-1', 'q-sv1-2']} />
+
+<Karte titel="Warum Buchstaben zählen schwerfällt">
+Das Modell sieht Tokens, keine einzelnen Buchstaben. „Serverraum“ kann aus zwei oder drei Stücken bestehen, je nach Modell. Fragen wie „Wie viele r stehen darin?“ passen deshalb schlecht zu seiner Arbeitsweise.
+
+Dasselbe gilt für exaktes Rechnen mit langen Zahlen. Gute Assistenten rufen dafür ein Werkzeug auf, zum Beispiel einen Taschenrechner. [Trainingswissen]
+</Karte>
+<Merke>Ein Sprachmodell wählt das nächste passende Textstück. Passend ist nicht dasselbe wie wahr.</Merke>
+
+<KiAntwort frage="Setz die Temperatur so, dass der Assistent keine falschen Angaben mehr macht.">
+Ich habe die Temperatur auf 0 gestellt. Damit antwortet das Modell immer gleich, und falsche Angaben sind ausgeschlossen.
+</KiAntwort>
+
+<Quiz id="q2" titel="Wo steckt der Fehler?" fragen={['q-sv1-3']} />

@@ -1,0 +1,40 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Kontextfenster", v: "alles, was das Modell auf einmal lesen kann" }
+  - { t: "Voll", v: "Altes fällt heraus oder wird zusammengefasst" }
+  - { t: "Lange Texte", v: "Wichtiges an Anfang oder Ende, unwichtiges weglassen" }
+---
+<Karte titel="Die vergessene Anweisung">
+Am Anfang eines langen Chats schreibst du: „Ändere nichts am Produktivserver.“ Zwei Stunden später schlägt der Assistent genau das vor.
+
+Er war nicht unaufmerksam. Ein Modell liest bei jeder Antwort nur, was in sein **Kontextfenster** passt: Anweisungen, Verlauf, Dateien und Ergebnisse. Ist das Fenster voll, muss etwas weichen. Je nach Programm wird Altes gekürzt, zusammengefasst oder weggelassen.
+</Karte>
+
+<ImBeruf>
+Lange Protokolle, ganze Handbücher und tagelange Chats sind Alltag. Wer den Kontext im Griff hat, bekommt bessere Antworten und zahlt weniger. Und eine Regel, die wirklich gelten muss, steht nicht nur im Chat, sondern in den Rechten des Systems.
+</ImBeruf>
+
+<Versuch art="fenster" titel="Wann fällt die Regel heraus?" />
+
+<Karte titel="Passt hinein heißt nicht: wird genutzt">
+Auch in einem großen Fenster werden nicht alle Stellen gleich gut genutzt. In einer Studie waren Modelle oft am besten, wenn die gesuchte Information am Anfang oder am Ende stand, und deutlich schlechter, wenn sie in der Mitte lag. Das galt auch für Modelle mit langem Kontext. [Belegt] <Beleg id="liu-mitte">Liu u. a. 2024, ältere Modelle</Beleg>
+
+Neuere Modelle können das besser. Verlass dich nicht darauf, sondern probiere es mit deinen eigenen Texten aus.
+</Karte>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-sv4-1', 'q-sv4-2']} />
+
+<Karte titel="Gelöstes Beispiel: ein Protokoll mit 50.000 Zeilen">
+**Aufgabe:** Warum ist der Dienst um 14:32 Uhr abgestürzt?
+
+1. **Eingrenzen:** nur die Zeilen von 14:25 bis 14:35 Uhr.
+2. **Filtern:** wiederholte Meldungen zusammenfassen.
+3. **Ordnen:** die Frage und die wichtigsten Angaben an den Anfang, das Protokoll danach, die Frage am Ende noch einmal.
+4. **Neu anfangen:** für das nächste Problem einen neuen Chat öffnen.
+
+Das ist oft wirksamer als ein Modell mit größerem Fenster. [Trainingswissen]
+</Karte>
+<Merke>Gib dem Modell das Nötige statt alles. Und sichere wichtige Regeln außerhalb des Chats ab.</Merke>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-sv4-3']} />

@@ -1,0 +1,47 @@
+---
+checks: [q1, gt1, q2]
+spick:
+  - { t: "Eval", v: "feste Testfälle mit bekannter Lösung" }
+  - { t: "Gate", v: "Bedingung, ohne die nichts ausgeliefert wird" }
+  - { t: "Regression", v: "etwas, das vorher ging, geht nicht mehr" }
+---
+<Karte titel="Nur ein Wort im Prompt geändert">
+Jemand macht die Anweisung „etwas freundlicher“. Kurz darauf fehlen in den Antworten die Aktenzeichen. Gemerkt hat es ein Kunde.
+
+Bei normaler Software fängt ein automatischer Test so etwas ab. Bei KI geht das auch: Ein **Eval** ist eine feste Sammlung von Fällen mit bekannter Lösung. Es läuft bei jeder Änderung an Prompt, Modell, Daten oder Code.
+</Karte>
+
+<ImBeruf>
+CI/CD nennen 21 % der ausgewerteten KI-Stellenanzeigen, Evaluation 23 %. [Belegt] <Beleg id="ba-stellen" /> Zusammen ergeben sie die Kette, mit der Teams KI ausliefern: ändern, testen, freigeben, beobachten.
+</ImBeruf>
+
+<Karte titel="Die Kette von der Änderung zum Betrieb">
+1. **Prompt und Einstellungen** liegen in Git, wie Code.
+2. **Normale Tests** laufen zuerst. Sie sind schnell und kosten nichts.
+3. **Das Eval** schickt die Testfälle an das Modell und zählt richtige Antworten.
+4. **Das Gate** entscheidet: gut genug oder Stopp.
+5. **Auslieferung** zuerst an wenige Nutzer.
+
+Weil Antworten schwanken, darf eine einzelne falsche Antwort nicht alles anhalten. Deshalb arbeitet das Gate mit Quoten statt mit „alles grün“.
+</Karte>
+
+<Karte titel="Gelöstes Beispiel: Darf das raus?">
+**Regel:** mindestens 90 % richtig und höchstens 2 Prozentpunkte schlechter als bisher.
+
+| | alt | neu |
+| --- | --- | --- |
+| Richtige von 100 | 96 | 92 |
+
+1. Mindestens 90 %? Ja, 92 %.
+2. Rückgang höchstens 2 Punkte? Nein, es sind 4.
+3. **Ergebnis: Stopp.** Erst die vier verlorenen Fälle ansehen.
+
+Ohne die zweite Bedingung würde die Qualität in kleinen Schritten sinken, ohne dass je ein Alarm kommt.
+</Karte>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-bt6-1', 'q-bt6-2']} />
+
+<Python id="gt1" />
+<Merke>Behandle Prompts wie Code: versioniert, getestet und erst nach bestandener Prüfung ausgeliefert.</Merke>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-bt6-3']} />

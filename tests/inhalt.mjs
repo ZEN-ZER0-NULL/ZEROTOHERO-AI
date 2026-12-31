@@ -9,7 +9,7 @@ const { QUELLEN } = await laden('src/data/quellen.ts');
 const { MARKT } = await laden('src/data/markt.ts');
 const fehler = []; const f = (t) => fehler.push(t);
 const doppelt = (liste, was) => liste.filter((x, i) => liste.indexOf(x) !== i).forEach((x) => f(`${was} doppelt: ${x}`));
-doppelt(ALLE_LEKTIONEN.map((x) => x.id), 'Lektion'); doppelt(FRAGEN.map((x) => x.id), 'Frage'); doppelt(UEBUNGEN.map((x) => x.id), 'Übung'); doppelt(QUELLEN.map((x) => x.id), 'Quelle');
+doppelt(ALLE_LEKTIONEN.map((x) => x.id), 'Lektion'); doppelt(FRAGEN.map((x) => x.id), 'Frage'); doppelt(FRAGEN.map((x) => x.frage), 'Fragetext'); doppelt(UEBUNGEN.map((x) => x.id), 'Übung'); doppelt(QUELLEN.map((x) => x.id), 'Quelle');
 const ids = new Set(ALLE_LEKTIONEN.map((x) => x.id)); const quellen = new Set(QUELLEN.map((q) => q.id));
 const benutzt = new Set(); const belegt = new Set();
 for (const datei of fs.readdirSync(path.join(WURZEL, 'src/lektionen'))) if (!ids.has(datei.replace('.mdx', ''))) f(`${datei} steht nicht in kurs.ts`);

@@ -1,0 +1,51 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Behauptung", v: "gegen eine Quelle prüfen" }
+  - { t: "Code", v: "ausführen und testen" }
+  - { t: "Zusammenfassung", v: "Stichprobe im Original, auch auf Lücken" }
+---
+<Karte titel="Das sah doch gut aus">
+Die Zusammenfassung war flüssig, die Tabelle ordentlich, der Vorschlag plausibel. Erst nach dem Versand fällt auf: Eine Frist war falsch, und ein Punkt fehlte ganz.
+
+Überfliegen ist kein Prüfen. Beim Überfliegen achtest du auf den Klang, und der ist bei Sprachmodellen fast immer gut. **Prüfen** heißt, die Antwort mit etwas zu vergleichen, das nicht von der KI stammt.
+</Karte>
+
+<ImBeruf>
+In Interviews mit 14 Admins und IT-Fachleuten beschrieben die Befragten, wie sich ihre Arbeit verschiebt: weniger selbst lösen, mehr kontrollieren und nachbessern. Diese Prüfarbeit sieht oft niemand. [Belegt] <Beleg id="sysadmin">Preprint, nicht verallgemeinerbar</Beleg> Plane sie als Arbeitszeit ein.
+</ImBeruf>
+
+<Karte titel="Je Ergebnis die passende Prüfung">
+| Ergebnis | So prüfst du |
+| --- | --- |
+| Tatsache, Zahl, Zitat | Quelle öffnen und die Stelle lesen |
+| Befehl, Skript | Hilfe lesen, auf dem Testsystem ausführen |
+| Zusammenfassung | drei Aussagen im Original suchen, dann fragen: Was fehlt? |
+| Rechnung | mit einem Beispiel nachrechnen |
+| Empfehlung | Gegenargumente suchen, Annahmen auflisten |
+
+Je teurer der Fehler, desto gründlicher die Prüfung.
+</Karte>
+
+<Karte titel="Gelöstes Beispiel: eine Zusammenfassung prüfen">
+**Original:** „Das Update wird am 12. März eingespielt. Der Mailserver ist davon ausgenommen und folgt am 19. März. Rückfragen bis 10. März.“
+
+**KI:** „Alle Server werden am 12. März aktualisiert. Rückfragen bis 10. März.“
+
+1. **Stimmen die Angaben?** 12. und 10. März stehen so im Original.
+2. **Fehlt etwas?** Ja, die Ausnahme für den Mailserver.
+3. **Ändert das die Bedeutung?** Ja, „alle Server“ ist dadurch falsch.
+
+Weggelassenes ist schwerer zu entdecken als Erfundenes. Deshalb gehört die Frage nach Lücken immer dazu.
+</Karte>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-ma3-1']} />
+
+<KiAntwort frage="Fasse die Regel zusammen: „Backups laufen täglich um 2 Uhr. Sie werden 30 Tage aufbewahrt, Monatssicherungen ein Jahr. Eine Rücksicherung muss zweimal im Jahr geübt werden.“">
+- Backups laufen täglich um 2 Uhr.
+- Alle Sicherungen werden 30 Tage aufbewahrt.
+- Die Rücksicherung wird zweimal im Jahr geübt.
+</KiAntwort>
+
+<Quiz id="q2" titel="Jetzt du: Finde den Fehler" fragen={['q-ma3-2', 'q-ma3-3']} />
+<Merke>Prüfen heißt vergleichen, und zwar mit etwas, das nicht von der KI stammt.</Merke>

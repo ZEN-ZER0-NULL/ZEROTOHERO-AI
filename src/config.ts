@@ -2,7 +2,7 @@
 export const SEITE = {
   name: 'ZEROTOHERO-AI',
   untertitel: 'Dein Weg ins AI Engineering',
-  mission: 'Ein kostenloser Kurs für alle, die verstehen wollen, wie KI im Beruf eingesetzt wird, und selbst bauen wollen: vom Überblick über das Berufsfeld bis zum getesteten, abgesicherten KI-Agenten in echtem Python.',
+  mission: 'Ein kostenloser Kurs für alle, die verstehen wollen, wie KI im Beruf eingesetzt wird, selbst bauen und sicher betreiben wollen: vom Überblick über das Berufsfeld bis zum eigenen KI-Agenten und KI-Dienst.',
   repo: 'https://github.com/ZEN-ZER0-NULL/ZEROTOHERO-AI', // Link zum GitHub-Repository
 };
 

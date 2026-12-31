@@ -1,0 +1,44 @@
+---
+checks: [q1, gw1, q2]
+spick:
+  - { t: "Gateway", v: "eine Tür vor allen Modellen" }
+  - { t: "Aufgaben", v: "Anmeldung, Grenzen, Weiterleitung, Protokoll" }
+  - { t: "Rate Limit", v: "höchstens n Anfragen je Zeitfenster" }
+---
+<Karte titel="Zwölf Schlüssel in zwölf Skripten">
+Jedes Team hat seinen eigenen Zugang zum Modell. Schlüssel stehen in Skripten, niemand kennt die Gesamtkosten, und beim Wechsel des Modells müssen alle ihren Code ändern.
+
+Ein **API-Gateway** löst das mit einer gemeinsamen Tür. Alle Anwendungen sprechen mit dem Gateway, und nur das Gateway spricht mit den Modellen.
+</Karte>
+
+<ImBeruf>
+Schnittstellen nennen 49 % der ausgewerteten KI-Stellenanzeigen, mehr als Python mit 41 %. [Belegt] <Beleg id="ba-stellen" /> Das Gateway ist auch der Ort, an dem du Datenschutz und Kosten durchsetzt, statt nur darum zu bitten.
+</ImBeruf>
+
+<Karte titel="Was das Gateway erledigt">
+- **Anmeldung:** jedes Team bekommt einen eigenen Schlüssel, den man einzeln sperren kann.
+- **Grenzen:** höchstens so viele Anfragen und Tokens je Zeitraum.
+- **Weiterleitung:** vertrauliche Daten zum lokalen Modell, anderes in die Cloud.
+- **Protokoll:** wer, wann, welches Modell, wie viele Tokens. Inhalte nur, wenn es dafür einen Grund und eine Löschfrist gibt.
+
+Es gibt fertige Gateways. Das Prinzip verstehst du am besten, wenn du einen Teil selbst baust.
+</Karte>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-bt4-1', 'q-bt4-2']} />
+
+<Karte titel="Gelöstes Beispiel: Anfragen zählen">
+**Regel:** höchstens 3 Anfragen in 60 Sekunden. Jetzt ist Sekunde 100.
+
+Bisherige Anfragen: 20, 50, 70, 90.
+
+1. Das Fenster beginnt bei 100 − 60 = 40.
+2. Es zählen nur Zeiten **nach** 40: 50, 70, 90. Das sind 3.
+3. 3 ist nicht kleiner als 3, also **ablehnen**.
+
+Abgelehnte Anfragen beantwortet ein Dienst mit dem Status 429, „Too Many Requests“. Gute Programme warten dann etwas und versuchen es erneut.
+</Karte>
+
+<Python id="gw1" />
+<Merke>Eine gemeinsame Tür macht Regeln durchsetzbar. Zwölf Schlüssel in zwölf Skripten machen sie zur Bitte.</Merke>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-bt4-3']} />

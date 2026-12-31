@@ -12,9 +12,11 @@ import Python from '../../components/Python.astro';
 import Versuch from '../../components/Versuch.astro';
 import Balken from '../../components/Balken.astro';
 import Skript from '../../components/Skript.astro';
+import Ringe from '../../components/Ringe.astro';
+import KiAntwort from '../../components/KiAntwort.astro';
 
 // Diese Bausteine stehen in jeder MDX-Datei ohne import bereit.
-const bausteine = { Karte, Merke, Hinweis, ImBeruf, Beleg, Quiz, Python, Versuch, Balken, Skript };
+const bausteine = { Karte, Merke, Hinweis, ImBeruf, Beleg, Quiz, Python, Versuch, Balken, Skript, KiAntwort, Ringe };
 
 export function getStaticPaths() {
   return ALLE_LEKTIONEN.map((m) => ({ params: { id: m.id } }));

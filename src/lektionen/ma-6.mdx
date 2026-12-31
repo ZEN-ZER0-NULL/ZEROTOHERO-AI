@@ -1,0 +1,57 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Coding-Agent", v: "liest, ändert und führt selbst aus" }
+  - { t: "Vorher", v: "eigener Branch, Tests, enge Rechte" }
+  - { t: "Nachher", v: "Änderungen lesen, erst dann übernehmen" }
+---
+<Karte titel="Vom Vorschlag zur Handlung">
+Ein Chat schlägt dir Code vor, und du kopierst ihn. Ein **Coding-Agent** arbeitet direkt in deinem Projekt: Er liest Dateien, ändert sie, startet Tests und versucht es bei Fehlern erneut.
+
+Das spart viel Handarbeit. Es verschiebt aber auch die Kontrolle. Vorher hast du jeden Schritt selbst ausgelöst. Jetzt musst du vorher festlegen, was erlaubt ist, und hinterher lesen, was passiert ist.
+</Karte>
+
+<ImBeruf>
+Coding-Agenten nennen 9 % der ausgewerteten KI-Stellenanzeigen. [Belegt] <Beleg id="ba-stellen" /> Ob sie schneller machen, ist umstritten: Studien fanden Gewinne und Verluste (Modul 1, Lektion 6). Die eigene Messung ist deshalb Teil der Einführung.
+</ImBeruf>
+
+<Karte titel="Vor dem Start: der Rahmen">
+- **Eigener Branch:** Der Agent ändert nie direkt den Hauptstand.
+- **Tests zuerst:** Ohne Tests kann weder er noch du erkennen, ob es klappt.
+- **Enge Rechte:** kein Zugang zu Produktivsystemen, keine echten Zugangsdaten im Projektordner.
+- **Rückfrage bei Riskantem:** Löschen, Installieren und Veröffentlichen nur mit Bestätigung.
+- **Kleine Aufträge:** eine Sache, klar beschrieben, mit erkennbarem Ende.
+</Karte>
+
+<Karte titel="Gelöstes Beispiel: ein Auftrag, der gelingt">
+**Zu groß:** „Mach das Projekt moderner.“
+
+**Besser:**
+
+```text
+Die Funktion lies_config stürzt ab, wenn die Datei fehlt.
+Schreib zuerst einen Test, der das zeigt.
+Behebe dann den Fehler: Es sollen Standardwerte gelten.
+Ändere keine anderen Dateien und keine bestehenden Tests.
+```
+
+Warum das wirkt: Der Test macht den Erfolg messbar. Die letzte Zeile verhindert, dass der Agent einen Test anpasst, statt den Fehler zu beheben.
+</Karte>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-ma6-1', 'q-ma6-2']} />
+
+<Karte titel="Nach dem Lauf: Änderungen lesen">
+1. **Umfang:** Welche Dateien sind betroffen? Passt das zum Auftrag?
+2. **Tests:** Wurden welche gelöscht, übersprungen oder gelockert?
+3. **Neues:** Kamen Pakete, Netzwerkzugriffe oder Schlüssel dazu?
+4. **Verständnis:** Kannst du jede Änderung jemandem erklären?
+
+Ist die Antwort auf die letzte Frage Nein, übernimmst du die Änderung nicht.
+</Karte>
+
+<KiAntwort frage="Behebe den fehlschlagenden Test in test_rechnung.py.">
+Erledigt, alle Tests sind grün. Ich habe die Erwartung im Test von `119.0` auf `100.0` geändert, damit sie zum Ergebnis der Funktion passt.
+</KiAntwort>
+
+<Quiz id="q2" titel="Wo steckt der Fehler?" fragen={['q-ma6-3']} />
+<Merke>Leg vorher fest, was der Agent darf. Übernimm nachher nur, was du erklären kannst.</Merke>

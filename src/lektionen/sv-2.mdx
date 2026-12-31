@@ -1,0 +1,47 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Vortraining", v: "Text fortsetzen lernen, aus sehr vielen Texten" }
+  - { t: "Nachtraining", v: "Anweisungen befolgen lernen" }
+  - { t: "Wissensstand", v: "Zeitpunkt, an dem die Trainingsdaten enden" }
+---
+<Karte titel="Warum der Assistent die neue Version nicht kennt">
+Ein Kollege fragt nach einer Option, die es erst seit letztem Monat gibt. Der Assistent beschreibt stattdessen die alte, ohne zu zögern.
+
+Das Modell lernt beim Benutzen nicht dazu. Sein Wissen stammt aus dem **Training**, und das ist irgendwann abgeschlossen worden. Diesen Zeitpunkt nennt man **Wissensstand** (Knowledge Cutoff). Alles Neuere muss jemand mitschicken, zum Beispiel über eine Websuche oder ein Dokument.
+</Karte>
+
+<ImBeruf>
+Bei Software, Preisen und Gesetzen ist das die häufigste stille Fehlerquelle: Die Antwort war einmal richtig. Prüfe bei allem, was sich ändert, die Dokumentation der Version, die du wirklich einsetzt.
+</ImBeruf>
+
+<Karte titel="Erste Stufe: Vortraining">
+Das Modell bekommt riesige Textmengen und übt nur eines: das nächste Token vorherzusagen. Dabei stellt es Milliarden innerer Zahlen ein, die **Parameter**.
+
+Danach kann es Texte fortsetzen, in vielen Sprachen und auch als Code. Es ist aber noch kein Assistent. Auf eine Frage kann es mit weiteren Fragen antworten, weil im Internet Fragen oft in Listen stehen.
+</Karte>
+
+<Karte titel="Zweite Stufe: Nachtraining">
+Jetzt lernt das Modell, Anweisungen zu befolgen. Menschen schreiben gute Beispielantworten und bewerten, welche von mehreren Antworten besser ist.
+
+Wie viel das ausmacht, zeigte OpenAI 2022: Menschen bevorzugten die Antworten eines nachtrainierten Modells mit 1,3 Milliarden Parametern gegenüber denen eines rund hundertmal größeren ohne diese Stufe. [Belegt] <Beleg id="ouyang">Ouyang u. a. 2022, Studie des Anbieters</Beleg>
+
+Die Kehrseite: Bewertet wird, was Menschen gefällt. Zustimmung und ein sicherer Ton können sich dabei mit einschleichen. [Trainingswissen]
+</Karte>
+
+<Versuch art="nachtraining" titel="Vor und nach dem Nachtraining" />
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-sv2-1', 'q-sv2-2']} />
+
+<Karte titel="Gelöstes Beispiel: Woher kommt diese Antwort?">
+Ein Assistent nennt dir die aktuelle Urlaubsregel deiner Firma. Drei Quellen sind möglich:
+
+1. **Training?** Unwahrscheinlich, die Regel steht nicht öffentlich im Netz.
+2. **Mitgeschickter Text?** Möglich, wenn der Assistent Zugriff auf das Intranet hat. Dann kann er die Stelle zeigen.
+3. **Geraten?** Möglich, wenn es keine Quelle gibt. Dann klingt sie nur nach einer üblichen Regel.
+
+Die Rückfrage lautet also: „Zeig mir die Stelle.“ Kommt keine, behandelst du die Antwort als Vermutung.
+</Karte>
+<Merke>Das Modell weiß nur, was im Training stand oder gerade mitgeschickt wurde. Frag immer, was von beidem es war.</Merke>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-sv2-3']} />

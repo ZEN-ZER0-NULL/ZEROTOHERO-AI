@@ -1,0 +1,43 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Halluzination", v: "klingt richtig, ist aber falsch oder erfunden" }
+  - { t: "Schwankende Fehler", v: "mehrmals fragen deckt sie oft auf" }
+  - { t: "Feste Fehler", v: "nur eine unabhängige Quelle deckt sie auf" }
+---
+<Karte titel="Die Option, die es nicht gibt">
+Ein Assistent empfiehlt `systemctl restart --safe`. Sauber erklärt, passendes Beispiel, freundlicher Ton. Nur die Option `--safe` gibt es dort nicht.
+
+So etwas heißt **Halluzination**: Die Antwort klingt richtig, ist aber falsch oder erfunden. Das Modell lügt nicht. Es hat ein Textstück gewählt, das an dieser Stelle gut passt.
+</Karte>
+
+<ImBeruf>
+Je besser die Texte klingen, desto schwerer fällt das Prüfen. In einem Experiment wurden Empfehlungen, die mit KI entstanden, als schlüssiger bewertet, selbst wenn sie falsch waren. [Belegt] <Beleg id="jagged" /> Verlass dich also nicht auf den Ton.
+</ImBeruf>
+
+<Karte titel="Warum Modelle lieber raten">
+Eine Erklärung kommt aus einer Arbeit von OpenAI: Training und übliche Tests belohnen Raten mehr als ein ehrliches „Ich weiß es nicht“. Wie in einer Prüfung ohne Punktabzug ist eine geratene Antwort dort nie schlechter als keine. [Belegt] <Beleg id="kalai">Kalai u. a. 2025, Preprint, theoretische Arbeit</Beleg>
+
+Du kannst die Regeln ändern: Erlaube das Nichtwissen ausdrücklich, und lass dir zu jeder Angabe die Quelle zeigen.
+</Karte>
+
+<Versuch art="schwelle" titel="Antworten oder schweigen?" />
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-sv5-1', 'q-sv5-2']} />
+
+<Karte titel="Zwei Arten von Fehlern">
+**Schwankende Fehler:** Das Modell erfindet bei jedem Versuch etwas anderes. Stell dieselbe Frage mehrmals in neuen Chats. Weichen die Antworten im Sinn voneinander ab, ist Vorsicht geboten. Ein Verfahren aus der Forschung arbeitet nach diesem Prinzip und erkannte falsche Antworten besser als einfachere Methoden. [Belegt] <Beleg id="farquhar" />
+
+**Feste Fehler:** Das Modell hat etwas Falsches gelernt und behauptet es jedes Mal gleich. Mehrmals fragen hilft dann nicht. Hier brauchst du eine unabhängige Quelle.
+</Karte>
+
+<Karte titel="Gelöstes Beispiel: einen Befehl prüfen">
+1. **Gibt es die Option?** `man systemctl` oder `systemctl --help` lesen.
+2. **Gilt sie für meine Version?** `systemctl --version` vergleichen.
+3. **Was passiert im schlimmsten Fall?** Erst auf einem Testsystem ausführen.
+
+Das dauert zwei Minuten. Die KI noch einmal zu fragen „Bist du sicher?“ ersetzt keinen dieser Schritte, denn auch diese Antwort ist nur wieder passender Text.
+</Karte>
+<Merke>Ein sicherer Ton ist kein Beleg. Geprüft ist nur, was eine unabhängige Quelle oder ein Test bestätigt.</Merke>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-sv5-3']} />
