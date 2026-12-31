@@ -76,7 +76,7 @@ Wie eine Lektion aufgebaut ist und welche Regeln für Inhalte gelten, steht in [
 > [!NOTE]
 > Dieser Kurs entsteht mit Unterstützung von **Claude**, einer KI von Anthropic.
 
-Idee, Ziele und Entscheidungen kommen von **ZEN-ZER0-NULL** ([@ZEN-ZER0-NULL](https://github.com/ZEN-ZER0-NULL)). Texte, Übungen und Code schreibt die KI. Auch so können Fehler drinstecken. Hinweise mit Quelle helfen am meisten.
+**ZEN-ZER0-NULL** ([@ZEN-ZER0-NULL](https://github.com/ZEN-ZER0-NULL)) leitet das Projekt: Idee, Ziele, Konzept und Inhalte, auch bei Fragen und Übungen. Die Entscheidungen liegen dort. Claude erstellt Texte, Fragen, Übungen und Code nach diesen Vorgaben. In der Git-Historie steht ZEN-ZER0-NULL als Autor, Claude als Co-Autor. Auch so können Fehler drinstecken. Hinweise mit Quelle helfen am meisten.
 
 ## Für Entwickler
 
