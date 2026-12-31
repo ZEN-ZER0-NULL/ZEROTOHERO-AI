@@ -1,0 +1,56 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Beleg from '../components/Beleg.astro';
+import { MARKT, N_ANZEIGEN, wilson } from '../data/markt';
+import { ALLE_LEKTIONEN, modulVon } from '../data/kurs';
+import { url } from '../config';
+const p = (x: number) => Math.round(100 * x);
+const lek = (id?: string) => ALLE_LEKTIONEN.find((l) => l.id === id);
+---
+<Basis titel="Arbeitsmarkt" beschreibung="Was deutsche Stellenanzeigen mit KI-Kern verlangen: eigene Auswertung von 268 Anzeigen.">
+  <section class="huelle seite">
+    <h1>Was Stellenanzeigen verlangen</h1>
+    <p class="text">Ausgezählt wurden {N_ANZEIGEN} deutsche Stellenanzeigen mit KI-Kern aus der Jobbörse der Arbeitsagentur, Stand 31.12.2026. [Belegt] <Beleg id="ba-stellen">Eigene Auswertung</Beleg> Zu vielen Begriffen gibt es hier eine Lektion.</p>
+    <table class="markt">
+      <caption class="nur-vorlesen">Anteil der Anzeigen, die einen Begriff nennen</caption>
+      <thead><tr><th scope="col">Begriff</th><th scope="col">Anteil</th><th scope="col">95-%-Intervall</th></tr></thead>
+      <tbody>
+        {MARKT.map((m) => {
+          const [a, b] = wilson(m.n, N_ANZEIGEN); const l = lek(m.lektion);
+          return (
+            <tr>
+              <th scope="row">{l ? <a href={url(`lektion/${l.id}`)} title={`Modul ${modulVon(l.id).nr}, Lektion ${l.nr}`}>{m.name}</a> : m.name}</th>
+              <td class="wert"><span class="zahl">{p(m.n / N_ANZEIGEN)} %</span><span class="b" aria-hidden="true"><i style={`width:${(100 * m.n) / N_ANZEIGEN / 0.6}%`}></i></span></td>
+              <td class="leise iv">{p(a)} bis {p(b)} %</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+    <div class="text">
+      <h2>So wurde gezählt</h2>
+      <p>Sieben Suchbegriffe ergaben 892 verschiedene Anzeigen. Davon wurden 450 zufällig gezogen, und 268 enthielten mindestens zwei KI-Kernbegriffe. Gezählt wurde per Stichwortsuche im Text. Ein voller Balken entspricht 60 %.</p>
+      <h2>Was die Zahlen nicht zeigen</h2>
+      <ul>
+        <li>Es ist eine Momentaufnahme und nicht repräsentativ für den ganzen Arbeitsmarkt.</li>
+        <li>„Evaluation“, „Governance“, „Prompting“ und „Automatisierung“ treffen auch allgemeinere Bedeutungen.</li>
+        <li>KI-Agenten fehlen in der Tabelle, weil nach ihnen gesucht wurde. Ihr Anteil wäre dadurch überhöht.</li>
+        <li>Eine Anzeige beschreibt Wünsche, nicht die tatsächliche Arbeit.</li>
+      </ul>
+      <h2>Zum Vergleich: USA</h2>
+      <p>Dort stieg der Anteil aller Stellenanzeigen mit Agenten-Kenntnissen von 0,06 % (2024) auf 0,23 % (2025). [Belegt] <Beleg id="ai-index" /> Das Wachstum ist groß, die absolute Zahl klein.</p>
+    </div>
+  </section>
+</Basis>
+<style>
+  .seite { padding-top: 2.5rem; }
+  .markt { max-width: 56rem; margin: 1.5rem 0; }
+  .markt tbody th { color: var(--text); font-weight: 400; width: 38%; }
+  .wert { display: grid; grid-template-columns: 3.4rem 1fr; align-items: center; }
+  .zahl { font-variant-numeric: tabular-nums; }
+  .b { height: 0.6rem; background: var(--flaeche); border-radius: 0 4px 4px 0; overflow: hidden; }
+  .b i { display: block; height: 100%; background: var(--akzent); border-radius: 0 4px 4px 0; }
+  .iv { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 640px) { .wert { grid-template-columns: 1fr; gap: 0.3rem; } .markt { font-size: 0.92rem; } .iv { white-space: normal; } }
+</style>

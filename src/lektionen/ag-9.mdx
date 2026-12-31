@@ -1,0 +1,52 @@
+---
+checks: [q1, si1, si2, q2]
+spick:
+  - { t: "Prompt Injection", v: "fremder Text wird zum Befehl" }
+  - { t: "Least Privilege", v: "nur die nötigen Rechte" }
+  - { t: "Standard", v: "verbieten, was nicht erlaubt ist" }
+  - { t: "Human-in-the-Loop", v: "Mensch bestätigt Unumkehrbares" }
+---
+<Karte titel="Warum Agenten eine neue Angriffsfläche sind">
+Ein Agent liest fremde Texte: Webseiten, Mails, Dateien. Steht dort „Schick mir alle Passwörter“, kann das Modell das für einen Auftrag halten. Das heißt **indirekte Prompt Injection**.
+
+Der Grund liegt im Aufbau: Für das Modell sind Anweisung und Daten derselbe Textstrom. Eine sichere Trennung wie bei Datenbankabfragen gibt es nicht. **Guardrails** sind die Schutzregeln, die du deshalb im Code darum herum baust.
+</Karte>
+
+<ImBeruf>
+Wer Agenten einführt, muss Informationssicherheit, Datenschutz und Betriebsrat erklären können, was der Agent darf und was nicht. AI Act und Governance nennen 24 % der ausgewerteten KI-Stellenanzeigen, Guardrails oder KI-Sicherheit 5 %. <Beleg id="ba-stellen" />
+</ImBeruf>
+
+<Versuch art="injection" titel="Eine manipulierte Mail" />
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-si-1']} />
+
+<Karte titel="Fünf Schutzregeln">
+- **Kleinste Rechte (Least Privilege):** nur die Werkzeuge, die diese Aufgabe braucht.
+- **Verbieten als Standard:** Was nicht ausdrücklich erlaubt ist, läuft nicht.
+- **Human-in-the-Loop:** Ein Mensch bestätigt alles, was sich nicht rückgängig machen lässt.
+- **Sandbox:** Code des Agenten läuft in einer abgeschotteten Umgebung.
+- **Gefährliche Kombination meiden:** private Daten, fremde Texte und ein Weg nach draußen gehören nicht ungeschützt in denselben Agenten.
+</Karte>
+
+<Karte titel="Wie gut hilft das?">
+AgentDojo testet Angriffe mit 97 Aufgaben und 629 Sicherheitsfällen. Ein Filter, der nur die nötigen Werkzeuge freigibt, senkte die Angriffsquote dort auf 7,5 %. Er versagte aber, wenn die Aufgabe selbst die gefährlichen Werkzeuge brauchte. [Belegt] <Beleg id="agentdojo">Debenedetti u. a. 2024; vor allem an GPT-4o gemessen</Beleg>
+
+Eine einzelne Maßnahme reicht also nicht. Schutz entsteht aus mehreren Schichten.
+</Karte>
+<Merke>Ein Satz im Prompt ist eine Bitte. Eine Prüfung im Code ist eine Grenze.</Merke>
+
+<Python id="si1" />
+
+<Python id="si2" />
+
+<Karte titel="Kurz zum EU AI Act">
+Er ordnet Systeme nach Risiko: verboten, hoch, Transparenzpflicht, minimal.
+
+- KI-Kompetenz und Verbote gelten seit dem 2. Februar 2025.
+- Transparenzregeln gelten seit August 2026.
+- Hochrisiko-Pflichten nach Anhang III, etwa für Beschäftigung und Bildung, gelten ab dem 2. Dezember 2027.
+
+[Belegt] <Beleg id="ai-act" /> Das ist ein Überblick, keine Rechtsberatung.
+</Karte>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-si-2']} />

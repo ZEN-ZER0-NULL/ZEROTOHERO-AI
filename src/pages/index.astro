@@ -1,0 +1,106 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Ringe from '../components/Ringe.astro';
+import { MODULE, lektionenVon } from '../data/kurs';
+import { SEITE, url } from '../config';
+---
+<Basis>
+  <section class="huelle held">
+    <h1>Vom Überblick zum eigenen KI-Agenten.</h1>
+    <p class="einstieg">{SEITE.mission}</p>
+    <p class="einstieg leise-text">
+      Jede Lektion beginnt mit dem Warum und dem Einsatz im Beruf. Erst danach kommt die Technik.
+      Kostenlos, ohne Anmeldung, ohne Tracking.
+    </p>
+    <div class="weiter">
+      <a class="knopf" href={url(`lektion/${lektionenVon(MODULE[0])[0].id}`)} data-kw-weiter>Mit Modul 1 beginnen</a>
+      <a class="knopf zweit" href={url('wiederholen')} data-kw-wh hidden>Heute wiederholen</a>
+      <span class="leise" data-kw-weiter-info></span>
+    </div>
+    <div class="rangleiste" aria-label="Dein Rang">
+      <div class="rang-zeile"><b data-kw-level>Neuling</b><span class="leise" data-kw-naechster></span></div>
+      <div class="balken"><span data-kw-balken></span></div>
+    </div>
+  </section>
+
+  <section class="huelle module" aria-labelledby="m-titel">
+    <h2 id="m-titel">Die Module</h2>
+    <div class="raster">
+      {MODULE.map((m) => (
+        <a class="mk" href={url(`modul/${m.id}`)} data-mk={m.id}>
+          <p class="mk-nr">Modul {m.nr}</p>
+          <h3>{m.titel}</h3>
+          <p>{m.kurz}</p>
+          <p class="leise klein">{lektionenVon(m).length} Lektionen, etwa {Math.round(lektionenVon(m).reduce((a, x) => a + x.minuten, 0) / 60)} Stunden (Planungswert)</p>
+          <p class="leise klein">Voraussetzung: {m.voraussetzung}</p>
+          <span class="knopf zweit mk-knopf" data-mk-stand>Modul ansehen</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="huelle" aria-labelledby="r-titel">
+    <h2 id="r-titel">Was macht aus einem Modell einen Agenten?</h2>
+    <p class="text">Schalte Bausteine zu, bis der Lauf gelingt. Jeder einzelne fängt einen anderen Fehler ab.</p>
+    <Ringe />
+  </section>
+
+  <section class="huelle willkommen">
+    <div class="text">
+      <h2>So lernst du hier</h2>
+      <ul>
+        <li><strong>Erst verstehen, dann programmieren.</strong> Warum gibt es die Technik, und wo begegnet sie dir im Beruf?</li>
+        <li><strong>Selbst tun.</strong> In Modul 2 schreibst du echtes Python im Browser, und Tests prüfen es sofort.</li>
+        <li><strong>Wiederholen mit Abstand.</strong> Jede Frage kommt nach einem Tag, drei Tagen, einer Woche und so weiter zurück.</li>
+        <li><strong>Mit Belegen.</strong> Zahlen haben eine Quelle, und die Grenzen der Quelle stehen dabei.</li>
+        <li><strong>Cloud oder lokal.</strong> Das Abschlussprojekt läuft auch mit einem freien Modell auf dem eigenen Rechner.</li>
+      </ul>
+      <p><a href={url('markt')}>Was deutsche Stellenanzeigen verlangen.</a><br /><a href={url('ueber')}>Warum genau so? Die Studienlage und ihre Grenzen.</a></p>
+    </div>
+  </section>
+</Basis>
+
+<script>
+  import { aktuelleLektion, beiAenderung, faelligeIds, istFertig, laden, level, xpGesamt } from '../scripts/engine';
+  import { LEVEL, MODULE, lektionenVon } from '../data/kurs';
+  import { url } from '../config';
+  function zeigen() {
+    const z = laden(); const xp = xpGesamt(z); const l = level(xp);
+    const nr = LEVEL.findIndex((x) => x.name === l.name); const naechst = LEVEL[nr + 1];
+    document.querySelector('[data-kw-naechster]')!.textContent = naechst ? `noch ${naechst.ab - xp} XP bis ${naechst.name}` : 'höchster Rang erreicht';
+    document.querySelector<HTMLElement>('[data-kw-balken]')!.style.width = `${naechst ? Math.round((100 * (xp - LEVEL[nr].ab)) / (naechst.ab - LEVEL[nr].ab)) : 100}%`;
+    const n = Object.keys(z.lektionen).length;
+    if (n) {
+      const m = MODULE.find((x) => !istFertig(aktuelleLektion(x.id).id));
+      const a = document.querySelector<HTMLAnchorElement>('[data-kw-weiter]')!;
+      if (m) { const x = aktuelleLektion(m.id); a.textContent = `Weiter mit Modul ${m.nr}, ${x.nr}: ${x.titel}`; a.href = url(`lektion/${x.id}`); }
+      else { a.textContent = 'Fortschritt ansehen'; a.href = url('fortschritt'); }
+      document.querySelector('[data-kw-weiter-info]')!.textContent = `${n} ${n === 1 ? 'Lektion' : 'Lektionen'} geschafft.`;
+    }
+    document.querySelector<HTMLElement>('[data-kw-wh]')!.hidden = !faelligeIds(z).length;
+    MODULE.forEach((m) => {
+      const liste = lektionenVon(m); const f = liste.filter((x) => z.lektionen[x.id]).length;
+      if (f) document.querySelector(`[data-mk="${m.id}"] [data-mk-stand]`)!.textContent = `${f} von ${liste.length} Lektionen geschafft`;
+    });
+  }
+  zeigen(); beiAenderung(zeigen);
+</script>
+
+<style>
+  .held { padding-top: 3rem; padding-bottom: 1rem; }
+  .held h1 { max-width: 20ch; }
+  .einstieg { font-size: 1.15rem; max-width: 42rem; }
+  .leise-text { color: var(--leise); }
+  .weiter { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin: 1.6rem 0 2rem; }
+  .rangleiste { max-width: 24rem; }
+  .rang-zeile { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 0.4rem; font-size: 0.95rem; }
+  .balken { height: 8px; background: var(--tief); border-radius: 4px; overflow: hidden; border: 1px solid var(--flaeche); }
+  .balken span { display: block; height: 100%; width: 0; background: var(--akzent); transition: width 0.6s; }
+  .raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.4rem; }
+  .mk { display: flex; flex-direction: column; padding: 1.2rem; border-radius: var(--radius); background: var(--flaeche-leicht); border: 1px solid var(--flaeche); color: var(--text); text-decoration: none; transition: border-color 0.2s; }
+  .mk:hover, .mk:focus-visible { border-color: var(--akzent); }
+  .mk h3 { margin: 0.1rem 0 0.4rem; font-size: 1.3rem; }
+  .mk p { margin-bottom: 0.6rem; }
+  .mk-nr { color: var(--akzent-hell); font-weight: 700; font-size: 0.9rem; }
+  .mk-knopf { pointer-events: none; align-self: flex-start; margin-top: auto; }
+</style>

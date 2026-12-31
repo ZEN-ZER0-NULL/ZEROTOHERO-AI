@@ -1,0 +1,31 @@
+---
+// Zeigt eine Datei aus public/ als Code, mit Kopieren und Herunterladen.
+import fs from 'node:fs';
+import { Code } from 'astro:components';
+import { url } from '../config';
+interface Props { datei: string; }
+const { datei } = Astro.props;
+const text = fs.readFileSync(`${process.cwd()}/public/${datei}`, 'utf8');
+---
+<div class="skript" data-kw-skript>
+  <div class="knoepfe">
+    <a class="knopf" href={url(datei)} download>{datei} herunterladen</a>
+    <button class="knopf zweit" type="button" data-kopieren>Code kopieren</button>
+  </div>
+  <details><summary>Code ansehen</summary><div class="code"><Code code={text} lang="python" theme="catppuccin-mocha" /></div></details>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-kw-skript]').forEach((box) => {
+    const b = box.querySelector<HTMLButtonElement>('[data-kopieren]')!;
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(box.querySelector('pre')!.textContent ?? ''); b.textContent = 'Kopiert'; }
+      catch { box.querySelector('details')!.open = true; getSelection()?.selectAllChildren(box.querySelector('pre')!); b.textContent = 'Markiert, jetzt Strg + C'; }
+    });
+  });
+</script>
+<style>
+  .skript { margin: 1.2rem 0; }
+  .knoepfe { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+  summary { cursor: pointer; font-weight: 700; color: var(--akzent-hell); padding: 0.3rem 0; }
+  .code :global(pre) { max-height: 34rem; overflow: auto; }
+</style>

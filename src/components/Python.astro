@@ -1,0 +1,113 @@
+---
+// Programmieraufgabe: Editor, Ausführung im Browser, automatische Tests. id = Übung aus src/data/uebungen.ts.
+import Station from './Station.astro';
+import { UEBUNGEN } from '../data/uebungen';
+interface Props { id: string; }
+const { id } = Astro.props;
+const u = UEBUNGEN.find((x) => x.id === id);
+if (!u) throw new Error(`Übung ${id} fehlt in src/data/uebungen.ts`);
+---
+<Station id={id} titel={u.titel} art="Programmieraufgabe">
+  <div data-kw-python={id} data-start={u.start} data-tests={JSON.stringify(u.tests)}>
+    <Fragment set:html={u.text} />
+    <label class="py-label" for={`ed-${id}`}>Dein Code</label>
+    <textarea class="py-editor" id={`ed-${id}`} spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea>
+    <div class="py-knoepfe">
+      <button class="knopf" type="button" data-py-los>Ausführen und prüfen</button>
+      <button class="knopf zweit" type="button" data-py-zurueck>Zurücksetzen</button>
+    </div>
+    <p class="leise klein">Strg + Enter führt aus. Tab rückt ein, Esc und dann Tab verlässt das Feld.</p>
+    <div data-py-ausgabe aria-live="polite"></div>
+    <details><summary>Tipp</summary><p>{u.tipp}</p></details>
+    <details><summary>Musterlösung</summary><pre><code>{u.loesung}</code></pre></details>
+  </div>
+</Station>
+
+<script>
+  import { station } from '../scripts/station';
+  import { codeMerken, codeVon } from '../scripts/engine';
+  import { ausfuehren, starten, type Ergebnis } from '../scripts/python';
+
+  const neu = (tag: string, text = '', klasse = '') => { const e = document.createElement(tag); e.textContent = text; if (klasse) e.className = klasse; return e; };
+
+  document.querySelectorAll<HTMLElement>('[data-kw-python]').forEach((box) => {
+    const s = station(box.closest('[data-kw-check]') as HTMLElement);
+    const uid = box.dataset.kwPython!; const start = box.dataset.start!;
+    const tests = JSON.parse(box.dataset.tests!) as [string, string][];
+    const ta = box.querySelector('textarea')!; const aus = box.querySelector<HTMLElement>('[data-py-ausgabe]')!;
+    const los = box.querySelector<HTMLButtonElement>('[data-py-los]')!; const zurueck = box.querySelector<HTMLButtonElement>('[data-py-zurueck]')!;
+    ta.value = codeVon(uid) ?? start;
+    ta.rows = Math.min(26, Math.max(10, start.split('\n').length + 5));
+    if (s.bestanden()) s.melden('Bereits gelöst. Du kannst weiter ausprobieren.', 'gut');
+    const merken = () => codeMerken(uid, ta.value === start ? undefined : ta.value);
+    ta.addEventListener('input', merken);
+    ta.addEventListener('focus', () => { starten().catch(() => {}); }, { once: true });
+
+    async function pruefen() {
+      if (los.disabled) return;
+      los.disabled = true; s.melden('');
+      aus.replaceChildren(neu('p', 'Python läuft. Beim ersten Mal dauert das Laden ein paar Sekunden.', 'leise'));
+      let r: Ergebnis;
+      try { r = await ausfuehren(ta.value, tests); } catch (e) { r = { out: '', err: (e as Error).message, tests: [] }; }
+      aus.replaceChildren();
+      if (r.out) aus.append(neu('p', 'Ausgabe', 'py-label'), neu('pre', r.out));
+      if (r.tests.length) {
+        const ul = neu('ul', '', 'py-tests');
+        for (const [name, ok, text] of r.tests) {
+          const li = neu('li', '', ok ? 'ok' : 'nein');
+          li.append(neu('b', ok ? 'Bestanden' : 'Offen'), ` ${name}`);
+          if (text) li.append(neu('small', text));
+          ul.append(li);
+        }
+        aus.append(ul);
+      }
+      const n = r.tests.filter((t) => t[1]).length;
+      if (r.err) s.fehl(`Dein Code bricht ab. ${r.err}`);
+      else if (n === tests.length) s.bestehen('Alle Tests bestanden.');
+      else s.fehl(`${n} von ${tests.length} Tests bestanden.`);
+      los.disabled = false;
+    }
+    los.addEventListener('click', pruefen);
+
+    let sicher = 0;
+    zurueck.addEventListener('click', () => {
+      if (sicher) { clearTimeout(sicher); sicher = 0; ta.value = start; merken(); aus.replaceChildren(); zurueck.textContent = 'Zurücksetzen'; return; }
+      zurueck.textContent = 'Eigenen Code verwerfen?';
+      sicher = window.setTimeout(() => { sicher = 0; zurueck.textContent = 'Zurücksetzen'; }, 4000);
+    });
+
+    let esc = false;
+    ta.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { esc = true; return; }
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); void pruefen(); return; }
+      const a = ta.selectionStart; const b = ta.selectionEnd; const zeile = ta.value.slice(0, a).split('\n').pop()!;
+      if (e.key === 'Tab' && !esc) {
+        e.preventDefault();
+        if (e.shiftKey) { const n = Math.min(4, zeile.length - zeile.trimStart().length); const z = a - zeile.length; if (n) ta.setRangeText('', z, z + n, 'preserve'); }
+        else ta.setRangeText('    ', a, b, 'end');
+        merken();
+      }
+      if (e.key === 'Enter' && !e.isComposing) {
+        e.preventDefault();
+        ta.setRangeText('\n' + zeile.match(/^\s*/)![0] + (zeile.trimEnd().endsWith(':') ? '    ' : ''), a, b, 'end');
+        merken();
+      }
+      if (e.key !== 'Shift') esc = false;
+    });
+  });
+</script>
+
+<style>
+  .py-label, :global([data-py-ausgabe] .py-label) { display: block; font-weight: 700; margin: 0 0 0.35rem; }
+  .py-editor { width: 100%; font-family: var(--mono); font-size: 0.88rem; line-height: 1.55; tab-size: 4; white-space: pre; overflow: auto; resize: vertical; background: var(--flaeche-leicht); padding: 0.8rem 0.9rem; border-radius: var(--radius-klein); }
+  .py-knoepfe { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 0.8rem 0; }
+  @media (max-width: 640px) { .py-editor { font-size: 16px; } }
+  :global([data-py-ausgabe] pre) { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 16rem; margin: 0 0 1rem; }
+  :global(.py-tests) { list-style: none; padding: 0; margin: 0 0 1rem; }
+  :global(.py-tests li) { padding: 0.45rem 0; border-top: 1px solid var(--flaeche); margin: 0; }
+  :global(.py-tests .ok b) { color: var(--gut); }
+  :global(.py-tests .nein b) { color: var(--fehler); }
+  :global(.py-tests small) { display: block; color: var(--leise); overflow-wrap: anywhere; font-size: 0.9rem; }
+  details { margin: 0.4rem 0; }
+  summary { cursor: pointer; font-weight: 700; color: var(--akzent-hell); padding: 0.3rem 0; }
+</style>

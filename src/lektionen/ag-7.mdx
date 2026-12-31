@@ -1,0 +1,42 @@
+---
+checks: [q1, au1, q2]
+spick:
+  - { t: "Zustand", v: "liegt außerhalb des Modells, z. B. in einer Datei" }
+  - { t: "Verifikation", v: "Prüfung durch Code, nicht durch Selbstauskunft" }
+  - { t: "for … else", v: "else läuft nur ohne break" }
+---
+<Karte titel="Warum lange Aufgaben scheitern">
+Bei Aufgaben über viele Stunden wird der Kontext voll, die Sitzung bricht ab, oder das Modell meldet „fertig“, obwohl die Hälfte fehlt. Mit einem besseren Prompt allein ist das nicht zu lösen.
+
+Die Antwort sind zwei Dinge außerhalb des Modells: ein gespeicherter **Zustand** (State) und eine unabhängige Prüfung (**Verifikation**).
+</Karte>
+
+<ImBeruf>
+Das betrifft alles, was länger läuft als ein Gespräch: hunderte Dokumente migrieren, einen Datenbestand bereinigen, eine Codebasis umstellen. Verantwortliche wollen dann wissen: Was ist erledigt, was ist geprüft, was hängt? Ein Agent ohne gespeicherten Stand kann keine dieser Fragen beantworten.
+</ImBeruf>
+
+<Karte titel="Vier typische Fehler und ihr Gegenmittel">
+Anthropic beschreibt diese Muster aus eigener Praxis. [Belegt] <Beleg id="anthropic-lang">Primärquelle, kein Peer-Review</Beleg>
+
+- **Alles auf einmal bauen wollen:** nur eine Teilaufgabe pro Runde.
+- **Zu früh „fertig“ melden:** eine Liste aller Teilaufgaben, anfangs alle auf „nicht bestanden“.
+- **Chaos hinterlassen:** Git-Commits und eine Fortschrittsdatei am Ende jeder Runde.
+- **Ungeprüft abhaken:** Test aus Nutzersicht, bevor etwas als bestanden gilt.
+</Karte>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-au-2']} />
+
+<Karte titel="Wer setzt den Haken?">
+```python
+baue("login")                    # der Agent arbeitet
+if pruefe("login") is True:      # dein Code prüft
+    aufgabe["status"] = "bestanden"
+```
+
+Was der Agent über seine eigene Arbeit sagt, ist eine Behauptung. Erst die Prüfung macht daraus ein Ergebnis. Scheitert eine Teilaufgabe mehrfach, wird sie als „blockiert“ markiert und einem Menschen vorgelegt, statt den Rest aufzuhalten.
+</Karte>
+<Merke>Der Zustand liegt außerhalb des Modells, und den Haken setzt dein Code.</Merke>
+
+<Python id="au1" />
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-au-1']} />

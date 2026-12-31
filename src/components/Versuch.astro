@@ -1,0 +1,42 @@
+---
+// Kleines Experiment zum Anfassen. art = Schlüssel aus src/scripts/versuche.ts.
+interface Props { art: string; titel: string; }
+const { art, titel } = Astro.props;
+---
+<section class="versuch" data-kw-versuch={art}>
+  <p class="v-titel">Ausprobieren: {titel}</p>
+  <div data-v-inhalt></div>
+</section>
+<script>
+  import { VERSUCHE } from '../scripts/versuche';
+  document.querySelectorAll<HTMLElement>('[data-kw-versuch]').forEach((el) => {
+    const v = VERSUCHE[el.dataset.kwVersuch!];
+    const box = el.querySelector<HTMLElement>('[data-v-inhalt]')!;
+    box.innerHTML = v.html; v.start(box);
+  });
+</script>
+<style is:global>
+  .versuch { margin: 1.4rem 0; padding: 1rem 1.2rem; border: 1px solid var(--flaeche); border-radius: var(--radius); background: var(--flaeche-leicht); }
+  .versuch .v-titel { font-weight: 700; margin-bottom: 0.7rem; }
+  .versuch .v-knoepfe { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.6rem 0; }
+  .versuch .v-knoepfe button { font: inherit; font-size: 0.95rem; padding: 0.45em 0.9em; border-radius: 999px; border: 2px solid var(--leise-dunkel); background: transparent; color: var(--text); cursor: pointer; }
+  .versuch .v-knoepfe button[aria-pressed='true'] { border-color: var(--akzent); color: var(--akzent-hell); background: color-mix(in srgb, var(--akzent) 12%, transparent); }
+  .versuch .v-knoepfe button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .versuch .v-feld { background: var(--tief); border-radius: var(--radius-klein); padding: 0.8rem 1rem; margin-top: 0.8rem; }
+  .versuch .v-feld > :last-child { margin-bottom: 0; }
+  .versuch pre { border: 0; padding: 0.4rem 0; margin: 0 0 0.4rem; background: none !important; white-space: pre-wrap; }
+  .versuch label { display: block; margin: 0.6rem 0 0.2rem; }
+  .versuch input[type='range'] { width: 100%; accent-color: var(--akzent); }
+  .versuch input[type='text'], .versuch input[type='number'] { width: 100%; }
+  .versuch .v-log { list-style: none; padding: 0; margin: 0; }
+  .versuch .v-log li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.6rem; }
+  .versuch .v-log b { color: var(--akzent-hell); }
+  .versuch .v-seg { display: flex; height: 1.6rem; background: var(--tief); border-radius: var(--radius-klein); overflow: hidden; margin-top: 0.8rem; }
+  .versuch .v-seg i { display: block; background: var(--akzent); border-right: 1px solid var(--tief); }
+  .versuch .v-seg i.fest { background: var(--warnung); }
+  .versuch .v-seg i.kurz { background: var(--leise-dunkel); }
+  .versuch .v-treffer { display: grid; grid-template-columns: 1fr 3.5rem; gap: 0.6rem; margin-bottom: 0.4rem; }
+  .versuch .v-spur { height: 1rem; background: var(--flaeche); position: relative; margin: 0.6rem 0; border-radius: 4px; }
+  .versuch .v-spur i { position: absolute; top: 0; bottom: 0; background: var(--akzent); border-radius: 4px; }
+  .versuch .v-spur i.punkt { top: -4px; bottom: -4px; width: 4px; background: var(--text); }
+</style>

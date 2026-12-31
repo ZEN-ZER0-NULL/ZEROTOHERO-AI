@@ -1,0 +1,46 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "AI Engineer", v: "baut Anwendungen mit fertigen Modellen" }
+  - { t: "ML Engineer", v: "trainiert und betreibt Modelle" }
+  - { t: "Data Scientist", v: "gewinnt Erkenntnisse aus Daten" }
+---
+<Karte titel="Warum es diesen Beruf gibt">
+Früher brauchte fast jede KI-Anwendung ein eigenes Modell: Daten sammeln, beschriften, trainieren. Heute gibt es große Sprachmodelle fertig über eine Schnittstelle oder zum Herunterladen.
+
+Damit verschiebt sich die Arbeit. Die schwierige Frage ist oft nicht mehr „Wie trainiere ich ein Modell?“, sondern „Wie wird aus einem Modell, das manchmal falsch liegt, ein System, auf das sich ein Betrieb verlassen kann?“. Genau das ist **AI Engineering**. [Trainingswissen]
+</Karte>
+
+<ImBeruf>
+Ein Beispiel: Der Kundenservice soll Antwortvorschläge bekommen. Ein AI Engineer klärt mit dem Fachbereich, was eine gute Antwort ist, bindet Bestelldaten und Handbücher an, wählt ein Modell, misst die Trefferquote, begrenzt die Rechte und überwacht den Betrieb.
+</ImBeruf>
+
+<Karte titel="Was in den Stellenanzeigen steht">
+<Balken titel="Begriffe in 46 Anzeigen mit einem Titel wie „AI Engineer“ oder „KI-Entwickler“" werte={[['Python', 74], ['Schnittstellen (APIs)', 65], ['RAG und Suche', 52], ['Evaluation', 46], ['Prompting', 41], ['CI/CD', 39], ['Monitoring', 39], ['Cloud', 37], ['PyTorch oder TensorFlow', 4]]}>
+Kleine Stichprobe: Bei Python liegt das 95-%-Intervall zwischen 60 und 84 %, bei RAG zwischen 38 und 66 %. Stichwortsuche, einzelne Anzeigen sind doppelt oder nur am Rand passend.
+</Balken>
+
+[Belegt] <Beleg id="ba-stellen" /> Bibliotheken zum Trainieren eigener Modelle tauchen kaum auf. Kunden, Fachbereiche oder Stakeholder erwähnen 39 der 46 Anzeigen.
+</Karte>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-ae1-1']} />
+
+<Karte titel="Verwandte Berufe">
+| Beruf | Kernfrage | Typisches Ergebnis |
+| --- | --- | --- |
+| Data Scientist | Was verraten uns die Daten? | Analyse, Prognose |
+| ML Engineer | Wie trainiere und betreibe ich ein Modell? | trainiertes Modell in Produktion |
+| **AI Engineer** | Wie löse ich das Problem mit vorhandenen Modellen? | Anwendung mit KI |
+| Software Engineer | Wie baue ich das System zuverlässig? | Software |
+
+[Trainingswissen] Die Grenzen sind fließend, und Firmen benutzen die Titel uneinheitlich. Lies deshalb immer die Aufgaben, nicht nur die Überschrift.
+</Karte>
+
+<Karte titel="Der Beruf hat sich verändert">
+Eine Studie wertete niederländische Anzeigen für AI Engineers von 2018 bis 2021 aus. Von 391 erfassten Aufgaben entfielen etwa 39 % auf Softwareentwicklung und etwa 26 % auf das Modellieren, also Modelle entwickeln. [Belegt] <Beleg id="cain" />
+
+In den deutschen Anzeigen von Ende 2026 spielt das Training kaum noch eine Rolle. Land, Methode und Zeitraum sind verschieden, ein direkter Vergleich ist also nur ein Hinweis. Stabil geblieben ist der Kern: Es ist vor allem ein Softwareberuf.
+</Karte>
+<Merke>AI Engineers trainieren selten Modelle. Sie machen vorhandene Modelle verlässlich nutzbar.</Merke>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-ae1-2', 'q-ae1-3']} />

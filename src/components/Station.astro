@@ -1,0 +1,17 @@
+---
+// Rahmen für jede Prüfung. id = Prüfungs-ID innerhalb der Lektion (muss in "checks" im Frontmatter stehen).
+interface Props { id: string; titel: string; art?: string; }
+const { id, titel, art = 'Prüfung' } = Astro.props;
+---
+<section class="station" data-kw-check={id} aria-labelledby={`st-${id}`}>
+  <div class="station-kopf">
+    <h3 id={`st-${id}`}>{titel}</h3>
+    <span class="station-art" data-kw-status data-art={art}>{art}</span>
+  </div>
+  <slot />
+  <p class="meldung" data-kw-meldung role="status" aria-live="polite"></p>
+  <p class="skip"><button type="button" class="linkknopf klein" data-kw-skip>Hängt hier etwas? Prüfung überspringen</button></p>
+</section>
+<script>
+  import '../scripts/station';
+</script>

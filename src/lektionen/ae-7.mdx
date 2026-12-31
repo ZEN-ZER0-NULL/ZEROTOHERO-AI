@@ -1,0 +1,55 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Geschlossenes System", v: "abgegrenzter Nutzerkreis, kein Training mit Eingaben" }
+  - { t: "Art. 22 DSGVO", v: "Mensch entscheidet, nicht nur die KI" }
+  - { t: "Hochrisiko", v: "z. B. Bewerberauswahl" }
+---
+<Karte titel="Warum Recht am Anfang steht, nicht am Ende">
+Ein Assistent, der Personaldaten an einen fremden Dienst schickt, lässt sich nach dem Start kaum noch reparieren. Wo Daten hinfließen, wer entscheidet und was protokolliert wird, sind Fragen des Aufbaus.
+
+Diese Lektion ist ein Überblick und keine Rechtsberatung. Im Betrieb gehören Datenschutzbeauftragte und, wo vorhanden, der Betriebsrat früh an den Tisch.
+</Karte>
+
+<ImBeruf>
+AI Act und Governance stehen in 24 % der ausgewerteten KI-Stellenanzeigen, Datenschutz oder DSGVO in 16 %. <Beleg id="ba-stellen" /> Gleichzeitig nennen Unternehmen ohne KI Datenschutz (61 %) und unklare Rechtsfolgen (60 %) als Hindernis. [Belegt] <Beleg id="destatis" /> Wer das erklären kann, bringt Projekte voran.
+</ImBeruf>
+
+<Karte titel="Datenschutz: drei Kernpunkte">
+Die deutschen Aufsichtsbehörden sagen dazu [Belegt] <Beleg id="dsk" />:
+
+- **Geschlossene Systeme sind vorzugswürdig:** begrenzter Nutzerkreis, und der Anbieter trainiert nicht mit den Eingaben. (Abschnitt 1.7)
+- **Namen löschen reicht oft nicht:** Der Personenbezug kann sich aus dem Zusammenhang ergeben. (Abschnitt 3.1)
+- **Ergebnisse prüfen:** Aussagen über Personen dürfen nicht ungeprüft weiterverwendet werden. (Abschnitt 3.3)
+
+Ein lokales Modell vermeidet die Übermittlung an einen Anbieter. Eine Rechtsgrundlage für die Verarbeitung brauchst du trotzdem.
+</Karte>
+
+<Karte titel="Der Mensch entscheidet wirklich">
+Entscheidungen mit rechtlicher Wirkung darf grundsätzlich nicht allein eine Maschine treffen (Art. 22 DSGVO). Ein Mensch, der nur noch „OK“ klickt, genügt nicht: Er braucht einen echten Spielraum, genug Zeit und die nötigen Informationen. [Belegt] <Beleg id="dsk">Datenschutzkonferenz 2024, Abschnitt 1.6</Beleg>
+
+Für die Oberfläche heißt das: Begründung und Quellen zeigen, Ablehnen so leicht machen wie Zustimmen.
+</Karte>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-ae7-1', 'q-ae7-2']} />
+
+<Karte titel="EU AI Act: Risiko entscheidet">
+| Stufe | Beispiel aus der Arbeitswelt | Gilt |
+| --- | --- | --- |
+| Verboten | Emotionserkennung am Arbeitsplatz | seit 2. Februar 2025 |
+| Hoch | Software, die Lebensläufe sortiert | ab 2. Dezember 2027 |
+| Transparenz | Chatbot muss erkennbar sein | seit August 2026 |
+| Minimal | Spamfilter | keine besonderen Regeln |
+
+[Belegt] <Beleg id="ai-act" /> Dazu kommt seit dem 2. Februar 2025 die Pflicht zur **KI-Kompetenz**: Wer KI einsetzt, muss sich um das nötige Wissen der Beteiligten kümmern. [Trainingswissen]
+</Karte>
+
+<Karte titel="Weitere Fragen vor dem Start">
+- Darf ich diese Texte, Bilder oder diesen Code überhaupt verarbeiten (Urheberrecht, Verträge)?
+- Wer haftet und wer ist erreichbar, wenn das System Unsinn macht?
+- Werden Gruppen schlechter behandelt? Hast du das gemessen?
+- Was steht im Protokoll, und wann wird es gelöscht?
+</Karte>
+<Merke>Kläre zuerst, welche Daten wohin fließen und wer am Ende entscheidet.</Merke>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-ae7-3']} />

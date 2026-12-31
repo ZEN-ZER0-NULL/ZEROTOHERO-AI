@@ -1,0 +1,38 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Beleg from '../components/Beleg.astro';
+import { SEITE, url } from '../config';
+---
+<Basis titel="Über das Projekt">
+  <section class="huelle text seite">
+    <h1>Über {SEITE.name}</h1>
+    <p>{SEITE.mission}</p>
+    <p>Der Kurs gehört zur Zero-to-Hero-Reihe von <a href="https://github.com/ZEN-ZER0-NULL">ZEN-ZER0-NULL</a>. Er ist kostenlos, braucht keine Anmeldung und keine bezahlten Dienste.</p>
+
+    <h2>So funktioniert der Kurs</h2>
+    <ul>
+      <li><strong>Lektionen</strong> beginnen mit dem Warum und dem Einsatz im Beruf. Danach folgen Erklärung, Merksatz und Fragen.</li>
+      <li><strong>Python im Browser:</strong> Dein Code läuft in deinem Browser, nicht auf einem Server. Tests prüfen ihn sofort.</li>
+      <li><strong>Wiederholen</strong> holt fällige Fragen nach 1, 3, 7, 14, 30 und 60 Tagen zurück.</li>
+      <li><strong>Fortschritt</strong> liegt nur in deinem Browser. Unter <a href={url('fortschritt')}>Fortschritt</a> kannst du ihn sichern.</li>
+    </ul>
+
+    <h2 id="forschung">Warum der Kurs so aufgebaut ist</h2>
+    <p>Keine dieser Studien wurde mit KI-Kursen gemacht. Die Übertragung ist begründet, aber nicht nachgewiesen.</p>
+    <table>
+      <thead><tr><th scope="col">Methode</th><th scope="col">Was die Forschung zeigt</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Selbst machen statt nur lesen</th><td>Aktives Lernen verbesserte Prüfungsleistungen im Mittel um 0,47 Standardabweichungen gegenüber Vorlesungen. [Belegt] <Beleg id="freeman" /></td></tr>
+        <tr><th scope="row">Mit Abstand wiederholen</th><td>Verteiltes Üben im Unterricht: d = 0,54 (95-%-Intervall 0,31 bis 0,77). [Belegt] <Beleg id="mawson" /> Die genauen Abstände hier sind ein Richtwert.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Entstehung</h2>
+    <p>Idee, Ziele und Entscheidungen kommen von ZEN-ZER0-NULL. Texte, Übungen und Code entstehen mit Claude, einer KI von Anthropic. Auch so können Fehler drinstecken. Der Kurs nennt im Abschlussprojekt ein Produkt desselben Anbieters, daneben steht ein Weg ohne Anbieter mit einem lokalen Modell.</p>
+    <p>Etwas falsch oder unklar? <a href={`${SEITE.repo}/issues`}>Öffne ein Issue</a>, am besten mit Quelle.</p>
+
+    <h2>Lizenzen</h2>
+    <p>Inhalte: CC BY-SA 4.0. Code: MIT. Python im Browser: <a href="https://brython.info">Brython</a>, BSD-3-Clause (<a href={url('python/LICENSE-brython.txt')}>Lizenztext</a>). Schrift: Atkinson Hyperlegible, SIL Open Font License.</p>
+  </section>
+</Basis>
+<style>.seite { padding-top: 2.5rem; }</style>

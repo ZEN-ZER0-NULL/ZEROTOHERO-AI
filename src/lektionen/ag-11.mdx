@@ -1,0 +1,105 @@
+---
+checks: [q1, pr1, q2]
+spick:
+  - { t: "Cloud", v: "<code>python coding_agent.py</code>" }
+  - { t: "Lokal", v: "<code>python coding_agent.py --lokal</code>" }
+  - { t: "Auslastung prüfen", v: "<code>ollama ps</code>" }
+---
+<Karte titel="Was du jetzt zusammensetzt">
+Schleife, Werkzeuge, Rechte, Verifikation und Trace kommen in eine Funktion. Diese Software rund um das Modell heißt in der Fachsprache **Agent Harness**. Werkzeuge wie Claude Code oder Codex sind im Kern genau das, nur viel größer.
+
+Du programmierst sie erst hier im Browser. Danach läuft derselbe Aufbau auf deinem Rechner mit einem echten Modell, in der Cloud oder lokal.
+</Karte>
+
+<ImBeruf>
+Coding-Agenten nennen 9 % der ausgewerteten KI-Stellenanzeigen, das Wort „Harness“ nur 3 von 268. <Beleg id="ba-stellen" /> Such also nach „Agentic AI“ oder „AI Engineer“. Der Aufbau selbst ist messbar wichtig: Bei drei ähnlich starken Modellen änderte ein anderer Harness das Ergebnis um 8,5 bis 13,0 Punkte, ein anderes Modell um 2,5 bis 5,0. [Belegt] <Beleg id="zhang">Zhang u. a. 2026, Preprint, 100 Aufgaben, je 2 Läufe</Beleg> In einer anderen Studie schrumpfte der Abstand zwischen zwei Harnesses bei stärkeren Modellen von etwa 6 auf 2,67 Punkte. [Belegt] <Beleg id="hu">Hu u. a. 2026, Preprint, 300 Aufgaben, Einzelläufe</Beleg> Ob der Vorteil bleibt, ist offen.
+</ImBeruf>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-pr-2']} />
+
+<Python id="pr1" />
+
+## Jetzt mit einem echten Modell
+
+Dieses Skript ist derselbe Agent für deinen Rechner. Es legt ein kleines Projekt mit einem Fehler an, und der Agent repariert ihn, bis die Tests grün sind. Vor jedem Schreiben fragt es dich.
+
+<Skript datei="coding_agent.py" />
+
+Leg einen leeren Ordner an, speichere das Skript dort und richte Python ein. Die virtuelle Umgebung ist unter vielen Linux-Distributionen Pflicht, weil `pip` das System sonst nicht anfassen darf.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install anthropic
+```
+
+Wähle danach einen der beiden nächsten Wege: Cloud oder lokal.
+
+## Weg A: Modell in der Cloud
+
+1. Melde dich an: mit `ant auth login` (Kommandozeilenprogramm des Anbieters, [Anleitung](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)) oder mit einem API-Schlüssel in der Umgebungsvariable `ANTHROPIC_API_KEY`. Schreib Schlüssel nie in den Code.
+2. Setz dir in der Konsole des Anbieters ein Ausgabenlimit. Der Zugang zur Schnittstelle kostet extra und ist unabhängig von einem Chat-Abo.
+3. Starte den Agenten:
+
+```bash
+python coding_agent.py
+```
+
+Der Aufbau funktioniert auch mit anderen Anbietern. Nur der Client und die Feldnamen ändern sich.
+
+## Weg B: Modell auf dem eigenen Rechner
+
+Ein lokales Modell kostet nichts pro Aufruf, und die Eingaben bleiben auf dem Rechner. [Belegt] <Beleg id="ollama-faq" /> Dafür ist ein kleines Modell schwächer. **Ollama** versteht dieselbe Schnittstelle wie das Skript, einschließlich Tool Use. [Belegt] <Beleg id="ollama-api" />
+
+Entscheidend ist der Grafikspeicher (VRAM). Modell und Kontext müssen hineinpassen, sonst rechnet der Prozessor mit und es wird deutlich langsamer.
+
+| Grafikspeicher | Modell zum Einstieg | Dateigröße |
+| --- | --- | --- |
+| 4 GB | `qwen3.5:2b` | 2,7 bis 3,1 GB |
+| 8 GB | `qwen3.5:4b` | 3,3 bis 4,0 GB |
+| 12 GB | `qwen3.5:9b` | 6,6 bis 7,6 GB |
+
+[Belegt] <Beleg id="qwen-ollama">Dateigrößen nach Ollama-Bibliothek</Beleg> Die Zuordnung zum Grafikspeicher ist eine Empfehlung dieses Kurses, damit Platz für den Kontext bleibt, und nicht auf Hardware gemessen. Mit 8 GB kannst du auch `qwen3.5:9b` probieren, dann wird es knapp.
+
+## Weg B: Einrichten
+
+**Arch Linux mit NVIDIA-Karte** (Paket `ollama-cuda` [Belegt] <Beleg id="arch-ollama" />):
+
+```bash
+sudo pacman -S ollama-cuda
+sudo systemctl enable --now ollama
+ollama pull qwen3.5:4b
+```
+
+Für andere Linux-Distributionen, Windows und macOS gibt es Installationspakete auf [ollama.com/download](https://ollama.com/download). Danach gilt derselbe `ollama pull`.
+
+**Kontext vergrößern.** Unter 24 GiB Grafikspeicher nimmt Ollama nur 4.000 Tokens. [Belegt] <Beleg id="ollama-kontext" /> Das ist für einen Agenten zu wenig: Teile des Verlaufs können wegfallen. Öffne `sudo systemctl edit ollama`, trag das ein und starte mit `sudo systemctl restart ollama` neu:
+
+```ini
+[Service]
+Environment="OLLAMA_CONTEXT_LENGTH=16000"
+```
+
+**Starten und prüfen:**
+
+```bash
+python coding_agent.py --lokal
+ollama ps        # in einem zweiten Terminal
+```
+
+Steht bei `PROCESSOR` „100% GPU“, passt alles in den Grafikspeicher. Sonst verkleinere den Kontext oder nimm ein kleineres Modell. Hast du Platz übrig, vergrößere den Kontext: Ollama selbst empfiehlt für Agenten mindestens 64.000 Tokens, dieses kleine Projekt braucht weniger.
+
+<Hinweis titel="Was du von einem kleinen Modell erwarten kannst">
+Der Hersteller gibt für Qwen3.5-4B im Werkzeugtest BFCL-V4 50,3 Punkte an. [Belegt] <Beleg id="qwen-karte">Herstellerangabe</Beleg> Fehlversuche sind also normal. Genau dafür hast du Schrittlimit, Verifikation und Trace gebaut. Ob das kleine Modell diese Aufgabe zuverlässig schafft, ist hier nicht gemessen. Finde es mit einem Eval aus Lektion 8 heraus.
+</Hinweis>
+
+## So wird daraus ein Portfolio-Projekt
+
+- Ergänze fünf eigene Fehler als Eval und miss die Quote über mehrere Läufe.
+- Vergleiche ein lokales mit einem Cloud-Modell: Quote mit Konfidenzintervall, Dauer, Kosten.
+- Schalte einzelne Teile ab und zeig, was sich ändert.
+- Lass die Tests in einem Container laufen.
+- Biete ein Werkzeug über das offizielle MCP-SDK an.
+- Schreib in die README, was nicht funktioniert hat und woran du es im Trace erkannt hast.
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-pr-1', 'q-lo-1']} />

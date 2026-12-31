@@ -1,0 +1,33 @@
+---
+import Basis from '../layouts/Basis.astro';
+import { QUELLEN } from '../data/quellen';
+const THEMEN = [['beruf', 'Beruf und Arbeitsmarkt'], ['agenten', 'Technik und KI-Agenten'], ['lokal', 'Lokale Modelle'], ['recht', 'Recht und Datenschutz'], ['lernen', 'Lernforschung']] as const;
+---
+<Basis titel="Quellen" beschreibung="Alle Quellen des Kurses mit Belegstärke und Grenzen.">
+  <section class="huelle text seite">
+    <h1>Quellen und ihre Grenzen</h1>
+    <p>So sind Aussagen im Kurs gekennzeichnet:</p>
+    <ul>
+      <li><strong>[Belegt]</strong> in der verlinkten Quelle nachgelesen, bei langen Arbeiten in Auszügen oder in der Zusammenfassung.</li>
+      <li><strong>[Trainingswissen]</strong> Grundwissen der KI, die den Kurs mitgeschrieben hat. Nicht einzeln geprüft.</li>
+      <li><strong>[Nicht verifizierbar]</strong> keine belastbare Quelle gefunden.</li>
+    </ul>
+    <p>Alles Übrige zum Programmieren ist gängiges Praxiswissen, die Übungen sind durch Tests geprüft. Internetquellen wurden am 31.12.2026 oder kurz davor gelesen.</p>
+    {THEMEN.map(([id, titel]) => (
+      <>
+        <h2>{titel}</h2>
+        <ol>
+          {QUELLEN.filter((q) => q.thema === id).map((q) => (
+            <li id={q.id}><a href={q.url}>{q.titel}</a> <span class="art">[{q.art}]</span><br /><span class="leise klein">{q.hinweis}</span></li>
+          ))}
+        </ol>
+      </>
+    ))}
+  </section>
+</Basis>
+<style>
+  .seite { padding-top: 2.5rem; }
+  li { overflow-wrap: anywhere; margin-bottom: 0.8rem; scroll-margin-top: 1rem; }
+  li:target { outline: 2px solid var(--akzent); outline-offset: 6px; border-radius: 4px; }
+  .art { color: var(--akzent-hell); font-size: 0.88rem; }
+</style>

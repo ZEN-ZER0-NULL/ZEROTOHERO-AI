@@ -1,0 +1,111 @@
+---
+// Tägliche Wiederholung: Quizfragen aus abgeschlossenen Lektionen, gemischt und in wachsenden Abständen.
+import Basis from '../layouts/Basis.astro';
+import { FRAGEN } from '../data/fragen';
+import { ALLE_LEKTIONEN } from '../data/kurs';
+import { url } from '../config';
+const fragen = FRAGEN.map((f) => { const l = ALLE_LEKTIONEN.find((x) => x.id === f.lektion)!; return { ...f, quelle: l.titel }; });
+---
+<Basis titel="Wiederholen" beschreibung="Tägliche Wiederholung mit Fragen aus deinen Lektionen">
+  <section class="huelle text seite" data-wh data-alle={JSON.stringify(fragen)}>
+    <h1>Wiederholen</h1>
+    <p>Hier kommen die Fragen aus deinen abgeschlossenen Lektionen zurück, gemischt über alle Themen, jeden Tag ein paar Minuten.</p>
+    <p class="gross" data-wh-stand></p>
+    <p data-wh-start hidden><button class="knopf" type="button" data-wh-los>Wiederholung starten</button></p>
+
+    <div class="wh-karte" data-wh-karte hidden>
+      <p class="leise klein" data-wh-quelle></p>
+      <p class="wh-frage" data-wh-frage tabindex="-1"></p>
+      <form data-wh-form class="wh-form"></form>
+      <div class="wh-loesung" data-wh-loesung hidden aria-live="polite"></div>
+      <p class="leise klein" data-wh-rest></p>
+    </div>
+    <div data-wh-fertig hidden>
+      <h2>Für heute geschafft</h2>
+      <p data-wh-bilanz></p>
+    </div>
+
+    <details class="warum">
+      <summary>Warum so?</summary>
+      <p><strong>Abrufen statt nochmal lesen.</strong> Eine Meta-Analyse von 222 Studien in echten Klassen fand im Mittel einen mittleren Vorteil (Hedges' g ≈ 0,50) für Quizze gegenüber anderen Lernformen (Yang et al., 2021).</p>
+      <p><strong>Verteilen statt pauken.</strong> Für verteiltes gegenüber geballtem Abrufen ergab eine Meta-Analyse g = 0,74 (Latimier et al., 2021, 29 Studien). Ob die Abstände wachsen oder gleich bleiben, machte dort keinen klaren Unterschied. Die Abstände hier (1, 3, 7, 14, 30, 60 Tage) sind deshalb ein üblicher Richtwert, kein Studienergebnis.</p>
+      <p class="leise klein">Quellen und Grenzen der Studien stehen unter <a href={url('quellen')}>Quellen</a>.</p>
+    </details>
+  </section>
+</Basis>
+
+<script>
+  import { antwortMerken, beiAenderung, bewerten, faelligeIds, fragenAufnehmen, heute, wiederholungen } from '../scripts/engine';
+  import { mischen } from '../scripts/station';
+  interface Frage { id: string; lektion: string; quelle: string; frage: string; richtig: string; falsch: string[]; erklaerung: string; }
+  const box = document.querySelector<HTMLElement>('[data-wh]')!;
+  const alle = JSON.parse(box.dataset.alle!) as Frage[];
+  const $ = <T extends HTMLElement = HTMLElement>(q: string) => box.querySelector<T>(q)!;
+  const faellige = () => faelligeIds().map((id) => alle.find((f) => f.id === id)).filter(Boolean) as Frage[];
+  fragenAufnehmen(alle);
+
+  let schlange: Frage[] = []; let nochmal = new Set<string>(); let gut = 0; let schlecht = 0; let laeuft = false;
+  function stand() {
+    const w = wiederholungen(); const n = faellige().length; const gesamt = alle.filter((f) => w[f.id]).length;
+    const naechst = Object.values(w).map((e) => e.faellig).filter((d) => d > heute()).sort()[0];
+    $('[data-wh-stand]').textContent = !gesamt
+      ? 'Noch nichts zu wiederholen. Sobald du die erste Lektion abgeschlossen hast, kommen ihre Fragen am nächsten Tag hierher.'
+      : n ? `Heute fällig: ${n} ${n === 1 ? 'Frage' : 'Fragen'}. Insgesamt im System: ${gesamt}.`
+      : `Heute ist nichts fällig. Nächste Wiederholung: ${naechst ? new Date(naechst + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) : 'offen'}.`;
+    $('[data-wh-start]').hidden = !n || laeuft;
+  }
+  function knopf(t: string) { const b = document.createElement('button'); b.className = 'knopf'; b.textContent = t; return b; }
+  function zeige() {
+    const f = schlange[0];
+    if (!f) {
+      laeuft = false;
+      $('[data-wh-karte]').hidden = true; $('[data-wh-fertig]').hidden = false;
+      $('[data-wh-bilanz]').textContent = `${gut} richtig, ${schlecht} daneben. Was danebenging, kommt morgen wieder. Was saß, kommt erst in ein paar Tagen.`;
+      return stand();
+    }
+    $('[data-wh-karte]').hidden = false; $('[data-wh-loesung]').hidden = true;
+    $('[data-wh-quelle]').textContent = f.quelle; $('[data-wh-frage]').textContent = f.frage;
+    $('[data-wh-rest]').textContent = `Noch ${schlange.length} in dieser Runde.`;
+    const form = $<HTMLFormElement>('[data-wh-form]'); form.replaceChildren();
+    mischen([f.richtig, ...f.falsch]).forEach((a) => {
+      const lab = document.createElement('label'); const inp = document.createElement('input');
+      inp.type = 'radio'; inp.name = 'wh'; inp.value = a; inp.required = true;
+      lab.append(inp, document.createTextNode(' ' + a)); form.append(lab);
+    });
+    form.append(knopf('Prüfen'));
+    form.onsubmit = (ev) => {
+      ev.preventDefault();
+      const ok = form.querySelector<HTMLInputElement>('input:checked')?.value === f.richtig;
+      form.querySelectorAll<HTMLInputElement>('input, button').forEach((x) => (x.disabled = true));
+      const l = $('[data-wh-loesung]'); l.hidden = false; l.replaceChildren();
+      const p = document.createElement('p'); p.className = ok ? 'gut' : 'fehler'; p.textContent = ok ? 'Richtig.' : `Nicht ganz. Richtig ist: ${f.richtig}`;
+      const e = document.createElement('p'); e.textContent = f.erklaerung;
+      const b = knopf('Weiter'); b.onclick = () => { schlange.shift(); if (!ok && !nochmal.has(f.id)) { nochmal.add(f.id); schlange.push(f); } zeige(); };
+      l.append(p, e, b); b.focus();
+      if (ok) gut++; else schlecht++;
+      if (!nochmal.has(f.id)) { antwortMerken(ok); bewerten(f.id, ok); }   // nur der erste Versuch zählt für den Abstand
+    };
+    $('[data-wh-frage]').focus();
+  }
+  $('[data-wh-los]').addEventListener('click', () => {
+    laeuft = true; schlange = mischen(faellige()).slice(0, 20); nochmal = new Set(); gut = 0; schlecht = 0;
+    $('[data-wh-start]').hidden = true; $('[data-wh-fertig]').hidden = true;
+    zeige();
+  });
+  stand();
+  beiAenderung(stand);
+</script>
+
+<style>
+  .seite { padding-top: 2rem; }
+  .gross { font-size: 1.15rem; }
+  .wh-karte { border: 1px solid var(--flaeche); border-radius: var(--radius); padding: 1.2rem 1.4rem; background: var(--flaeche-leicht); margin: 1.5rem 0; }
+  .wh-frage { font-size: 1.2rem; font-weight: 700; outline: none; }
+  .wh-form { display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-start; }
+  .wh-form :global(label) { cursor: pointer; }
+  .wh-loesung { margin-top: 1rem; }
+  .wh-loesung :global(.gut) { color: var(--gut); font-weight: 700; }
+  .wh-loesung :global(.fehler) { color: var(--warnung); font-weight: 700; }
+  .warum { margin-top: 2.5rem; }
+  .warum summary { cursor: pointer; font-weight: 700; color: var(--akzent-hell); margin-bottom: 0.8rem; }
+</style>

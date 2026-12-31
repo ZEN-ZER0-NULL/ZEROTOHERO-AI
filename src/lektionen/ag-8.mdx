@@ -1,0 +1,37 @@
+---
+checks: [q1, ev1, q2]
+spick:
+  - { t: "Erfolgsquote", v: "gelungene Läufe / alle Läufe" }
+  - { t: "pass^k", v: "alle k Versuche gelingen" }
+  - { t: "Immer angeben", v: "Anzahl Läufe und Konfidenzintervall" }
+---
+<Karte titel="Warum ein gelungener Lauf nichts beweist">
+Sprachmodelle antworten nicht jedes Mal gleich. Derselbe Agent, der die Demo besteht, kann beim nächsten Mal scheitern. Normale Softwaretests mit genau einem erwarteten Ergebnis reichen deshalb nicht.
+
+Ein **Eval** ist eine Sammlung von Aufgaben mit automatischer Prüfung, die du mehrmals laufen lässt. Du misst eine Quote statt einen Eindruck.
+</Karte>
+
+<ImBeruf>
+Evals beantworten die Fragen, die vor jedem produktiven Einsatz kommen: Ist die neue Version besser? Reicht das kleinere, billigere oder lokale Modell? Hat das Update etwas kaputt gemacht? Evaluation steht in 23 % der ausgewerteten KI-Stellenanzeigen, wobei die Stichwortsuche auch allgemeinere Bedeutungen trifft. <Beleg id="ba-stellen" />
+</ImBeruf>
+
+<Karte titel="Drei Zahlen, die du brauchst">
+- **Erfolgsquote:** Anteil der gelungenen Läufe.
+- **pass^k:** Wahrscheinlichkeit, dass **alle** k Versuche gelingen. Das zählt, wenn sich jemand darauf verlassen muss. Bei unabhängigen Läufen ist es die Quote hoch k.
+- **Konfidenzintervall:** Bei wenigen Läufen ist die Quote unscharf. Zeig den Bereich immer mit.
+</Karte>
+
+<Versuch art="evals" titel="Wie sicher ist deine Zahl?" />
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-ev-1', 'q-ev-2']} />
+
+<Karte titel="Wer bewertet die Antworten?">
+Am besten Code: Test grün, Datei vorhanden, Zahl richtig. Geht das nicht, kann ein zweites Modell bewerten (**LLM-as-a-Judge**).
+
+Starke Modelle stimmten in einer Studie zu über 80 % mit Menschen überein, bevorzugten aber teils die erste Antwort, längere Antworten oder den eigenen Stil. [Belegt] <Beleg id="zheng" /> Gleiche einen solchen Richter deshalb mit eigenen Stichproben ab.
+</Karte>
+<Merke>Ohne Eval weißt du nicht, ob eine Änderung geholfen hat. Du vermutest es nur.</Merke>
+
+<Python id="ev1" />
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-ev-3']} />

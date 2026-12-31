@@ -1,0 +1,45 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Eval", v: "Testaufgaben mit automatischer Prüfung" }
+  - { t: "Monitoring", v: "Qualität, Kosten, Dauer im Betrieb" }
+  - { t: "CI/CD", v: "Änderungen automatisch testen und ausliefern" }
+---
+<Karte titel="Warum Demos täuschen">
+Eine beeindruckende Demo ist oft an einem Nachmittag gebaut. Sie zeigt aber nur Fälle, die geklappt haben.
+
+Im Betrieb kommen Tippfehler, Sonderfälle, Lastspitzen und Angriffe. Dazu kann dasselbe Modell auf dieselbe Frage verschieden antworten. Die Arbeit, daraus ein verlässliches System zu machen, heißt **LLMOps**: Betrieb von Anwendungen mit Sprachmodellen.
+</Karte>
+
+<ImBeruf>
+In den ausgewerteten KI-Anzeigen stehen Cloud (27 %), Evaluation (23 %), Monitoring (21 %), CI/CD (21 %) und Docker oder Kubernetes (18 %). [Belegt] <Beleg id="ba-stellen" /> Wer nur Prompts schreiben kann, deckt also einen kleinen Teil des Berufs ab.
+</ImBeruf>
+
+<Karte titel="Woraus eine KI-Anwendung besteht">
+1. **Oberfläche:** Chat, Knopf in der Fachsoftware oder gar keine.
+2. **Backend:** nimmt Anfragen an, prüft Rechte, ruft das Modell über eine **API** auf.
+3. **Modell:** in der Cloud oder lokal.
+4. **Daten und Werkzeuge:** Dokumente, Datenbanken, andere Systeme.
+5. **Kontrolle:** Evals, Grenzen, Protokolle.
+
+Verpackt wird das meist in **Containern** (Docker), damit es überall gleich läuft. Vier von fünf Teilen sind klassische Softwarearbeit. [Trainingswissen]
+</Karte>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-ae5-1']} />
+
+<Karte titel="Qualität messen, vor und nach dem Start">
+**Vorher:** Ein Eval mit echten Beispielfällen läuft bei jeder Änderung automatisch mit, auch wenn der Anbieter nur eine neue Modellversion bringt.
+
+**Nachher:** Monitoring zeigt Fehlerquote, Kosten, Dauer und Rückmeldungen der Nutzer.
+
+Das ist mühsam: In einer Umfrage bei Microsoft nannten 76,6 % hohen Handaufwand beim Prüfen. <Beleg id="ms-llm">Preprint, 182 Antworten, Rücklauf unter 3 %</Beleg> In einer Interviewstudie sammelten Teams zwar Messwerte, 17 von 19 Befragten konnten daraus aber schwer konkrete Verbesserungen ableiten. [Belegt] <Beleg id="gap" />
+</Karte>
+
+<Karte titel="Klein ausliefern, schnell zurück">
+Neue Versionen gehen zuerst an wenige Nutzer (**Canary Release**) oder treten gegen die alte an (**A/B-Test**). Läuft etwas schief, schaltet man zurück.
+
+Dazu gehört ein Plan für den Ausfall: Was passiert, wenn das Modell nicht antwortet oder Unsinn liefert? Eine gute Anwendung sagt dann ehrlich, dass sie es nicht weiß, oder übergibt an einen Menschen.
+</Karte>
+<Merke>Das Modell ist ein Bauteil. Verlässlich wird das System durch alles darum herum.</Merke>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-ae5-2', 'q-ae5-3']} />

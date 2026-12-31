@@ -1,0 +1,13 @@
+---
+// Quellenangabe im Text. Führt auf die Seite Quellen. id = Schlüssel aus src/data/quellen.ts.
+import { QUELLEN } from '../data/quellen';
+import { url } from '../config';
+interface Props { id: string; }
+const { id } = Astro.props;
+const q = QUELLEN.find((x) => x.id === id);
+if (!q) throw new Error(`Quelle ${id} fehlt in src/data/quellen.ts`);
+---
+<a class="beleg" href={url(`quellen#${id}`)}>[<slot>{q.kurz}</slot>]</a>
+<style>
+  .beleg { font-size: 0.88em; color: var(--leise); }
+</style>

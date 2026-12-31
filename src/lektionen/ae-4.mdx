@@ -1,0 +1,60 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Open-Weight", v: "Modell zum Herunterladen" }
+  - { t: "VRAM", v: "Grafikspeicher, Engpass bei lokalen Modellen" }
+  - { t: "Quantisierung", v: "kleinere Zahlen, weniger Speicher" }
+---
+<Karte titel="Warum der Ort des Modells wichtig ist">
+Dasselbe Problem kannst du mit einem großen Cloud-Modell oder mit einem kleinen Modell auf eigenem Rechner lösen. Davon hängen Datenschutz, Kosten, Qualität und Aufwand ab.
+
+- **Cloud-API:** Der Anbieter betreibt das Modell, du zahlst pro Token.
+- **Open-Weight:** Das Modell lässt sich herunterladen und selbst betreiben.
+- **Lokal (On-Premises):** Es läuft auf deinem Rechner oder den Servern der Firma.
+</Karte>
+
+<ImBeruf>
+AI Engineers bereiten diese Entscheidung vor. Lokaler Betrieb, eigene Server oder Open-Weight-Modelle kommen in höchstens 17 der 268 ausgewerteten KI-Anzeigen vor (6 %). [Belegt] <Beleg id="ba-stellen">Stichwortsuche, einzelne Treffer meinen andere Software</Beleg> Das ist eine Nische, aber eine, in der Behörden und sicherheitskritische Firmen suchen.
+</ImBeruf>
+
+<Karte titel="Wann Unternehmen Modelle lokal betreiben">
+- **Vertrauliche Daten:** Patientenakten, Verträge, Quellcode sollen das Haus nicht verlassen.
+- **Unabhängigkeit:** kein Anbieterwechsel, wenn Preise oder Modelle sich ändern.
+- **Ohne Internet:** Produktion, Schiffe, abgeschottete Netze.
+- **Hohe, gleichmäßige Last:** Dann kann eigene Hardware billiger werden.
+
+[Trainingswissen] Wie viele Unternehmen Sprachmodelle wirklich lokal betreiben: [Nicht verifizierbar]. Eurostat zählt nur, dass 39,6 % der KI nutzenden Unternehmen in der EU **Open-Source-Software** einsetzen. <Beleg id="eurostat" /> Die kann auch in der Cloud laufen.
+</Karte>
+
+<Karte titel="Was dagegen spricht">
+- Modelle, die auf einen normalen PC passen, sind schwächer als die großen Cloud-Modelle.
+- Jemand muss Hardware, Updates, Sicherheit und Ausfälle betreuen.
+- Lastspitzen fängt die Cloud leichter ab.
+
+Viele Teams mischen deshalb: vertrauliche oder einfache Aufgaben lokal, schwierige in der Cloud. [Trainingswissen]
+</Karte>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-ae4-1', 'q-ae4-2']} />
+
+<Karte titel="Was auf welche Hardware passt">
+Der Engpass ist der **Grafikspeicher (VRAM)**. Dort müssen Modell und Kontext hinein. **Quantisierung** speichert die Zahlen des Modells gröber und spart so Platz, kostet aber etwas Genauigkeit.
+
+| Hardwareklasse | Beispiel | Dateigröße |
+| --- | --- | --- |
+| 8 GB VRAM, 16 GB RAM | `qwen3.5:4b` | 3,3 bis 4,0 GB |
+| 8 GB VRAM, 16 GB RAM | `gemma4:e2b` | 4,6 bis 7,5 GB |
+| 12 GB VRAM | `qwen3.5:9b` | 6,6 bis 7,6 GB |
+
+[Belegt] Dateigrößen: <Beleg id="qwen-ollama" /> <Beleg id="gemma-ollama" /> Die Zuordnung zur Hardware ist eine Empfehlung dieses Kurses, nicht gemessen. Einrichten wirst du ein solches Modell im Abschlussprojekt von Modul 2.
+</Karte>
+
+<Karte titel="Wann rechnet sich eigene Hardware?">
+Eine Modellrechnung kommt für kleine Modelle auf 0,3 bis 3 Monate bis zum Ausgleich, für mittlere auf 3,8 bis 34 Monate, für große auf bis zu 69 Monate. [Belegt] <Beleg id="onprem">Preprint, nicht begutachtet</Beleg>
+
+Vorsicht: Personal und Wartung fehlen in dieser Rechnung, und sie nimmt eine dauerhaft hohe Auslastung an. Ein Rechner, der meist wartet, rechnet sich später oder nie.
+</Karte>
+
+<Versuch art="kosten" titel="Cloud oder eigene Hardware?" />
+<Merke>Miss zuerst, ob das kleinere Modell deine Aufgabe gut genug löst. Erst danach lohnt die Kostenrechnung.</Merke>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-ae4-3']} />

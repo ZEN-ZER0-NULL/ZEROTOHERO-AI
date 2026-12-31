@@ -1,0 +1,26 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import ModulKarte from '../../components/ModulKarte.astro';
+import { MODULE } from '../../data/kurs';
+import { url } from '../../config';
+export function getStaticPaths() { return MODULE.map((m) => ({ params: { id: m.id } })); }
+const m = MODULE.find((x) => x.id === Astro.params.id)!;
+const andere = MODULE.filter((x) => x.id !== m.id);
+---
+<Basis titel={m.titel} beschreibung={m.kurz}>
+  <section class="huelle seite">
+    <p class="nr">Modul {m.nr}: {m.titel}</p>
+    <h1>{m.ueberschrift}</h1>
+    <p class="einstieg">{m.einstieg}</p>
+    {m.voraussetzung && <p class="leise">Voraussetzung: {m.voraussetzung}</p>}
+    <div class="karte-huelle"><ModulKarte modul={m.id} /></div>
+    <p>{andere.map((x) => <a href={url(`modul/${x.id}`)}>Modul {x.nr}: {x.titel}</a>)}</p>
+  </section>
+</Basis>
+<style>
+  .seite { padding-top: 2.5rem; }
+  .nr { color: var(--akzent-hell); font-weight: 700; margin-bottom: 0.3rem; }
+  h1 { max-width: 24ch; }
+  .einstieg { font-size: 1.15rem; max-width: 44rem; }
+  .karte-huelle { margin: 2rem 0; max-width: 52rem; }
+</style>

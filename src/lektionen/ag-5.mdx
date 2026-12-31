@@ -1,0 +1,38 @@
+---
+checks: [q1, ko1, q2]
+spick:
+  - { t: "Kontextfenster", v: "alles, was in einen Aufruf passt" }
+  - { t: "Vier Wege", v: "weniger hereinlassen, kürzen, zusammenfassen, auslagern" }
+  - { t: "Regel", v: "Aufruf und Ergebnis bleiben ein Paar" }
+---
+<Karte titel="Warum mehr Kontext nicht die Lösung ist">
+Das **Kontextfenster** ist die Obergrenze für alles, was in einen Aufruf passt: Anweisungen, Werkzeugbeschreibungen, Verlauf und Ergebnisse. In Agentenläufen füllen es meist die Werkzeugergebnisse.
+
+**Context Engineering** heißt zu entscheiden, was davon das Modell in diesem Schritt wirklich sehen soll. Prompting fragt „Wie formuliere ich es?“, Context Engineering fragt „Was gehört überhaupt hinein?“.
+</Karte>
+
+<ImBeruf>
+Sobald ein Assistent mit langen Akten, Logdateien oder Codebasen arbeitet, entscheidet der Kontext über Kosten, Tempo und Qualität. Bei **lokalen Modellen** wird es noch enger, weil jedes Token Kontext Grafikspeicher belegt. 8 % der ausgewerteten KI-Stellenanzeigen nennen Context Engineering wörtlich. <Beleg id="ba-stellen" />
+</ImBeruf>
+
+<Karte titel="Vier Wege, den Kontext klein zu halten">
+- **Weniger hereinlassen:** Werkzeuge geben Ausschnitte statt ganzer Dateien zurück.
+- **Kürzen:** alte Ergebnisse durch einen Platzhalter ersetzen.
+- **Zusammenfassen:** den alten Verlauf verdichten.
+- **Auslagern:** Notizen in eine Datei schreiben und bei Bedarf wieder lesen.
+</Karte>
+
+<Versuch art="kontext" titel="Wie schnell ist das Fenster voll?" />
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-ko-1']} />
+
+<Karte titel="Kürzen ist kein Gratisgewinn">
+In einer Studie mit zwei Modellen verschlechterte Kontextkompression das Ergebnis um 4,86 und 3,85 Prozentpunkte. [Belegt] <Beleg id="hu">Hu u. a. 2026, Preprint, nicht begutachtet; Einzelläufe ohne Konfidenzintervall</Beleg> Miss deshalb, ob es dir nützt.
+
+Manche Schnittstellen erkennen außerdem, wenn du den Verlauf nachträglich änderst, und lehnen den Aufruf ab. Dort nimmst du die eingebauten Funktionen des Anbieters. Das Prinzip übst du hier von Hand.
+</Karte>
+<Merke>Gib dem Modell das Nötige, nicht alles. Und miss, ob das Kürzen geschadet hat.</Merke>
+
+<Python id="ko1" />
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-ko-2']} />

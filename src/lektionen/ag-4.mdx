@@ -1,0 +1,51 @@
+---
+checks: [q1, sc1, q2]
+spick:
+  - { t: "Weiter", v: "<code>stop_reason == \"tool_use\"</code>" }
+  - { t: "Fertig", v: "<code>stop_reason == \"end_turn\"</code>" }
+  - { t: "Immer dabei", v: "ein Schrittlimit" }
+---
+<Karte titel="Warum eine Schleife?">
+Viele Aufgaben brauchen mehrere Schritte, und der nächste hängt vom Ergebnis des letzten ab: Fehlermeldung lesen, Datei suchen, ändern, erneut testen.
+
+Ein **Agent** ist ein Modell, das Werkzeuge in einer Schleife benutzt, bis es fertig ist. Diese Schleife heißt **Agent Loop**. Alles Weitere in diesem Modul hängt sich an sie an.
+</Karte>
+
+<ImBeruf>
+Die wichtigste Berufsentscheidung liegt vor dem Code: Braucht es überhaupt einen Agenten? Steht die Reihenfolge fest, etwa „Rechnung lesen, Betrag prüfen, ablegen“, ist ein fester Ablauf (Workflow) billiger und leichter zu testen. Ein Agent lohnt sich, wenn der Weg vorher offen ist, etwa bei der Fehlersuche. Solche Abläufe zu steuern heißt **Orchestrierung**, 16 % der ausgewerteten KI-Stellenanzeigen nennen das Wort. <Beleg id="ba-stellen" />
+</ImBeruf>
+
+<Karte titel="Die vier Schritte">
+1. Verlauf an das Modell schicken.
+2. Antwort vollständig an den Verlauf hängen.
+3. Will es Werkzeuge? Alle ausführen und **alle** Ergebnisse in **einer** Nachricht zurückgeben. Dann zurück zu 1.
+4. Will es keine mehr? Fertig.
+
+Dazu kommt von Anfang an ein **Schrittlimit**. Ohne Limit kann ein verwirrtes Modell beliebig lange und auf deine Kosten weiterlaufen.
+</Karte>
+
+<Versuch art="schleife" titel="Schritt für Schritt durch die Schleife" />
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-sc-1', 'q-sc-3']} />
+
+<Karte titel="Warum hat das Modell aufgehört?">
+Jede Antwort nennt einen Grund, den `stop_reason`:
+
+- `tool_use`: Es möchte ein Werkzeug benutzen. Weiter in der Schleife.
+- `end_turn`: Es hält sich für fertig.
+- `max_tokens`: Die Antwort wurde abgeschnitten. Das ist **kein** Erfolg.
+
+```python
+for schritt in range(1, max_schritte + 1):
+    antwort = modell(messages)
+    ...
+# Hier landet nur, wer das Limit erreicht hat
+```
+
+Frameworks wie LangGraph nehmen dir diese Schleife ab. Wer sie einmal selbst geschrieben hat, findet Fehler darin schneller.
+</Karte>
+<Merke>„Das Modell hat aufgehört“ ist nicht dasselbe wie „die Aufgabe ist gelöst“.</Merke>
+
+<Python id="sc1" />
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-sc-2']} />

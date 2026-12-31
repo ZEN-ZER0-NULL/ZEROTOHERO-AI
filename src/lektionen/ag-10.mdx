@@ -1,0 +1,43 @@
+---
+checks: [q1, mc1, q2]
+spick:
+  - { t: "Werkzeuge auflisten", v: "<code>tools/list</code>" }
+  - { t: "Werkzeug aufrufen", v: "<code>tools/call</code>" }
+  - { t: "Trace", v: "Protokoll aller Schritte eines Laufs" }
+---
+<Karte titel="Warum ein Standard für Werkzeuge?">
+Ohne Standard muss jedes Werkzeug für jede KI-Anwendung einzeln angebunden werden: drei Anwendungen, fünf Systeme, fünfzehn Verbindungen.
+
+Das **Model Context Protocol (MCP)** ist ein offener Standard dafür. Die Anwendung (Host) verbindet sich über einen Client mit einem Server. Der Server bietet Werkzeuge, Ressourcen und Prompt-Vorlagen an. Gesprochen wird JSON-RPC 2.0. [Belegt] <Beleg id="mcp" />
+</Karte>
+
+<ImBeruf>
+Mit MCP bindet ein Betrieb sein Ticketsystem, die Dokumentenablage oder eine Datenbank einmal an und nutzt sie in mehreren Assistenten, auch mit lokalen Modellen. MCP nennen 13 % der ausgewerteten KI-Stellenanzeigen, Monitoring und Tracing 21 %. <Beleg id="ba-stellen" />
+</ImBeruf>
+
+<Karte titel="So sprechen Client und Server">
+```json
+{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}
+{"jsonrpc": "2.0", "id": 2, "method": "tools/call",
+ "params": {"name": "wetter", "arguments": {"stadt": "Köln"}}}
+```
+
+Zwei Fehlerarten werden oft verwechselt: Ein **unbekanntes Werkzeug** ist ein Protokollfehler (`error`, Code −32602). Scheitert ein **bekanntes** Werkzeug, ist das ein normales Ergebnis mit `isError: true`, damit das Modell reagieren kann.
+</Karte>
+<Merke>MCP standardisiert die Verbindung. Rechte und Prüfung bleiben deine Aufgabe.</Merke>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-mc-1', 'q-mc-2']} />
+
+<Python id="mc1" />
+
+<Karte titel="Observability: sehen, was der Agent getan hat">
+Ein **Trace** hält jeden Schritt fest: Modellaufruf, Werkzeug, Dauer, Tokens, Fehler. Ohne Trace siehst du nur, dass ein Lauf scheiterte, nicht an welcher Stelle.
+
+```json
+{"schritt": 3, "art": "tool", "name": "lies_datei", "ok": false}
+```
+
+Schreib von Anfang an eine Zeile JSON pro Ereignis. **OpenTelemetry** ist ein verbreiteter offener Standard, wenn mehrere Dienste zusammenspielen. Entferne Passwörter und persönliche Daten vor dem Speichern.
+</Karte>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-mc-3']} />

@@ -1,0 +1,47 @@
+---
+checks: [q1, mo1, q2]
+spick:
+  - { t: "Rollen", v: "user, assistant, dazu Anweisungen (system)" }
+  - { t: "Token", v: "Wortstück, Einheit für Preis und Platz" }
+  - { t: "Zustandslos", v: "Der Aufruf merkt sich nichts" }
+---
+<Karte titel="Warum Chatbots manchmal alles vergessen">
+Ein Sprachmodell (Large Language Model, LLM) bekommt eine Liste von Nachrichten und liefert die nächste. Danach ist der Aufruf vorbei. Es ist **zustandslos**: Was nicht in der Liste steht, existiert für das Modell nicht.
+
+Das „Gedächtnis“ eines Chatbots ist also Programmcode, der den Verlauf jedes Mal mitschickt. Manche Anbieter halten den Verlauf auf Wunsch kurz auf ihrem Server. Das Prinzip bleibt gleich.
+</Karte>
+
+<ImBeruf>
+Wer das versteht, kann drei typische Fragen im Betrieb beantworten: Warum hat der Assistent die Kundennummer vergessen? Warum wird ein langes Gespräch immer teurer? Und welche Daten verlassen bei jeder Anfrage das Haus? Prompting, also das gezielte Formulieren der Eingabe, nennen 19 % der ausgewerteten KI-Stellenanzeigen. <Beleg id="ba-stellen" />
+</ImBeruf>
+
+<Karte titel="So sieht ein Aufruf aus">
+```python
+verlauf = [
+  {"role": "user",      "content": "Ich heiße Mara."},
+  {"role": "assistant", "content": "Hallo Mara!"},
+  {"role": "user",      "content": "Wie heiße ich?"},
+]
+antwort = modell(verlauf)
+```
+
+Dazu kommen meist feste Anweisungen für das Modell, der **Systemprompt**. Er legt Rolle, Ton und Regeln fest.
+</Karte>
+
+<Versuch art="verlauf" titel="Was sieht das Modell?" />
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-mo-1']} />
+
+<Karte titel="Tokens: die Einheit für Preis und Platz">
+Text wird in **Tokens** zerlegt, also in Wortstücke. Danach richten sich zwei Dinge:
+
+- **Preis:** Cloud-Anbieter rechnen Eingabe und Ausgabe nach Tokens ab. Der ganze mitgeschickte Verlauf zählt jedes Mal wieder als Eingabe.
+- **Platz:** Das Modell kann nur eine begrenzte Zahl Tokens auf einmal lesen, das **Kontextfenster**.
+
+Prompt-Caching senkt die Kosten für wiederholte Teile, hebt den Effekt aber nicht auf. Läuft das Modell auf eigener Hardware, zahlst du nicht pro Token, sondern mit Speicher und Rechenzeit.
+</Karte>
+<Merke>Das Modell weiß nur, was in diesem einen Aufruf steht. Gedächtnis ist dein Code.</Merke>
+
+<Python id="mo1" />
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-mo-2']} />

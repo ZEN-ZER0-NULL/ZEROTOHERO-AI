@@ -1,0 +1,67 @@
+---
+checks: [q1, py1, py2, q2]
+spick:
+  - { t: "Lesen mit Ersatzwert", v: "<code>d.get(\"x\", 0)</code>" }
+  - { t: "JSON lesen", v: "<code>json.loads(text)</code>" }
+  - { t: "Fehler fangen", v: "<code>try / except</code>" }
+  - { t: "Dict auf Parameter verteilen", v: "<code>f(**d)</code>" }
+---
+<Karte titel="Warum Python und JSON?">
+Ein Sprachmodell liefert Text. Damit ein Programm damit arbeiten kann, braucht der Text eine feste Form. Diese Form heißt **JSON**: Text, der wie ein Python-Dictionary aussieht.
+
+Der Code eines Agenten besteht deshalb fast nur aus vier Dingen: Listen von Nachrichten, Dictionaries, JSON und Funktionen, die schiefgehen können. Mehr Python brauchst du für diesen Kurs nicht.
+</Karte>
+
+<ImBeruf>
+Jede Anwendung, die eine KI-Schnittstelle benutzt, verpackt Anfragen und liest Antworten in dieser Form: der Chat im Kundenservice genauso wie die automatische Rechnungsprüfung. In 41 % der ausgewerteten KI-Stellenanzeigen steht Python, in 49 % stehen Schnittstellen (APIs). <Beleg id="ba-stellen" />
+</ImBeruf>
+
+<Karte titel="Dictionaries und Listen">
+Wenn du HTML kennst, denk dir ein Dictionary wie die Attribute eines Elements: ein Name, ein Wert.
+
+```python
+nachricht = {"role": "user", "content": "Hallo"}
+nachricht["role"]              # "user"
+nachricht.get("name", "?")     # "?" statt Absturz, wenn der Schlüssel fehlt
+
+verlauf = [nachricht]          # eine Liste von Dictionaries
+verlauf.append({"role": "assistant", "content": "Hi!"})
+```
+
+`role` sagt, wer spricht. `content` ist der Inhalt. Genau so sieht später jedes Gespräch mit einem Modell aus.
+</Karte>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-py-1']} />
+
+<Karte titel="Eine Zahl pro Schlüssel hochzählen">
+Dieses Muster brauchst du ständig, zum Beispiel um Tokens, Fehler oder Wörter zu zählen:
+
+```python
+zaehler = {}
+for farbe in ["rot", "blau", "rot"]:
+    zaehler[farbe] = zaehler.get(farbe, 0) + 1
+# {"rot": 2, "blau": 1}
+```
+
+Beim ersten „rot“ fehlt der Schlüssel, `get` liefert 0, und es steht 1 drin. Beim zweiten Mal wird daraus 2.
+</Karte>
+
+<Python id="py1" />
+
+<Karte titel="Fehler fangen statt abstürzen">
+`json.loads` macht aus JSON-Text echte Daten. Ist der Text kaputt, wirft es eine **Ausnahme**, und ohne Vorsorge bricht das Programm ab.
+
+```python
+try:
+    daten = json.loads(text)
+except json.JSONDecodeError as e:
+    print("Kein gültiges JSON:", e)
+```
+
+Modelle liefern gelegentlich kaputtes JSON. Ein guter Agent macht aus dem Fehler eine Information: Er gibt die Meldung an das Modell zurück, und es kann sich korrigieren.
+</Karte>
+<Merke>Ein Fehler ist in einem Agenten kein Ende, sondern eine Rückmeldung.</Merke>
+
+<Python id="py2" />
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-py-2']} />

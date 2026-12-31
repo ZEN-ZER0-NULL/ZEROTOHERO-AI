@@ -1,0 +1,49 @@
+---
+checks: [q1, to1, q2]
+spick:
+  - { t: "Wunsch des Modells", v: "<code>tool_use</code> mit <code>id</code>, <code>name</code>, <code>input</code>" }
+  - { t: "Deine Antwort", v: "<code>tool_result</code> mit <code>tool_use_id</code>" }
+  - { t: "Fehler melden", v: "<code>is_error: True</code>" }
+---
+<Karte titel="Warum Modelle Werkzeuge brauchen">
+Ein Sprachmodell erzeugt Text. Es kann keine Datei öffnen, keinen Lagerbestand abfragen und keine Mail senden. Es kann nur **darum bitten**.
+
+Genau das ist **Tool Use**, auch **Function Calling** genannt: Du beschreibst dem Modell Funktionen. Es antwortet mit einem strukturierten Wunsch. Dein Code entscheidet, ob und wie er ausgeführt wird.
+</Karte>
+
+<ImBeruf>
+Tool Use ist der Schritt vom Chatfenster zur Prozessautomatisierung: Der Support-Assistent schlägt die Bestellung im Shopsystem nach, die Buchhaltung lässt Belege ins ERP eintragen. Automatisierung kommt in 56 % der ausgewerteten KI-Stellenanzeigen vor, der Fachbegriff Tool Use oder Function Calling nur in 4 %. <Beleg id="ba-stellen" /> Die Technik steckt also oft hinter anderen Worten.
+</ImBeruf>
+
+<Karte titel="Drei Datenblöcke, die du kennen musst">
+```python
+# 1. Beschreibung, die du mitschickst
+{"name": "wetter", "description": "Aktuelles Wetter für eine Stadt.",
+ "input_schema": {"type": "object",
+                  "properties": {"stadt": {"type": "string"}},
+                  "required": ["stadt"]}}
+
+# 2. Wunsch des Modells
+{"type": "tool_use", "id": "c1", "name": "wetter",
+ "input": {"stadt": "Köln"}}
+
+# 3. Deine Antwort darauf
+{"type": "tool_result", "tool_use_id": "c1",
+ "content": "8 °C, Regen", "is_error": False}
+```
+
+Die Feldnamen unterscheiden sich je nach Anbieter. Das Muster aus Beschreibung, Wunsch und Ergebnis ist überall dasselbe.
+</Karte>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-to-1']} />
+
+<Karte titel="Was gute Werkzeuge ausmacht">
+- **Die Beschreibung ist Teil des Prompts.** Schreib hinein, wann das Werkzeug passt und wann nicht.
+- **Fehler sind Antworten.** „Datei nicht gefunden, vorhanden sind a.py und b.py“ bringt das Modell weiter. Ein Absturz nicht.
+- **Die id muss stimmen.** Nur so weiß das Modell, welches Ergebnis zu welchem Wunsch gehört.
+</Karte>
+<Merke>Das Modell schlägt vor, dein Code führt aus. An dieser Stelle hast du die Kontrolle.</Merke>
+
+<Python id="to1" />
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-to-2']} />

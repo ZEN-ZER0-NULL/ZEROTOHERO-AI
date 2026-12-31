@@ -1,0 +1,106 @@
+---
+import Basis from '../layouts/Basis.astro';
+import { url } from '../config';
+---
+<Basis titel="Dein Fortschritt">
+  <section class="huelle text seite">
+    <h1>Dein Fortschritt</h1>
+    <p class="gross"><b data-kw-level>Neuling</b> mit <b><span data-kw-xp>0</span> XP</b>.</p>
+    <ul data-fs-module></ul>
+
+    <h2>Lernzeit</h2>
+    <p data-fs-lernzeit class="leise">Noch keine Lernzeit erfasst. Gezählt wird die Zeit auf Lektionen und beim Wiederholen, solange der Tab sichtbar ist und du in den letzten 5 Minuten etwas getan hast.</p>
+    <div class="kalender" data-fs-kalender hidden></div>
+
+    <h2 id="sichern">Fortschritt sichern</h2>
+    <p>Dein Fortschritt liegt nur in diesem Browser. Er ist weg, wenn du die Websitedaten löschst oder in einem privaten Fenster lernst. Die Sicherung enthält auch deinen Code aus den Übungen.</p>
+    <p class="meldung fehler" data-fs-kein-speicher hidden>Dieser Browser speichert gerade nichts, etwa weil du in einem privaten Fenster bist. Dein Fortschritt gilt nur, bis du das Fenster schließt.</p>
+    <p><button class="knopf" type="button" data-fs-datei>Sicherung herunterladen</button></p>
+
+    <h2>Fortschritt laden</h2>
+    <p><label class="knopf zweit datei-knopf">Sicherungsdatei öffnen <input type="file" accept=".json,application/json" data-fs-datei-laden /></label></p>
+    <p class="leise klein">Die Datei ersetzt den Stand in diesem Browser.</p>
+    <p class="meldung" data-fs-meldung role="status"></p>
+
+    <h2>Zu einer Lektion springen</h2>
+    <p>Du kennst den Stoff schon? Mit einem <a href={url('sprung')}>Sprung-Code</a> öffnest du jede Lektion direkt.</p>
+
+    <h2>Neu anfangen</h2>
+    <p>Löscht deinen gesamten Fortschritt in diesem Browser, auch deinen Code.</p>
+    <button class="knopf zweit" type="button" data-fs-reset>Fortschritt löschen</button>
+    <p class="meldung" data-fs-reset-meldung role="status"></p>
+  </section>
+</Basis>
+
+<script>
+  import { MODULE, lektionenVon } from '../data/kurs';
+  import { beiAenderung, heute, laden, plusTage, sicherungLaden, sicherungsDatei, speicherOk, zuruecksetzen } from '../scripts/engine';
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  function zeigen() {
+    const z = laden();
+    $('[data-fs-module]').replaceChildren(...MODULE.map((m) => {
+      const l = lektionenVon(m); const li = document.createElement('li');
+      li.textContent = `Modul ${m.nr}, ${m.titel}: ${l.filter((x) => z.lektionen[x.id]).length} von ${l.length} Lektionen`;
+      return li;
+    }));
+    $('[data-fs-kein-speicher]').hidden = speicherOk();
+    lernzeit();
+  }
+  // Lernzeit: die letzten 8 Wochen
+  function lernzeit() {
+    const tage = laden().tage; const t = heute();
+    if (!Object.values(tage).some((x) => x.n || x.s >= 60)) return;
+    const montag = plusTage(t, -((new Date(t + 'T12:00:00').getDay() + 6) % 7));
+    const minuten = (ab: string) => Math.round(Object.entries(tage).filter(([d]) => d >= ab).reduce((n, [, x]) => n + x.s, 0) / 60);
+    const gesamt = minuten('0');
+    const p = $('[data-fs-lernzeit]');
+    p.textContent = `Diese Woche: ${minuten(montag)} Min. Insgesamt erfasst: ${Math.floor(gesamt / 60)} Std. ${gesamt % 60} Min.`;
+    p.className = '';
+    const k = $('[data-fs-kalender]'); k.hidden = false; k.replaceChildren();
+    for (const name of ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']) { const h = document.createElement('span'); h.className = 'kal-kopf'; h.textContent = name; k.append(h); }
+    for (let d = plusTage(montag, -49); d <= plusTage(montag, 6); d = plusTage(d, 1)) {
+      const x = tage[d]; const m = Math.round((x?.s ?? 0) / 60); const c = document.createElement('span');
+      c.className = `kal-tag stufe-${d > t ? 'z' : !m && !x?.n ? 0 : m < 15 ? 1 : m < 45 ? 2 : 3}`;
+      c.title = `${new Date(d + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}: ${m} Min.${x?.n ? `, ${x.n} Antworten, davon ${x.ok} richtig` : ''}`;
+      k.append(c);
+    }
+  }
+  zeigen();
+  beiAenderung(zeigen);
+
+  $('[data-fs-datei]').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([sicherungsDatei()], { type: 'application/json' }));
+    a.download = `zerotohero-ai-${heute()}.json`;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  $<HTMLInputElement>('[data-fs-datei-laden]').addEventListener('change', async (ev) => {
+    const inp = ev.target as HTMLInputElement; const f = inp.files?.[0]; if (!f) return;
+    const r = sicherungLaden(await f.text()); const m = $('[data-fs-meldung]');
+    m.textContent = r.ok ? 'Sicherung geladen.' : r.fehler!;
+    m.className = `meldung ${r.ok ? 'gut' : 'fehler'}`;
+    inp.value = '';
+  });
+  let sicher = false;
+  $('[data-fs-reset]').addEventListener('click', () => {
+    const m = $('[data-fs-reset-meldung]'); const b = $('[data-fs-reset]');
+    if (!sicher) { sicher = true; b.textContent = 'Wirklich löschen'; m.textContent = 'Noch einmal klicken zum Bestätigen. Das lässt sich nicht rückgängig machen.'; m.className = 'meldung warnung'; return; }
+    zuruecksetzen(); sicher = false; b.textContent = 'Fortschritt löschen'; m.textContent = 'Fortschritt gelöscht.'; m.className = 'meldung gut';
+  });
+</script>
+
+<style>
+  .seite { padding-top: 2rem; }
+  .gross { font-size: 1.2rem; }
+  .datei-knopf { cursor: pointer; position: relative; }
+  .datei-knopf input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .datei-knopf:focus-within { outline: 2px solid var(--akzent); outline-offset: 2px; }
+  .kalender { display: grid; grid-template-columns: repeat(7, 1.6rem); gap: 0.3rem; margin: 0.6rem 0 1rem; }
+  .kalender :global(.kal-kopf) { font-size: 0.75rem; color: var(--leise); text-align: center; }
+  .kalender :global(.kal-tag) { width: 1.6rem; height: 1.6rem; border-radius: 4px; border: 1px solid var(--flaeche); }
+  .kalender :global(.stufe-0) { background: var(--tief); }
+  .kalender :global(.stufe-1) { background: color-mix(in srgb, var(--akzent) 30%, var(--tief)); }
+  .kalender :global(.stufe-2) { background: color-mix(in srgb, var(--akzent) 60%, var(--tief)); }
+  .kalender :global(.stufe-3) { background: var(--akzent); }
+  .kalender :global(.stufe-z) { background: transparent; border-style: dashed; opacity: 0.4; }
+</style>

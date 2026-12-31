@@ -1,0 +1,59 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Vor jeder Zahl fragen", v: "Wer, was, wann?" }
+  - { t: "Generative KI", v: "erzeugt Text, Bild, Code, Ton" }
+---
+<Karte titel="Warum Zahlen zur KI-Nutzung verwirren">
+„Jedes dritte Unternehmen nutzt KI“ und „mehr als jedes zweite Unternehmen nutzt KI“: Beides stand 2026 in seriösen Quellen. Wer im Beruf Entscheidungen vorbereitet, muss solche Zahlen einordnen können.
+
+Drei Fragen helfen immer: **Wer** wurde gefragt, **was** genau zählt als KI, und **wann** war das?
+</Karte>
+
+<ImBeruf>
+Mit diesen Zahlen begründen Unternehmen Budgets, und Bewerber finden heraus, in welchen Branchen es Projekte gibt. Falsch gelesen führen sie in beiden Fällen in die Irre.
+</ImBeruf>
+
+<Karte titel="Vier Quellen, vier Werte">
+| Quelle | Wer | Anteil |
+| --- | --- | --- |
+| Destatis 2026 <Beleg id="destatis" /> | Unternehmen ab 10 Beschäftigten | 37 % |
+| ifo, Mai 2026 <Beleg id="ifo" /> | befragte Unternehmen | 54,5 % |
+| IAB, 2025 <Beleg id="iab-kurz" /> | Betriebe ab 1 Person, nur generative KI | knapp 25 % |
+| Eurostat 2026 <Beleg id="eurostat" /> | EU, Unternehmen ab 10 Beschäftigten | 32,5 % |
+
+[Belegt] Kein Wert ist „der richtige“. Kleinstbetriebe drücken den IAB-Wert, denn dort nutzen weniger Betriebe KI. Beim ifo fehlen auf der Seite Stichprobengröße und Frage, das macht den hohen Wert schwer prüfbar.
+</Karte>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-ae2-1']} />
+
+<Karte titel="Größe und Branche entscheiden">
+<Balken titel="Unternehmen in Deutschland, die KI nutzen (2026)" werte={[['250 und mehr Beschäftigte', 73], ['50 bis 249', 49], ['10 bis 49', 33], ['Alle ab 10', 37, '(2025: 26 %)']]}>
+[Belegt] <Beleg id="destatis" />
+</Balken>
+
+Bei generativer KI liegen Information und Kommunikation (59 %) und Finanzen (50 %) vorn, Bau, Gesundheit, Gastgewerbe und Verkehr bei 13 bis 15 % der Betriebe. [Belegt] <Beleg id="iab-kurz" />
+</Karte>
+
+<Karte titel="Wofür Betriebe KI nutzen">
+<Balken titel="Einsatzbereiche unter den Unternehmen, die KI nutzen (Deutschland, 2026)" werte={[['Marketing und Vertrieb', 35], ['Verwaltung und Management', 31], ['Buchhaltung, Controlling, Finanzen', 28]]}>
+[Belegt] <Beleg id="destatis" /> Mehrfachnennungen möglich.
+</Balken>
+
+Bei den Techniken führen Bild-, Video- und Tonerzeugung (59 %), Textanalyse (54 %) und Spracherkennung (45 %). [Belegt] <Beleg id="destatis" /> Also vor allem Büroarbeit mit Text und Medien, nicht Roboter.
+</Karte>
+
+<Karte titel="Was sie gekauft und was sie gebaut haben">
+Von den Betrieben mit generativer KI nutzen 90 % allgemein verfügbare Werkzeuge, 16 % gekaufte Modelle, die mit eigenen Daten trainiert sind, und 6 % entwickeln selbst. [Belegt] <Beleg id="iab-kurz" />
+
+Der häufigste Grund **gegen** KI ist dort nicht die Technik: 88 % der Betriebe ohne KI sehen keinen Anwendungsfall. <Beleg id="iab-forum" /> Bei Destatis nennen Unternehmen ohne KI vor allem fehlendes Wissen (65 %), Datenschutz (61 %) und unklare Rechtsfolgen (60 %). [Belegt] <Beleg id="destatis" />
+</Karte>
+<Merke>Ein Anwendungsfall und Wissen fehlen häufiger als ein Modell. Genau dort arbeiten AI Engineers.</Merke>
+
+<Karte titel="Und die Beschäftigten?">
+Auch hier hängt die Zahl an der Frage. In einer Befragung von 2024 nutzten rund 60 % der Beschäftigten KI am Arbeitsplatz, mit Hochschul-, Meister- oder Technikerabschluss fast 80 %. <Beleg id="diwabe" /> Eine andere Befragung aus demselben Jahr fragte nach **generativer** KI: 20,3 %. [Belegt] <Beleg id="bibb-orga" />
+
+KI steckt eben auch in Übersetzern, Navigation und Spracherkennung, nicht nur in Chatbots.
+</Karte>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-ae2-2', 'q-ae2-3']} />

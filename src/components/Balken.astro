@@ -1,0 +1,29 @@
+---
+// Balkendiagramm für Anteile in Prozent. werte = [Beschriftung, Prozent, optional Zusatz]. max = Wert am Balkenende.
+interface Props { titel: string; werte: [string, number, string?][]; max?: number; }
+const { titel, werte, max = 100 } = Astro.props;
+const zahl = (x: number) => x.toLocaleString('de-DE');
+---
+<figure class="balken">
+  <figcaption>{titel}</figcaption>
+  <ul>
+    {werte.map(([name, w, zusatz]) => (
+      <li>
+        <span class="n">{name}</span>
+        <span class="w">{zahl(w)} %{zusatz && <span class="leise"> {zusatz}</span>}</span>
+        <span class="b" aria-hidden="true"><i style={`width:${Math.min(100, (100 * w) / max)}%`}></i></span>
+      </li>
+    ))}
+  </ul>
+  <div class="fuss-note leise klein"><slot /></div>
+</figure>
+<style>
+  .balken { margin: 1.2rem 0; }
+  figcaption { font-weight: 700; margin-bottom: 0.6rem; }
+  ul { list-style: none; padding: 0; margin: 0 0 0.6rem; }
+  li { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; margin: 0 0 0.6rem; }
+  .n { overflow-wrap: anywhere; }
+  .w { font-variant-numeric: tabular-nums; }
+  .b { grid-column: 1 / 3; height: 0.5rem; background: var(--flaeche); border-radius: 0 4px 4px 0; overflow: hidden; }
+  .b i { display: block; height: 100%; background: var(--akzent); border-radius: 0 4px 4px 0; }
+</style>

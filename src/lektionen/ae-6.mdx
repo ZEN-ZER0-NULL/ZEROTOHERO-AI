@@ -1,0 +1,50 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "RCT", v: "Vergleich mit Zufallszuteilung" }
+  - { t: "Exposition", v: "könnte betroffen sein, nicht: fällt weg" }
+  - { t: "Preprint", v: "noch nicht begutachtet" }
+---
+<Karte titel="Warum man Versprechen nachmessen muss">
+Zwischen „KI macht alle doppelt so schnell“ und „KI bringt nichts“ liegt eine Studienlage, die beides nicht stützt. Die Wirkung hängt davon ab, **wer** KI für **welche** Aufgabe benutzt.
+
+Am aussagekräftigsten sind Studien mit Zufallszuteilung (**RCT**): Eine Gruppe bekommt das Werkzeug, die andere nicht.
+</Karte>
+
+<ImBeruf>
+AI Engineers müssen vorher sagen, was ein Projekt bringen soll, und hinterher zeigen, ob es stimmt. Wer die Studien kennt, verspricht realistischer und plant die Messung gleich mit ein.
+</ImBeruf>
+
+<Karte titel="Kundenservice: ein deutliches Plus">
+Bei 5.172 Beschäftigten im Kundenservice stieg die Zahl gelöster Anliegen pro Stunde mit einem KI-Assistenten im Mittel um 15 %. Weniger Erfahrene wurden schneller und besser. Die Erfahrensten wurden etwas schneller, ihre Qualität sank leicht. [Belegt] <Beleg id="brynjolfsson" />
+
+Eine Erklärung: Der Assistent gibt das Wissen der Guten an die Neuen weiter. Untersucht wurde ein einziges Unternehmen.
+</Karte>
+
+<Karte titel="Programmieren: Studien widersprechen sich">
+| | Schneller | Langsamer |
+| --- | --- | --- |
+| Ergebnis | etwa 21 % weniger Zeit | 19 % mehr Zeit |
+| Wer | 96 Entwickler bei Google | 16 erfahrene Open-Source-Entwickler |
+| Aufgabe | eine vorgegebene Aufgabe | 246 echte Aufgaben im eigenen Projekt |
+| Quelle | <Beleg id="google-rct" /> | <Beleg id="metr" /> |
+
+[Belegt] Beide mit Zufallszuteilung, beide Preprints, beide mit älteren Werkzeugen. Die Langsameren **glaubten** danach, 20 % schneller gewesen zu sein.
+</Karte>
+<Merke>Gefühlte Zeitersparnis ist keine gemessene Zeitersparnis.</Merke>
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-ae6-1', 'q-ae6-2']} />
+
+<Karte titel="Büroarbeit: weniger Mail, sonst wenig">
+In einem Feldexperiment mit 7.137 Beschäftigten aus 66 Unternehmen sank die Zeit für E-Mails um 1,4 Stunden pro Woche (Standardfehler 0,13). Bei Besprechungen und Dokumenten änderte sich nichts Nachweisbares. [Belegt] <Beleg id="dillon">Preprint, nicht begutachtet</Beleg>
+
+Ob die gewonnene Zeit sinnvoll genutzt wurde, misst die Studie nicht.
+</Karte>
+
+<Karte titel="Und die Arbeitsplätze?">
+Die ILO schätzt, dass weltweit etwa jede vierte Person in einem Beruf arbeitet, dessen Aufgaben generative KI berühren könnte. Am stärksten betroffen sind Büroberufe. Umbau hält sie für wahrscheinlicher als Wegfall. [Belegt] <Beleg id="ilo" />
+
+Gemessen ist das Bild gemischt: In Dänemark fanden sich zwei Jahre nach der Einführung keine Effekte über 2 % auf Lohn und Arbeitszeit. <Beleg id="humlum">Arbeitspapier</Beleg> Eine Übersicht berichtet dagegen 13 % weniger Einstellungen von Berufseinsteigern in US-Firmen mit KI und sinkende Nachfrage nach leicht ersetzbaren Freelance-Aufträgen. [Belegt] <Beleg id="review-jobs">Preprint</Beleg> Langfristige Folgen sind offen.
+</Karte>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-ae6-3']} />

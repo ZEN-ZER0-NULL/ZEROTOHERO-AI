@@ -1,0 +1,43 @@
+---
+checks: [q1, ra1, q2]
+spick:
+  - { t: "RAG", v: "erst suchen, dann antworten" }
+  - { t: "Chunk", v: "Textabschnitt, der einzeln gesucht wird" }
+  - { t: "Embedding", v: "Text als Zahlenreihe, nach Bedeutung" }
+---
+<Karte titel="Warum das Modell deine Firma nicht kennt">
+Ein Sprachmodell kennt seine Trainingsdaten, aber weder deine Reisekostenrichtlinie noch das Handbuch von gestern. Fragst du trotzdem, kann es eine plausible, falsche Antwort erfinden (**Halluzination**).
+
+**Retrieval-Augmented Generation (RAG)** löst das so: erst in deinen Dokumenten suchen, dann nur die passenden Stellen mitschicken und daraus antworten lassen, mit Quelle.
+</Karte>
+
+<ImBeruf>
+Typische Einsätze sind Fragen an interne Handbücher, Verträge, Tickets oder Wissensdatenbanken. RAG steht in 28 % der ausgewerteten KI-Stellenanzeigen und ist damit eine der meistgenannten KI-Techniken. <Beleg id="ba-stellen" /> Da Suche und Modell auf eigenen Servern laufen können, passt RAG auch zu vertraulichen Dokumenten.
+</ImBeruf>
+
+<Karte titel="Die vier Schritte">
+1. **Zerlegen** in sinnvolle Abschnitte (Chunks), am besten an Überschriften entlang.
+2. **Vektor bilden:** Jeder Abschnitt wird zu Zahlen.
+3. **Vergleichen:** Die Kosinus-Ähnlichkeit misst, wie sehr zwei Vektoren in dieselbe Richtung zeigen.
+4. **Antworten** nur aus den Fundstellen und mit Quellenangabe. Wenn nichts passt, soll das Modell das sagen.
+</Karte>
+
+<Versuch art="suche" titel="Suche in fünf Firmendokumenten" />
+
+<Quiz id="q1" titel="Kurz geprüft" fragen={['q-ra-2']} />
+
+<Karte titel="Von Wortzählung zu Embeddings">
+In der Übung baust du die Suche mit einfachen Wortzählungen. „Urlaub“ und „freie Tage“ findet sie nicht zusammen.
+
+Echte Systeme nehmen **Embeddings**: gelernte Zahlenreihen, die ähnliche Bedeutungen nah beieinander ablegen, und speichern sie in einer Vektordatenbank. Oft kombiniert man beides (**Hybrid Search**), weil Produktnummern und Eigennamen über Wörter besser zu finden sind. Die Rechnung dahinter ist dieselbe.
+
+```python
+kosinus = summe_gemeinsamer_produkte / (laenge(a) * laenge(b))
+# 1 = gleiche Richtung, 0 = nichts gemeinsam
+```
+</Karte>
+<Merke>Findet die Suche die richtige Stelle nicht, hilft auch das beste Modell nicht.</Merke>
+
+<Python id="ra1" />
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-ra-1']} />

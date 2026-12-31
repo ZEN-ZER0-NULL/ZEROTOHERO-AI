@@ -1,0 +1,11 @@
+---
+// Warum es die Technik gibt und wo sie im Beruf vorkommt. Steht am Anfang jeder Lektion.
+---
+<aside class="beruf">
+  <p class="titel">Im Beruf</p>
+  <slot />
+</aside>
+<style>
+  .beruf { border-left: 4px solid var(--gut); background: var(--flaeche-leicht); border-radius: 0 var(--radius) var(--radius) 0; padding: 0.8rem 1.1rem 0.1rem; margin: 1.2rem 0; }
+  .titel { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gut); margin: 0 0 0.2rem; }
+</style>

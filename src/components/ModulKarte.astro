@@ -1,0 +1,100 @@
+---
+// Das Modul als Pfad: jeder Teil ein Knoten, jede Lektion ein kleiner Punkt.
+import { MODULE } from '../data/kurs';
+import { url } from '../config';
+interface Props { modul: string; }
+const kid = Astro.props.modul;
+const k = MODULE.find((x) => x.id === kid)!;
+---
+<ol class="bahn" data-kw-karte={kid}>
+  {k.teile.map((a) => (
+    <li class="akt" data-akt={`${kid}-${a.nr}`}>
+      <span class="pad" aria-hidden="true"></span>
+      <details data-akt-details>
+        <summary>
+          <span class="akt-titel">Teil {a.nr}: {a.titel}</span>
+          <span class="akt-teil">{a.themen}</span>
+          <span class="akt-stand" data-akt-stand></span>
+        </summary>
+        <p class="akt-ziel">{a.ziel}</p>
+        <ul class="lektionen">
+          {a.lektionen.map((m) => (
+            <li data-lektion-eintrag={m.id} class:list={[{ boss: m.projekt }]}>
+              <a href={url(`lektion/${m.id}`)}>
+                <span class="mpad" aria-hidden="true"></span>
+                <span class="mnr">{m.nr}</span>
+                <span class="mtitel">{m.titel}</span>
+                <span class="mstatus" data-mstatus></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </li>
+  ))}
+</ol>
+
+<script>
+  import { MODULE } from '../data/kurs';
+  import { aktuelleLektion, beiAenderung, istFreigeschaltet, laden } from '../scripts/engine';
+  function zeigen(erstes = false) {
+    const z = laden();
+    MODULE.forEach((k) => {
+    const karte = document.querySelector<HTMLElement>(`[data-kw-karte="${k.id}"]`);
+    if (!karte) return;
+    const aktuell = aktuelleLektion(k.id);
+    k.teile.forEach((a) => {
+      const li = karte.querySelector<HTMLElement>(`[data-akt="${k.id}-${a.nr}"]`)!;
+      const fertig = a.lektionen.filter((m) => z.lektionen[m.id]).length;
+      li.querySelector('[data-akt-stand]')!.textContent = `${fertig} von ${a.lektionen.length}`;
+      li.classList.toggle('fertig', fertig === a.lektionen.length);
+      li.classList.toggle('laeuft', a.lektionen.some((m) => m.id === aktuell.id));
+      if (erstes && a.lektionen.some((m) => m.id === aktuell.id)) li.querySelector('details')!.open = true;
+      a.lektionen.forEach((m) => {
+        const e = li.querySelector<HTMLElement>(`[data-lektion-eintrag="${m.id}"]`)!;
+        const st = z.lektionen[m.id]?.status;
+        e.classList.toggle('geschafft', st === 'geschafft');
+        e.classList.toggle('uebersprungen', st === 'uebersprungen');
+        e.classList.toggle('offen', !st && istFreigeschaltet(m.id));
+        e.classList.toggle('aktuell', m.id === aktuell.id);
+        const s = e.querySelector('[data-mstatus]')!;
+        s.textContent = st === 'geschafft' ? 'geschafft' : st === 'uebersprungen' ? 'übersprungen' : m.id === aktuell.id ? 'jetzt dran' : '';
+      });
+    });
+    });
+  }
+  zeigen(true);
+  beiAenderung(() => zeigen());
+</script>
+
+<style>
+  .bahn { list-style: none; margin: 0; padding: 0; position: relative; }
+  .bahn::before { content: ''; position: absolute; left: 13px; top: 14px; bottom: 14px; width: 4px; background: var(--flaeche); border-radius: 2px; }
+  .akt { position: relative; padding-left: 3rem; margin: 0 0 0.6rem; }
+  .pad { position: absolute; left: 0; top: 0.65rem; width: 30px; height: 30px; border-radius: 50%; background: var(--grund); border: 4px solid var(--leise-dunkel); box-shadow: 0 0 0 4px var(--grund); }
+  .akt.fertig .pad { background: var(--akzent); border-color: var(--akzent); }
+  .akt.laeuft .pad { border-color: var(--akzent); background: radial-gradient(circle, var(--akzent-hell) 35%, var(--grund) 38%); }
+  details { border-radius: var(--radius); }
+  summary { cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; padding: 0.7rem 0.9rem; border-radius: var(--radius); list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { background: var(--flaeche-leicht); }
+  details[open] summary { background: var(--flaeche-leicht); }
+  .akt-titel { font-weight: 700; font-size: 1.15rem; }
+  .akt-teil { color: var(--leise); grid-column: 1; font-size: 0.95rem; }
+  .akt-stand { grid-row: 1 / 3; grid-column: 2; align-self: center; color: var(--akzent-hell); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .akt-ziel { margin: 0.6rem 0.9rem; color: var(--leise); }
+  .lektionen { list-style: none; padding: 0 0 0.6rem; margin: 0 0.4rem; }
+  .lektionen li { margin: 0; }
+  .lektionen a { display: grid; grid-template-columns: 1.4rem 2rem 1fr auto; align-items: center; gap: 0.5rem; padding: 0.42rem 0.5rem; text-decoration: none; color: var(--text); border-radius: var(--radius-klein); }
+  .lektionen a:hover { background: rgba(255, 255, 255, 0.04); }
+  .mpad { width: 14px; height: 14px; border-radius: 50%; border: 2px dashed var(--leise-dunkel); }
+  .offen .mpad, .aktuell .mpad { border: 3px solid var(--akzent); }
+  .uebersprungen .mpad { border: 3px solid var(--leise); background: var(--leise); }
+  .geschafft .mpad { border: 3px solid var(--akzent); background: var(--akzent); }
+  .projekt .mpad { border-radius: 3px; transform: rotate(45deg); }
+  .mnr { color: var(--leise); font-variant-numeric: tabular-nums; }
+  .mstatus { font-size: 0.88rem; color: var(--leise); }
+  .aktuell .mstatus { color: var(--akzent-hell); font-weight: 700; }
+  .geschafft .mstatus { color: var(--gut); }
+  @media (max-width: 520px) { .lektionen a { grid-template-columns: 1.4rem 2rem 1fr; } .mstatus { grid-column: 2 / 4; } }
+</style>

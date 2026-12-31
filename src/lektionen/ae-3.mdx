@@ -1,0 +1,64 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Prompting", v: "Aufgabe besser beschreiben" }
+  - { t: "RAG", v: "fehlendes Wissen nachladen" }
+  - { t: "Tool Use, Agent", v: "etwas tun lassen" }
+  - { t: "Fine-Tuning", v: "Verhalten und Stil antrainieren" }
+---
+<Karte titel="Warum man die einfachste Lösung zuerst probiert">
+Für fast jedes Problem gibt es eine teure und eine billige Technik. Jede Stufe mehr bringt zusätzliche Fehlerquellen, Kosten und Wartung.
+
+Deshalb arbeitet man sich von unten nach oben: erst normale Software, dann ein guter Prompt, dann eigenes Wissen, dann Werkzeuge, und Fine-Tuning nur mit gutem Grund.
+</Karte>
+
+<ImBeruf>
+„Wir brauchen ein eigenes KI-Modell“ hören AI Engineers oft. Ihre erste Aufgabe ist dann die Rückfrage: Was genau geht heute schief? Fehlt dem Modell **Wissen**, eine **Fähigkeit** oder nur eine klare **Anweisung**?
+</ImBeruf>
+
+<Karte titel="Prompting: die Aufgabe klar beschreiben">
+Du änderst nur den Text, den das Modell bekommt: Rolle, Ziel, Beispiele, gewünschtes Format.
+
+**Passt, wenn** das Modell die Aufgabe grundsätzlich kann. Zum Beispiel E-Mails nach Anliegen sortieren oder Protokolle zusammenfassen.
+
+**Grenze:** Das Modell weiß weiterhin nur, was es gelernt hat und was im Prompt steht.
+</Karte>
+
+<Karte titel="RAG: Wissen nachladen">
+Vor der Antwort sucht das System passende Stellen in deinen Dokumenten und schickt sie mit.
+
+**Passt, wenn** aktuelles oder internes Wissen fehlt: Handbuch, Preisliste, Verträge. Die Antwort kann ihre Quelle nennen.
+
+**Grenze:** Findet die Suche die Stelle nicht, wird die Antwort falsch. Das vertiefst du in Modul 2, Lektion 6.
+</Karte>
+
+<Karte titel="Tool Use und Agenten: handeln lassen">
+Das Modell darf Funktionen anfordern: Bestellung nachschlagen, Termin eintragen, Test starten. Läuft das in einer Schleife mit offenem Weg, spricht man von einem **Agenten**.
+
+**Passt, wenn** etwas getan werden soll und der Weg vorher nicht feststeht.
+
+**Grenze:** Mehr Freiheit heißt mehr Risiko und mehr Kosten. Steht der Ablauf fest, ist ein **Workflow** mit festen Schritten besser.
+</Karte>
+
+<Quiz id="q1" titel="Welche Technik passt?" fragen={['q-ae3-1', 'q-ae3-2']} />
+
+<Karte titel="Fine-Tuning: Verhalten antrainieren">
+Ein vorhandenes Modell wird mit eigenen Beispielen weitertrainiert.
+
+**Passt, wenn** ein fester Stil oder ein enges Format sehr oft gebraucht wird, oder wenn ein kleines Modell eine schmale Aufgabe übernehmen soll.
+
+**Grenze:** Für Fakten ist es meist der falsche Weg. In einem Vergleich schnitt RAG beim Einbringen von Wissen besser ab als Fine-Tuning, bei bekanntem und bei neuem Wissen. [Belegt] <Beleg id="ovadia" /> Fine-Tuning nennen auch nur 4 % der ausgewerteten KI-Stellenanzeigen, RAG 28 %. [Belegt] <Beleg id="ba-stellen" />
+</Karte>
+
+<Karte titel="Die Reihenfolge als Faustregel">
+1. Reicht normale Software mit festen Regeln? Dann nimm sie.
+2. Kann das Modell es mit einem guten Prompt?
+3. Fehlt Wissen? Dann RAG.
+4. Muss es etwas tun? Dann Werkzeuge, als Workflow oder als Agent.
+5. Stimmt nur Stil, Format oder Größe nicht? Dann Fine-Tuning prüfen.
+
+Nach jeder Stufe wird gemessen, ob sie wirklich etwas gebracht hat. [Trainingswissen]
+</Karte>
+<Merke>Fehlt Wissen, hilft RAG. Fehlt eine Handlung, helfen Werkzeuge. Fehlt Klarheit, hilft der Prompt.</Merke>
+
+<Quiz id="q2" titel="Zum Schluss" fragen={['q-ae3-3', 'q-ae3-4']} />

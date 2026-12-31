@@ -1,0 +1,53 @@
+---
+checks: [q1, q2]
+spick:
+  - { t: "Reihenfolge", v: "Problem, Messgröße, Technik, Modell, Betrieb, Risiko" }
+  - { t: "Vorher festlegen", v: "ab welchem Wert lohnt es sich?" }
+---
+<Karte titel="Warum ein Steckbrief vor dem Code kommt">
+Der häufigste Grund, KI nicht zu nutzen, ist ein fehlender Anwendungsfall. <Beleg id="iab-forum" /> Der umgekehrte Fehler ist, einfach loszubauen und später festzustellen, dass niemand das Ergebnis messen kann.
+
+Ein **Projektsteckbrief** zwingt dich, auf einer Seite alles zu klären, was du in diesem Modul gelernt hast.
+</Karte>
+
+<ImBeruf>
+Mit so einem Papier gehen AI Engineers in das Gespräch mit Fachbereich, Datenschutz und Geschäftsführung. In Bewerbungen zeigt es, dass du nicht nur Technik, sondern auch den Nutzen denkst.
+</ImBeruf>
+
+<Karte titel="Ein Beispiel">
+**Problem:** In einem Handwerksbetrieb (ausgedacht) sucht das Büro täglich in 400 PDF-Handbüchern nach Fehlercodes.
+
+- **Messgröße:** Zeit pro Suche, Anteil richtiger Antworten bei 50 echten Fragen
+- **Schwelle:** mindestens 45 von 50 richtig, sonst kein Einsatz
+- **Technik:** RAG, weil Wissen fehlt. Kein Agent, denn es wird nichts verändert.
+- **Modell:** erst klein und lokal testen, sonst Cloud
+- **Betrieb:** ein kleiner Server, neue Handbücher einmal pro Woche
+- **Risiko:** falscher Code führt zu falscher Reparatur, deshalb immer mit Link zur Seite im Handbuch
+</Karte>
+
+<Quiz id="q1" titel="Fall 1: das Handwerksbüro" fragen={['q-ae8-1', 'q-ae8-2']} />
+
+## Dein eigener Steckbrief
+
+Nimm etwas, das du kennst: Arbeit, Verein, Ausbildung, Hobby. Kopiere die Vorlage in eine Textdatei und füll sie aus. Halte dich an eine Seite.
+
+```text
+PROBLEM      Wer verliert womit wie viel Zeit oder Geld?
+HEUTE        Wie läuft es jetzt? Reicht normale Software?
+MESSGRÖSSE   Woran erkenne ich Erfolg? Wie messe ich den Stand heute?
+SCHWELLE     Ab welchem Wert lohnt es sich, ab welchem brechen wir ab?
+TECHNIK      Prompting, RAG, Workflow, Agent, Fine-Tuning? Warum?
+MODELL       Cloud oder lokal? Welche Daten gehen hinein?
+BETRIEB      Wer betreut es, was kostet es im Monat?
+RISIKO       Was ist der schlimmste plausible Fehler? Wer fängt ihn ab?
+RECHT        Personenbezug? Entscheidung über Menschen? Risikostufe?
+ERSTER TEST  Was kann ich in einer Woche mit 20 echten Beispielen prüfen?
+```
+
+Ein guter Steckbrief darf mit „lohnt sich nicht“ enden. Auch das ist ein Ergebnis, das Geld spart.
+
+<Quiz id="q2" titel="Fall 2: die Bewerbungen" fragen={['q-ae8-3', 'q-ae8-4']} />
+
+## Wie es weitergeht
+
+In **Modul 2** programmierst du die Bausteine selbst, von der ersten Nachricht an das Modell bis zum Coding-Agenten, der in der Cloud oder auf deinem eigenen Rechner läuft. Heb den Steckbrief auf: Er kann dein erstes eigenes Projekt danach werden.
