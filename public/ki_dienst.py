@@ -2,7 +2,7 @@
 
 Start:   KI_SCHLUESSEL=... python3 ki_dienst.py
 Modell:  KI_MODELL=qwen3.5:9b (Voreinstellung qwen3.5:4b, über Ollama auf diesem Rechner)
-Einrichtung: siehe Modul 5, Lektion 8 im Kurs ZEROTOHERO-AI.
+Einrichtung: siehe Modul 5, Lektion 8 im Kurs 0 to Hero – AI.
 Nicht ins Netz stellen: Verschlüsselung und Benutzerverwaltung fehlen.
 """
 import hmac

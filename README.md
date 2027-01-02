@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="ZEROTOHERO-AI: KI im Beruf verstehen, einsetzen und selbst bauen" width="100%">
+  <img src="docs/banner.svg" alt="0 to Hero – AI: KI im Beruf verstehen, einsetzen und selbst bauen" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://zen-zer0-null.github.io/ZEROTOHERO-AI/"><img src="https://img.shields.io/badge/Zum_Kurs-starten-a070d0?style=for-the-badge&labelColor=0e0e0e" alt="Zum Kurs"></a>
+  <a href="https://zen-zer0-null.github.io/zerotohero-ai/"><img src="https://img.shields.io/badge/Zum_Kurs-starten-a070d0?style=for-the-badge&labelColor=0e0e0e" alt="Zum Kurs"></a>
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@
 
 ---
 
-**ZEROTOHERO-AI** führt vom Überblick über das Berufsfeld bis zum eigenen KI-Agenten und zum eigenen KI-Dienst. Jede Lektion beginnt mit dem Warum und dem Einsatz im Beruf, erst danach kommt die Technik. Programmiert wird in echtem Python direkt im Browser. Zahlen haben eine Quelle, und ihre Grenzen stehen dabei.
+**0 to Hero – AI** führt vom Überblick über das Berufsfeld bis zum eigenen KI-Agenten und zum eigenen KI-Dienst. Jede Lektion beginnt mit dem Warum und dem Einsatz im Beruf, erst danach kommt die Technik. Programmiert wird in echtem Python direkt im Browser. Zahlen haben eine Quelle, und ihre Grenzen stehen dabei.
 
 ## Die Module
 
@@ -170,7 +170,7 @@ Angriffe, Rechte, Datenschutz, Recht und der Umgang mit Vorfällen.
 </details>
 
 > [!IMPORTANT]
-> **Betaphase:** Die Zeiten in den Lektionen sind Planungswerte. Wenn dir ein Fehler oder eine unklare Erklärung auffällt, [öffne ein Issue](https://github.com/ZEN-ZER0-NULL/ZEROTOHERO-AI/issues).
+> **Betaphase:** Die Zeiten in den Lektionen sind Planungswerte. Wenn dir ein Fehler oder eine unklare Erklärung auffällt, [öffne ein Issue](https://github.com/ZEN-ZER0-NULL/zerotohero-ai/issues).
 
 ## Was du brauchst
 
@@ -209,7 +209,7 @@ Die Seite läuft dann unter http://localhost:4321.
 npm test                                      # Inhalte und Übungen prüfen
 npm install --no-save playwright
 npx playwright install chromium
-BASE_PATH=/ZEROTOHERO-AI npm run build
+BASE_PATH=/zerotohero-ai npm run build
 npm run test:e2e                              # ganzen Kurs im Browser durchspielen
 ```
 </details>

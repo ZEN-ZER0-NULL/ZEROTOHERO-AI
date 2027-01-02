@@ -1,5 +1,5 @@
 // Spielt den ganzen Kurs im Browser durch: jede Frage, jede Übung, dazu Links und schmale Bildschirme.
-// Voraussetzung: gebaute Seite (BASE_PATH=/ZEROTOHERO-AI npm run build) und Playwright (npm install --no-save playwright).
+// Voraussetzung: gebaute Seite (BASE_PATH=/zerotohero-ai npm run build) und Playwright (npm install --no-save playwright).
 // Bilder: SCHNAPPSCHUSS=/pfad node tests/e2e.mjs
 import http from 'node:http';
 import fs from 'node:fs';
@@ -10,7 +10,7 @@ const { chromium } = createRequire(process.env.PLAYWRIGHT_PFAD ?? import.meta.ur
 const { ALLE_LEKTIONEN, MODULE } = await laden('src/data/kurs.ts');
 const { FRAGEN } = await laden('src/data/fragen.ts');
 const { UEBUNGEN } = await laden('src/data/uebungen.ts');
-const BASIS = '/ZEROTOHERO-AI/'; const dist = path.join(WURZEL, 'dist');
+const BASIS = '/zerotohero-ai/'; const dist = path.join(WURZEL, 'dist');
 const typ = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/json' };
 const server = http.createServer((q, a) => {
   const p = decodeURIComponent(new URL(q.url, 'http://x').pathname);

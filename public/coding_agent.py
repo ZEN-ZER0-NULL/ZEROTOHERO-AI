@@ -3,7 +3,7 @@
 Cloud:   python coding_agent.py
 Lokal:   python coding_agent.py --lokal          (Ollama auf diesem Rechner)
          python coding_agent.py --lokal qwen3.5:9b
-Einrichtung: siehe Lektion 11 im Kurs ZEROTOHERO-AI.
+Einrichtung: siehe Lektion 11 im Kurs 0 to Hero – AI.
 """
 import json
 import subprocess
