@@ -98,7 +98,7 @@
 <circle cx="1109" cy="93" r="1.4" fill="#c1a2e0" opacity="0.5"/>
 <g><circle cx="1010" cy="180" r="210" fill="url(#g)"/><circle cx="1010" cy="180" r="128" fill="#0a0a0a"/><g transform="translate(1010 180) scale(2.5) translate(-32 -32)"><path d="M46 14 A24 24 0 1 0 55 26" fill="none" stroke="#b88ee6" stroke-width="7" stroke-linecap="round"/><circle class="l" cx="32" cy="32" r="9" fill="#e8e8e8"/></g><circle cx="1010" cy="180" r="128" fill="none" stroke="#a070d0" stroke-width="2"/><circle cx="1010" cy="180" r="150" fill="none" stroke="#a070d0" stroke-opacity=".35" stroke-dasharray="3 11"/></g>
 <text x="72" y="104" font-size="20" letter-spacing="5" fill="#a070d0">ZEN // VOID · 0 TO HERO</text>
-<text x="66" y="196" font-size="94" font-weight="700" fill="url(#t)" textLength="160" lengthAdjust="spacingAndGlyphs">AI</text>
+<path fill="url(#t)" d="M97.5 122.7L111.5 122.7L79.9 196L66 196ZM115.1 132.9L142.3 196L128.3 196L108.2 149.1ZM101.9 168.1L116.2 168.1L121.7 180.6L96.8 180.6ZM156.9 122.7L169.4 122.7L169.4 196L156.9 196Z"/>
 <path d="M72 224h550" stroke="#6a5d82"/>
 <text x="72" y="262" font-size="20.0" fill="#c8c8c8">KI im Beruf verstehen, einsetzen und selbst bauen</text>
 <text x="72" y="300" font-size="17" fill="#6fdcb0">Sprachmodelle · Agenten · LLMOps · Security</text>
