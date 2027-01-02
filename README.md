@@ -3,14 +3,22 @@
 </p>
 
 <p align="center">
-  <a href="https://zen-zer0-null.github.io/ZEROTOHERO-AI/"><img src="https://img.shields.io/badge/Zum_Kurs-starten-cba6f7?style=for-the-badge&labelColor=1a1a1a" alt="Zum Kurs"></a>
+  <a href="https://zen-zer0-null.github.io/ZEROTOHERO-AI/"><img src="https://img.shields.io/badge/Zum_Kurs-starten-a070d0?style=for-the-badge&labelColor=0e0e0e" alt="Zum Kurs"></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Beta-6_Module,_47_Lektionen-a6e3a1?labelColor=2a2a2a" alt="Beta: 6 Module, 47 Lektionen">
-  <img src="https://img.shields.io/badge/kostenlos-ohne_Anmeldung-cba6f7?labelColor=2a2a2a" alt="Kostenlos, ohne Anmeldung">
-  <img src="https://img.shields.io/badge/Inhalte-CC_BY--SA_4.0-a0a0a0?labelColor=2a2a2a" alt="Inhalte: CC BY-SA 4.0">
-  <img src="https://img.shields.io/badge/Code-MIT-a0a0a0?labelColor=2a2a2a" alt="Code: MIT">
+  <a href="#die-module"><b>Module</b></a> ·
+  <a href="#was-du-brauchst"><b>Was du brauchst</b></a> ·
+  <a href="#mitmachen"><b>Mitmachen</b></a> ·
+  <a href="#für-entwickler"><b>Für Entwickler</b></a> ·
+  <a href="#lizenz"><b>Lizenz</b></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Beta-6_Module,_47_Lektionen-6fdcb0?labelColor=0e0e0e" alt="Beta: 6 Module, 47 Lektionen">
+  <img src="https://img.shields.io/badge/kostenlos-ohne_Anmeldung-a070d0?labelColor=0e0e0e" alt="Kostenlos, ohne Anmeldung">
+  <img src="https://img.shields.io/badge/Inhalte-CC_BY--SA_4.0-6a5d82?labelColor=0e0e0e" alt="Inhalte: CC BY-SA 4.0">
+  <img src="https://img.shields.io/badge/Code-MIT-6a5d82?labelColor=0e0e0e" alt="Code: MIT">
 </p>
 
 <p align="center">
@@ -34,6 +42,13 @@
 
 **Neu im Thema?** Beginne mit Modul 1. **Administration oder Support?** Nimm 1, 2, 3, 5 und 6. Modul 4 ist dann freiwillig.
 
+<details>
+<summary><strong>Modul 1: AI Engineering im Überblick</strong></summary>
+
+
+
+</details>
+
 ### Modul 1: AI Engineering im Überblick
 
 Ein grober Abriss des Berufs, ohne Programmieren.
@@ -49,6 +64,13 @@ Ein grober Abriss des Berufs, ohne Programmieren.
 | 7 | Datenschutz, EU AI Act und Verantwortung |
 | 8 | Abschlussprojekt: einen KI-Einsatz planen |
 
+<details>
+<summary><strong>Modul 2: Sprachmodelle verstehen</strong></summary>
+
+
+
+</details>
+
 ### Modul 2: Sprachmodelle verstehen
 
 Warum KI so antwortet, wie sie antwortet. Ohne Programmieren.
@@ -61,6 +83,13 @@ Warum KI so antwortet, wie sie antwortet. Ohne Programmieren.
 | 4 | Das Kontextfenster |
 | 5 | Halluzinationen und Unsicherheit |
 | 6 | Benchmarks richtig lesen |
+
+<details>
+<summary><strong>Modul 3: Mit KI arbeiten</strong></summary>
+
+
+
+</details>
 
 ### Modul 3: Mit KI arbeiten
 
@@ -75,6 +104,13 @@ Aufgaben auswählen, anweisen und prüfen, mit Fällen aus der IT.
 | 5 | Fehlersuche mit Protokollen |
 | 6 | Coding-Agenten sicher einsetzen |
 | 7 | Abschlussprojekt: mit und ohne KI vergleichen |
+
+<details>
+<summary><strong>Modul 4: Agentic AI Engineering</strong></summary>
+
+
+
+</details>
 
 ### Modul 4: Agentic AI Engineering
 
@@ -94,6 +130,13 @@ KI-Agenten selbst programmieren. Voraussetzung: Python-Grundkenntnisse.
 | 10 | Model Context Protocol (MCP) und Observability |
 | 11 | Abschlussprojekt: ein vollständiger Coding-Agent |
 
+<details>
+<summary><strong>Modul 5: KI-Systeme betreiben (LLMOps)</strong></summary>
+
+
+
+</details>
+
 ### Modul 5: KI-Systeme betreiben (LLMOps)
 
 Vom lokalen Modell zum verlässlichen Dienst. Voraussetzung: Linux-Kommandozeile und Python-Grundkenntnisse.
@@ -109,7 +152,8 @@ Vom lokalen Modell zum verlässlichen Dienst. Voraussetzung: Linux-Kommandozeile
 | 7 | Störungen und Modellwechsel |
 | 8 | Abschlussprojekt: ein eigener KI-Dienst |
 
-### Modul 6: KI-Systeme absichern (AI Security und Governance)
+<details>
+<summary><strong>Modul 6: KI-Systeme absichern (AI Security und Governance)</strong></summary>
 
 Angriffe, Rechte, Datenschutz, Recht und der Umgang mit Vorfällen.
 
@@ -122,6 +166,8 @@ Angriffe, Rechte, Datenschutz, Recht und der Umgang mit Vorfällen.
 | 5 | EU AI Act: Rollen und Pflichten |
 | 6 | Sicherheitsvorfälle behandeln |
 | 7 | Abschlussprojekt: ein Freigabekonzept |
+
+</details>
 
 > [!IMPORTANT]
 > **Betaphase:** Die Zeiten in den Lektionen sind Planungswerte. Wenn dir ein Fehler oder eine unklare Erklärung auffällt, [öffne ein Issue](https://github.com/ZEN-ZER0-NULL/ZEROTOHERO-AI/issues).
@@ -198,3 +244,9 @@ Unter **Settings → Pages** als Quelle **GitHub Actions** wählen und den Workf
 | Code | [MIT](LICENSE) |
 | Brython | [BSD-3-Clause](public/python/LICENSE-brython.txt) |
 | Schrift | Atkinson Hyperlegible, SIL Open Font License |
+
+---
+
+<p align="center">
+  <sub>Ein Projekt von <a href="https://github.com/ZEN-ZER0-NULL"><b>ZEN-ZER0-NULL</b></a> · Wissen sollte kein Privileg sein.</sub>
+</p>
